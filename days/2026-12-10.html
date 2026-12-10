@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-10 — Investment Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FBF6EC">
+<script>(function(){
+  var t = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();</script>
+<style>
+:root{
+  --paper:#FBF6EC; --paper-2:#F3EADA; --card:#FFFDF8;
+  --ink:#332C24; --ink-soft:#6E6456; --ink-faint:#9A8E7C;
+  --line:#E7DBC6; --line-strong:#D8C8AC;
+  --honey:#E8A33D; --honey-deep:#C27D14; --honey-soft:#FBEACB;
+  --dram:#2C8C7C; --dram-soft:#DCEFE9;
+  --ltram:#5A61B4; --ltram-soft:#E6E6F6;
+  --optane:#C0563B; --optane-soft:#F7E1D8;
+  --shadow-sm:0 1px 2px rgba(80,60,30,.06),0 2px 8px rgba(80,60,30,.05);
+  --shadow-md:0 6px 18px rgba(90,66,28,.10),0 16px 36px rgba(90,66,28,.08);
+  --radius:18px; --radius-sm:12px; --maxw:1500px;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Mulish",-apple-system,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  /* status scale: buy (green) -> hold (neutral) -> sell (red). Never used alone --
+     every status also carries an icon glyph + text label. */
+  --buy:#1F7A4D; --buy-soft:#DDF0E3;
+  --buyhold:#6E9A3C; --buyhold-soft:#EAF2D8;
+  --hold:#8A7F6C; --hold-soft:#F3EADA;
+  --holdsell:#C27D14; --holdsell-soft:#FBEACB; --holdsell-text:#8A5A0E;
+  --sell:#B23D26; --sell-soft:#F7E1D8;
+}
+/* Dark theme -- same design tokens, re-tuned for a dark warm-charcoal background
+   instead of the light "paper" one. Applied via a data-theme attribute on <html>
+   (set before first paint by the inline init script in <head>, so there's no
+   flash of the wrong theme) rather than only prefers-color-scheme, so the
+   toggle button can override the system setting and remember the choice. */
+:root[data-theme="dark"]{
+  --paper:#181512; --paper-2:#211D18; --card:#221E19;
+  --ink:#EEE7D9; --ink-soft:#BBB09C; --ink-faint:#8C8172;
+  --line:#38332A; --line-strong:#4A4335;
+  --honey:#F0B85B; --honey-deep:#F5C878; --honey-soft:#3A2D16;
+  --dram:#4FC0A9; --dram-soft:#173129;
+  --ltram:#9098E8; --ltram-soft:#242850;
+  --optane:#E68A6B; --optane-soft:#3B241B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 6px 18px rgba(0,0,0,.45),0 16px 36px rgba(0,0,0,.4);
+  --buy:#5FCB93; --buy-soft:#173121;
+  --buyhold:#A9CC6D; --buyhold-soft:#262E16;
+  --hold:#BBB09C; --hold-soft:#2A2620;
+  --holdsell:#F0B85B; --holdsell-soft:#3A2D16; --holdsell-text:#F0B85B;
+  --sell:#EE8065; --sell-soft:#3A211A;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.6;background:var(--paper);
+  background-image:radial-gradient(circle at 10% 6%,rgba(44,140,124,.06),transparent 42%),radial-gradient(circle at 90% 18%,rgba(90,97,180,.06),transparent 44%),radial-gradient(circle at 50% 120%,rgba(232,163,61,.07),transparent 55%);
+  -webkit-font-smoothing:antialiased;min-height:100vh;transition:background-color .25s,color .25s}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(circle at 10% 6%,rgba(79,192,169,.08),transparent 42%),radial-gradient(circle at 90% 18%,rgba(144,152,232,.08),transparent 44%),radial-gradient(circle at 50% 120%,rgba(240,184,91,.06),transparent 55%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.theme-toggle{position:fixed;top:18px;right:18px;z-index:30;display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);
+  cursor:pointer;box-shadow:var(--shadow-sm);font-size:17px;line-height:1;padding:0;transition:border-color .2s,color .2s,transform .15s}
+.theme-toggle:hover{border-color:var(--honey);color:var(--honey-deep);transform:scale(1.06)}
+.theme-toggle .tt-sun,.theme-toggle .tt-moon{display:none}
+:root[data-theme="light"] .theme-toggle .tt-moon{display:inline}
+:root[data-theme="dark"] .theme-toggle .tt-sun{display:inline}
+@media(max-width:480px){.theme-toggle{top:12px;right:12px;width:38px;height:38px;font-size:15px}}
+:root[data-theme="dark"] .eyebrow{border-color:var(--line-strong)}
+a{color:var(--honey-deep);text-decoration:none;border-bottom:1.5px solid var(--honey-soft);transition:border-color .2s}
+a:hover{border-color:var(--honey)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;color:var(--ink);margin:0 0 .5em}
+.head{padding:52px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--honey-deep);background:var(--honey-soft);padding:7px 14px;border-radius:999px;border:1px solid #F0DCB0;margin-bottom:18px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 4px rgba(232,163,61,.2)}
+.head h1{font-weight:700;font-size:clamp(2.1rem,5.6vw,3.2rem);letter-spacing:-.015em;margin:0 0 .3em}
+.head p{font-size:clamp(1rem,2vw,1.1rem);color:var(--ink-soft);max-width:60ch;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;color:var(--ink-soft);border-bottom:none;margin-bottom:18px}
+.back:hover{color:var(--honey-deep)}
+
+.sec{margin:30px 0 0}
+.sec-h{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+a.cardlink{text-decoration:none;color:inherit;border-bottom:none}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .18s,box-shadow .18s,border-color .18s;height:100%;display:flex;flex-direction:column}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.gcard h2{font-size:1.18rem;letter-spacing:-.01em;margin:0 0 .3em}
+.gcard .date{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.gcard .counts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.gcard .tickers{font-size:.88rem;color:var(--ink-soft);margin:0 0 12px;flex:1}
+.gcard .go{font-family:var(--body);font-weight:700;font-size:.88rem;color:var(--honey-deep);display:inline-flex;align-items:center;gap:6px}
+.gcard:hover .go{color:var(--ltram)}
+
+.status{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.03em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.status.buy{background:var(--buy-soft);color:var(--buy)}
+.status.buyhold{background:var(--buyhold-soft);color:var(--buyhold)}
+.status.hold{background:var(--hold-soft);color:var(--hold)}
+.status.holdsell{background:var(--holdsell-soft);color:var(--holdsell-text)}
+.status.sell{background:var(--sell-soft);color:var(--sell)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.panel.buy{border-left:4px solid var(--buy)}
+.panel.buyhold{border-left:4px solid var(--buyhold)}
+.panel.hold{border-left:4px solid var(--hold)}
+.panel.holdsell{border-left:4px solid var(--holdsell)}
+.panel.sell{border-left:4px solid var(--sell)}
+.panel h3{font-size:1.08rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel .empty{color:var(--ink-faint);font-style:italic;font-size:.94rem;margin:0}
+.pick{padding:10px 0;border-top:1px dashed var(--line)}
+.pick:first-of-type{border-top:none;padding-top:2px}
+.pick .ticker{font-weight:700;font-family:var(--display);font-size:1.02rem;margin-bottom:2px}
+.pick .rationale{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+.tickerbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.tchip{font-family:var(--mono);font-weight:700;font-size:.82rem;background:var(--paper-2);color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px}
+
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin:12px 0;overflow:hidden}
+.vcard summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.vcard summary::-webkit-details-marker{display:none}
+.vcard .vmeta{flex:1;min-width:0}
+.vcard .channel{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--honey-deep);margin-bottom:3px}
+.vcard .title{font-weight:700;font-size:1rem;color:var(--ink)}
+.vcard .chev{margin-left:auto;color:var(--ink-faint);transition:transform .25s;font-family:var(--mono);flex:0 0 auto}
+.vcard[open] summary .chev{transform:rotate(180deg)}
+.vcard .body{padding:0 20px 20px 20px;color:var(--ink-soft);font-size:.95rem}
+.vcard .body p{margin:0 0 12px}
+.vcard .watch{font-family:var(--mono);font-size:.82rem}
+
+.foot{margin:54px 0 40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-faint);font-family:var(--mono);line-height:1.7}
+.foot b{color:var(--ink-soft)}
+.empty-state{color:var(--ink-faint);font-style:italic;padding:24px 2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.zchart-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-sm)}
+.zchart-asof{font-size:.86rem;color:var(--ink-faint);margin-bottom:14px;line-height:1.5}
+.zchart-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+@media(max-width:820px){.zchart-grid{grid-template-columns:1fr}}
+.zrank-list{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:18px}
+@media(max-width:820px){.zrank-list{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:14px}}
+.zrank-row{display:grid;grid-template-columns:12px 1fr auto auto;align-items:center;gap:9px;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+.zrank-row:first-of-type{border-top:none}
+.zrank-row.zrank-head{border-top:none;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.zrank-dot{width:10px;height:10px;border-radius:50%}
+.zrank-ticker{color:var(--ink);font-weight:600}
+.zrank-val{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right}
+.zrank-val.pos{color:var(--buy)}
+.zrank-val.neg{color:var(--sell)}
+.zrank-alloc{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right;color:var(--ink-soft);min-width:52px}
+.zchart-note{font-size:.85rem;color:var(--ink-faint);margin:16px 0 0}
+
+.date-groups{display:flex;flex-direction:column;gap:16px}
+.date-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s,box-shadow .18s}
+.date-group:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.date-group .dg-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.date-group .dg-date{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);border-bottom:1.5px solid var(--honey-soft)}
+.date-group .dg-date:hover{color:var(--honey-deep);border-color:var(--honey)}
+.date-group .dg-count{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.date-videos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.date-videos li{display:flex;flex-direction:column;gap:3px;font-size:.94rem}
+.date-videos .dv-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.date-videos .dv-channel{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--honey-deep);
+  background:var(--honey-soft);border-radius:999px;padding:2px 9px;flex:0 0 auto}
+.date-videos .dv-title{color:var(--ink)}
+.date-videos .dv-summary{color:var(--ink-faint);font-size:.85rem;line-height:1.5;margin:0 0 0 2px}
+.date-videos a{color:var(--ink);border-bottom:1.5px solid var(--line-strong)}
+.date-videos a:hover{color:var(--honey-deep);border-color:var(--honey)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <span class="tt-sun">☀</span><span class="tt-moon">☾</span>
+</button>
+<script>function toggleTheme(){
+  var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next); localStorage.setItem('theme', next);
+  var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = next === 'dark' ? '#181512' : '#FBF6EC';
+}</script>
+<div class="wrap">
+  <header class="head">
+    <a class="back" href="../index.html">← All digests</a>
+    <span class="eyebrow"><span class="dot"></span>2026-12-10</span>
+    <h1>Daily Digest</h1>
+    <p>Executive read of today's finance &amp; investing videos, sorted by call.</p>
+    <div class="tickerbar">
+      <span class="tchip">엔비디아</span>
+<span class="tchip">브로드컴</span>
+<span class="tchip">마이크론</span>
+<span class="tchip">AMD</span>
+<span class="tchip">인텔</span>
+<span class="tchip">로빈후드</span>
+<span class="tchip">팔란티어</span>
+<span class="tchip">크라우드스트라이크</span>
+<span class="tchip">룰루레몬</span>
+<span class="tchip">버킨스탁</span>
+<span class="tchip">비트코인</span>
+<span class="tchip">이삭엔지니어링</span>
+<span class="tchip">자이언트스텝</span>
+<span class="tchip">버크셔해서웨이</span>
+<span class="tchip">애플</span>
+<span class="tchip">아메리칸익스프레스</span>
+<span class="tchip">코카콜라</span>
+<span class="tchip">알파벳</span>
+<span class="tchip">뱅크오브아메리카</span>
+<span class="tchip">셰브론</span>
+<span class="tchip">옥시덴탈</span>
+<span class="tchip">크래프트하인즈</span>
+<span class="tchip">BYD</span>
+<span class="tchip">삼성전자</span>
+<span class="tchip">SK하이닉스</span>
+<span class="tchip">실버</span>
+<span class="tchip">네이버</span>
+<span class="tchip">쿠팡</span>
+<span class="tchip">아마존</span>
+<span class="tchip">월마트</span>
+<span class="tchip">쇼피파이</span>
+<span class="tchip">G마켓</span>
+<span class="tchip">올리브영</span>
+<span class="tchip">카카오</span>
+<span class="tchip">앤스로픽</span>
+<span class="tchip">오픈AI</span>
+<span class="tchip">구글</span>
+<span class="tchip">메타</span>
+<span class="tchip">LG전자</span>
+<span class="tchip">현대일렉트릭</span>
+<span class="tchip">효성중공업</span>
+<span class="tchip">LG화학</span>
+<span class="tchip">삼성바이오로직스</span>
+<span class="tchip">삼성전기</span>
+<span class="tchip">미래에셋증권</span>
+<span class="tchip">두산중공업</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h">Executive summary</div>
+    
+    <div class="panel buy">
+      <h3><span class="status buy">▲ Buy</span></h3>
+      <div class="pick">
+        <div class="ticker">로빈후드</div>
+        <p class="rationale">애널리스트가 목표주가를 하향했음에도 현재가 대비 59퍼센트의 상승 여력이 있다고 평가됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">룰루레몬</div>
+        <p class="rationale">마이클 버리가 저가 매수 기회로 보고 있다고 언급됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">버킨스탁</div>
+        <p class="rationale">마이클 버리가 저가 매수 기회로 보고 있다고 언급됨.</p>
+      </div>
+    </div>
+
+    <div class="panel buyhold">
+      <h3><span class="status buyhold">◆ Buy / Hold</span></h3>
+      <div class="pick">
+        <div class="ticker">엔비디아</div>
+        <p class="rationale">내부통제 취약점과 수출규제 리스크로 단기 변동성은 있으나 주가수익비율이 9배 수준으로 저평가되어 있어 장기적으로는 매수 관점이 유효함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">브로드컴</div>
+        <p class="rationale">AI 반도체 매출 급증과 가이던스 대폭 상향으로 실적이 견조하지만 밸류에이션 변동성과 기간 조정 필요성을 감안해 장기 매수 관점이 유효함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">쇼피파이</div>
+        <p class="rationale">AI 쇼핑 에이전트 시대에 자사몰 솔루션 제공업체로서 수혜를 받으며 주가가 상승하는 긍정적 흐름을 보이고 있음.</p>
+      </div>
+    </div>
+
+    <div class="panel hold">
+      <h3><span class="status hold">● Hold</span></h3>
+      <p class="empty">No calls in this category today.</p>
+    </div>
+
+    <div class="panel holdsell">
+      <h3><span class="status holdsell">◇ Hold / Sell</span></h3>
+      <div class="pick">
+        <div class="ticker">두산중공업</div>
+        <p class="rationale">직원들의 보유 물량 부담으로 시장 상승장에서도 상대적으로 약세를 보이고 있음.</p>
+      </div>
+    </div>
+
+    <div class="panel sell">
+      <h3><span class="status sell">▼ Sell</span></h3>
+      <div class="pick">
+        <div class="ticker">팔란티어</div>
+        <p class="rationale">마이클 버리가 공매도 포지션을 취했고 밸류에이션이 매출 대비 과도하게 높다는 평가를 받음.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">크라우드스트라이크</div>
+        <p class="rationale">마이클 버리가 공매도 포지션을 취하며 부정적으로 평가함.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">Videos covered (18)</div>
+    
+    <details class="vcard" id="vid-0">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Orlando Kim</div>
+          <div class="title">(엔비디아,브로드컴) 두거인의 다음 주가 방향은?</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>엔비디아는 지연됐던 10Q 및 8K 분기보고서를 제출했으며, 내부 통제상 중대한 취약점이 있었음을 인정했습니다. 공시 통제가 효과적으로 작동하지 않았고, 대만 등으로 향한 일부 합금권 판매를 여전히 검토 중이며, 미국 수출 규정 위반이 확인될 경우 자진 신고하고 시정 조치를 취하겠다고 밝혔습니다. 수출 통제 위반과 관련해 벌금이나 제재금을 부과받을 가능성이 있으며 그 규모가 영업이익에 타격을 줄 정도로 클 수도 있다고 설명했습니다. 또한 일부 고객 및 협력사에 대한 추가 실사와 감사로 판매가 일시 중단되거나 종료될 가능성도 언급해 매출과 실적에 영향을 줄 수 있음을 시사했습니다. 다만 보고서 제출 자체로 최악의 시나리오(보고서 미제출 등)는 해소됐고, 추가로 더 나쁜 정보가 나오지 않았다는 점에서 일부 안도감을 준 것으로 평가됩니다. 전문가들은 엔비디아 내부에서 고의로 중국에 제한 품목을 판매했다는 증거가 나올 경우 매우 심각한 파장(최고경영진 교체 가능성 포함)이 있을 수 있다고 경고했으며, 알리바바 등 중국 기업으로 분류되지 않는 업체向 매출과 아시아 전체 매출(약 20%) 중 실제 위험에 노출된 비중(회사 주장 1%)의 괴리, 향후 의회의 추가 규제 강도 등이 핵심 변수로 지목됐습니다. 엔비디아 주가는 보고서 제출 후 시간외 거래에서 소폭 상승했으나 20일 이동평균선 등 주요 이평선에서 저항을 받고 있어 바닥은 어느 정도 확인됐지만 상승 전환까지는 기간 및 시간 조정이 필요한 상황이며, 청문회와 중국 수출 규제 이슈 등 변수가 남아 있어 당분간 변동성 장세가 예상됩니다. 밸류에이션 측면에서는 주가수익비율이 9배 수준으로 저평가되어 있어 장기적으로는 매수 관점이 유효하다는 평가입니다.</p><p>브로드컴은 2026 회계연도 4분기에 AI 반도체 매출이 전년 동기 대비 245%, 소프트웨어 매출이 28% 증가하며 사상 최대 매출과 영업이익, 주당순이익을 기록했습니다. 2027 회계연도 AI 매출 가이던스를 기존 150억 달러에서 1,250억 달러로 대폭 상향 조정했고, 1분기 매출은 387억 달러(이 중 AI 매출 260억 달러, 일반 반도체 매출 약 40억 달러, 소프트웨어 86억 달러)로 전망했습니다. 현재 최첨단 프런티어 AI 모델을 보유한 5개 개발사 모두와 협력 중이며, 2027년에는 4개 고객사에서 서로 다른 맞춤형 AI 반도체(XPU)의 양산이 본격화될 것으로 예상됩니다. AI 컴퓨팅 수요가 공급 능력을 계속 웃돌고 있으며, 공급 제약은 반도체 자체보다 부지, 전력, 토지, 건물 등 인프라 준비 상태와 관련이 깊어 이에 대한 실사를 진행 중이라고 밝혔습니다. 공급업체 금융지원 관련 잔존가치보증 익스포저는 2026년 11월 1일 기준 15억 달러에서 2027 회계연도 말에는 500억 달러까지 늘어날 것으로 예상되며, 이는 조건부 성격이지만 잠재 규모가 상당해 시장의 불안 요인(CDS 프리미엄 상승 등)으로 작용하고 있습니다. 분기 배당금은 주당 0.7달러로 11% 인상했고, 2027년 말까지 최대 200억 달러 규모의 자사주 매입도 승인했습니다. 다만 잉여현금흐름이 133억 달러로 시장 예상치를 밑돌았고, 전분기와 달리 장기 목표치를 분기마다 재확인하지 않겠다고 선을 그으면서 애널리스트들의 질문에 방어적인 태도를 보인 점은 시장에 다소 부정적으로 작용했습니다. 전문가들은 브로드컴의 AI 칩 고객이 구글, 메타, 앤스로픽, 오픈AI 등으로 제한적이지만 바로 그 점 때문에 엔비디아가 겪는 내부 통제나 지정학적 리스크를 공유하지 않는다고 평가하며, 엔비디아가 겪는 어려움이 오히려 경쟁사들의 자체 실리콘 개발을 가속화해 브로드컴이 핵심 수혜자가 될 것으로 전망했습니다. 주가는 2026년 예상 실적 기준 15배 수준에서 거래되고 있어 반도체 업종 전반이 저평가 상태로 평가되지만, 2028~2029년 이후 AI 데이터센터 투자 지속 가능성에 대한 업계 전반의 불안과 지정학적 리스크, 데이터센터 관련 정치적 기류 변화 등으로 인해 밸류에이션이 당분간 변동성을 보일 것으로 예상됩니다. 차트상으로도 20일 이동평균선 부근에서 저항을 받으며 반등이 제한되고 있어 장기적으로는 매수 관점이 유효하나 기간 조정이 필요한 국면으로 분석됩니다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=FvkQockdRa4" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-1">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Orlando Kim</div>
+          <div class="title">(시황분석) 금리인상에도 불구하고 장기물 금리는 하락</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>올린도 킴의 시황 분석입니다. 연준이 이번 FOMC 회의에서 금리를 0.25%p 인상했음에도 불구하고 10년물과 30년물 등 장기금리는 오히려 하락했으며, 이는 연준의 긴축 정책이 인플레이션 기대심리를 안정시키는 데 시장에서 긍정적으로 작용한 결과로 해석됩니다. 트럼프 대통령의 금리 인하 압박에도 불구하고 연준이 독립적으로 정책을 운용했다는 점이 시장에 신뢰를 주었고, S&amp;P500과 나스닥은 장 초반 하락세를 보이다가 장 막판 반등하며 보합으로 마감했습니다. 러셀지수는 상승 마감했습니다.</p><p>이날 반등을 이끈 주요 요인은 반도체 섹터였습니다. 마이크론 테크놀로지가 칩스법 관련 자사주 매입 제한 기간 만료를 앞두고 자사주 매입을 시작할 것이라는 기대감에 주가가 7% 이상 급등했고, AMD와 인텔 등 반도체주 전반이 동반 상승했습니다. 또한 엔비디아 젠슨 황이 2028년까지 현금 보너스와 신규 주식 보상 없이 연봉 1달러만 받기로 하고 미확정 지분 8900만 달러어치를 포기하겠다고 발표해 주식 희석 우려가 해소되며 장 마감 후 주가에 호재로 작용했습니다. 엔비디아는 탱큐 자료(분기 보고서)도 12월 9일자로 제출을 완료했습니다. 11개 섹터 중 6개 섹터가 상승하며 전반적으로 섹터 로테이션이 계속되는 모습입니다.</p><p>연준 성명서는 대부분의 문구가 삭제되었고 12대 0 만장일치로 0.5%p 인상(0.25%p씩 두 차례로 해석)이 결정되었습니다. 점도표상 2017년(내년)에도 추가로 1~2회 더 인상할 가능성이 제기되었으며, 2028년에도 4% 이상의 고금리 기조가 유지될 것으로 전망되어 주식시장에는 부담 요인으로 작용할 수 있습니다. 경제지표상 GDP는 2.5%로 상향 조정되었고 실업률은 4.1%로 소폭 상승, PCE와 코어 PCE 물가도 각각 2.4%, 2.7%로 상향되어 물가 상승 압력이 지속되고 있음을 시사합니다.</p><p>파월 의장은 기자회견에서 물가 안정을 최우선으로 하겠다는 매파적 발언을 내놓아 투자자들을 긴장시켰고, 이로 인해 은행주와 소비재주가 하락했습니다. 다만 그는 금융 상황을 판단할 때 주식시장을 최우선 고려 대상으로 보지 않는다고 언급했으며, 상위 50% 인구의 자산 증가가 하위 50%보다 자산시장에서 훨씬 큰 비중을 차지한다는 점을 지적했습니다. 시장 참여자들 사이에서는 금리 인상이 신용부도스와프(CDS) 스프레드 확대 등 숨은 리스크를 자극할 수 있다는 우려와, 장기금리 하락이 오히려 정책이 잘 작동하고 있다는 긍정적 신호라는 견해가 공존하고 있습니다.</p><p>브로드컴은 매출과 EPS 모두 시장 예측치를 상회하는 호실적을 발표했습니다. 매출은 35.4억 달러(예측 34.88억 달러), EPS는 3.91달러(예측 3.81달러)로 전년 대비 각각 97%, 100% 증가했습니다. AI 관련 반도체 매출은 전년 대비 245% 급증했고, 1분기 가이던스 역시 매출 38.7억 달러로 시장 예측치를 상회하며 AI 부문 매출은 26억 달러 수준으로 전망됩니다. 다만 프리캐시플로우가 예측치(15.76억 달러)보다 낮은 13.3억 달러로 다소 부진했습니다.</p><p>마이클 버리는 팔란티어와 크라우드스트라이크에 대해 공매도 포지션을 취하는 한편, 빌드업(?), 룰루레몬, 버킨스탁 등은 저가 매수 기회로 보고 있다고 밝혔습니다. 그는 양자컴퓨팅에 대한 우려가 사이버보안 관련주 주가를 끌어올리고 있지만, 실제로 양자컴퓨팅이 사이버보안 기업의 지속적인 매출 성장을 담보하지는 않는다고 지적했으며, 팔란티어의 경우 밸류에이션이 연초 매출의 10배에서 현재 30배 수준까지 상승해 과도하다고 평가했습니다. 또한 양자컴퓨팅이 암호화폐 지갑 보안을 무력화할 수 있다는 우려가 비트코인 등 암호화폐 가격 약세에도 영향을 미치고 있다고 언급했습니다.</p><p>웰스파고는 AI 설비투자(케펙스) 증가율이 2010년(혹은 특정 시점)을 정점으로 둔화되기 시작해 내년 말까지는 상당폭 꺾일 수 있다는 전망을 내놓았으며, 하이퍼스케일 기업들과 반도체 업종의 EPS 증가율도 현재가 고점일 가능성을 제기했습니다. 이는 내년 주가 상승 폭이 제한적일 수 있음을 시사합니다.</p><p>영상은 또한 투자자 심리 사이클(패닉, 디스커리지먼트, 월 오브 워리, 안도, 부정 단계 등)을 설명하며 현재 시장이 패닉 이후 등락을 반복하는 기간 조정 국면에 있다고 진단했습니다. 로빈후드 주가는 최근 3개월간 40% 폭락했으나, 5파이어(Needham 등으로 추정되는 리서치사) 애널리스트는 매도세가 과도했다며 목표주가를 145달러에서 110달러로 하향했음에도 현재가 대비 59% 상승 여력이 있다고 평가했습니다. 골드만삭스는 연준이 내년 금리를 1회만 인상할 경우 S&amp;P500 지수가 약 1% 상승할 수 있는 반면, 2회 인상 시에는 지수에 부정적 영향을 미칠 수 있다고 전망했으며, 이는 향후 발표될 물가 지표에 달려 있다고 설명했습니다.</p><p>도이치뱅크(에브코 소속 줄리안 임마누엘)는 11월 말의 매도세가 중간선거 결과 우려, AI 거래의 수익성 지속 가능성에 대한 의문, 기업 이사회 드라마 등 공포 심리에 기인한 것으로 보고 있으며, 내년에는 수년 만에 처음으로 두 자릿수 이익 성장이 예상되는 만큼 S&amp;P500의 밸류에이션이 여전히 매력적이라고 평가했습니다. 특히 AI 비중이 높은 기술주 포트폴리오가 2027년 추가 상승을 견인할 것으로 전망했으며, 현재 상황을 2006~2007년 공화당 대통령 재임 중 강세장 4년차에 민주당이 의회를 장악했던 시기와 유사하다고 비교하면서도, 당시와 같은 급격한 금리 인상 사이클이나 시스템 리스크 안정화 조치는 필요하지 않을 것으로 내다봤습니다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=6pq85CxAX2A" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-2">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">The Rich (김단테)</div>
+          <div class="title">비트코인 반등의 진짜 이유</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>비트코인이 오늘 큰 폭으로 반등하여 원화 기준 6800만 원을 넘어섰고 달러 기준으로도 5만 달러를 다시 돌파했다. 9퍼센트가량 오른 것인데, 이에 앞서 최근 하락의 배경을 먼저 짚어볼 필요가 있다. 미국 국가안보국 NSA가 포스트 양자 암호로 빠르게 전환해야 한다고 밝혔고, 거의 동시에 앤트로픽과 오픈AI도 포스트 양자 암호 전환을 촉구하는 공동 성명을 냈다. 이로 인해 시장에서는 정확히 어떤 암호화 알고리즘이 위험한 것인지에 대한 의문이 커졌고, 가장 널리 쓰이는 RSA나 ECC, 혹은 둘 다가 위험할 수 있다는 소문이 돌았다. 클라우드플레어 CEO나 일론 머스크의 발언까지 거론되면서 비트코인이 서명 검증에 타원곡선 암호 즉 ECC를 사용한다는 이유로 비트코인도 위험하다는 서사로 번졌고, 실제로 비트코인 가격은 크게 떨어져 한때 4만 2천 달러까지 밀렸다.</p><p>이 와중에 AI 기업들이 NSA의 요청으로 암호학 관련 연구를 일시 중단했다는, 아직 유튜브에서 다루지 않은 뉴스도 있었다. 뉴욕타임스 보도에 따르면 익명의 소식통을 인용해 앤트로픽이 이미 10월에 ECC와 관련된 취약점을 발견했고, 오픈AI도 11월에 비슷한 것을 발견했다고 한다. 이는 양자 컴퓨터 없이도 가능한 공격이지만 ECC의 약한 버전에만 해당하며, 심각성은 아직 확인되지 않았고 두 회사 모두 확인 요청에 답하지 않았다고 한다. 수학적으로 ECC를 깰 수 있는 무언가를 발견한 것으로 보이지만, 약한 버전의 ECC라는 표현 때문에 시장이 우려했던 끔찍한 시나리오보다는 오히려 안도할 수 있는 수준일 가능성도 있다. 보통 시장은 완전히 불확실한 상태보다 무엇이 문제인지 명확해졌을 때 덜 불안해하는데, 이번에도 약한 버전의 ECC라는 설명이 시장을 다소 진정시키는 데 도움이 되었을 수 있다. 이 외에도 클로드가 암호 해독이나 정수론 관련 연구를 차단하고 있다는 이야기들도 있다.</p><p>이런 상황에서 24시간 전 4만 6천 달러였던 비트코인이 5만 달러를 넘어서며 9퍼센트나 급등했는데, 그 배경에는 두 가지 긍정적 뉴스가 있었다. 첫째, 비트코인 개발자 10명이 양자 컴퓨터에 대비할 수 있는 보안 강화안 초안을 발표했다. 아직 완벽하지 않고 비트코인 보유자들의 합의가 필요하며, 새로운 암호 체계로 전환하려면 기존 지갑 보유자들이 모든 자산을 새 주소로 옮겨야 하는 등 과제가 남아 있지만, 관련 논의가 시작되었다는 점 자체가 의미가 있다.</p><p>둘째, 더 결정적인 것은 구글 퀀텀AI가 발표한 논문이다. 구글 퀀텀AI는 구글 내에서 양자 관련 연구를 하는 조직으로, 이 논문에 따르면 영화에 나올 법한 거대한 양자 컴퓨터로도 보통 비트코인 암호를 해독하는 데 5분이 걸리지만, 그런 거대한 컴퓨터 13대를 연결하고 전날 밤 엄청난 사전 준비 작업을 거치면 21초 만에 해독할 수 있다는 것이다. 다만 각 양자 컴퓨터는 약 50만 큐비트가 필요한데, 현재 구글의 최고 성능 칩은 105큐비트에 불과하다. 즉 구글은 현재 존재하지도 않는 타임머신급 장비 13대를 동원해 21초 만에 은행을 털 수 있다는 청사진을 내놓은 셈이며, 결론적으로 현재 기술로는 사실상 불가능하다는 것이 이 논문의 핵심이다. 이 소식으로 비트코인이 당분간 안전하며 해독이 사실상 불가능하다는 것이 입증된 셈이 되어 안도 랠리가 나타났고, 비트코인 추가 하락에 베팅했던 숏 포지션들이 대거 청산되면서 가격이 5만 달러를 뚫고 계속 올랐다.</p><p>다만 주의할 점은 오늘 상승을 이끈 구글의 논문과 지난주 비트코인 급락을 유발한 AI 기업들의 발견은 서로 다른 사안이라는 것이다. 구글의 논문은 양자 컴퓨터가 존재한다는 전제에서 출발하는 반면, 앤트로픽과 오픈AI의 발견은 암호화를 뒷받침하는 수학 자체에 근본적인 결함이 있을 수 있다는 내용이다. 암호화는 수학에 기반하는데 그 수학에 구멍이 있을 수 있다는 것이고, 실제로 뉴욕타임스는 양자 컴퓨터가 아니라 지금의 일반 컴퓨터로도 공격이 가능할 수 있다고 보도했다. 따라서 둘은 별개의 사안으로 봐야 하지만, 시장은 이와 무관하게 구글 논문 소식에 안도하며 상승했다. 적어도 양자 컴퓨터에 대해서는 안전하다는 점이 확인된 것에 시장이 안도한 것으로 보인다.</p><p>비트코인 이야기는 여기까지고, 나스닥은 큰 움직임이 없다. 금리를 결정하는 FOMC 회의를 앞두고 있어 다들 결과를 지켜보는 중이라 먼저 움직일 이유가 없기 때문이다. 다만 오늘 가장 중요한 것은 오히려 엔비디아이며, FOMC보다 더 중요할 수도 있다. 엔비디아는 분기보고서인 10-Q를 원래 기한까지 제출하지 못했는데, 정확한 이유는 추측만 가능하며 메가스피드와 황 회장 관련 이슈 때문이라는 추측이 있다. 엔비디아는 5일의 제출 연장이 허용되어 있고 현재 그 연장 기한 마지막 날이 오늘이다. 세마포라는 매체에 따르면 엔비디아가 오늘 기한까지 10-Q를 제출할 수 있을 것이라는 뉴스가 돌고 있으며, 이 영향으로 엔비디아 주가는 아직 소문 단계라 조심스럽게 약 2.82퍼센트 오르고 있다.</p><p>엔비디아의 10-Q 제출 이후 시장이 움직일 수 있는 시나리오는 대략 세 가지다. 첫째, 제출이 깔끔하게 기한 내에 이루어지고 수치가 기존 발표 실적과 일치하며 별 문제가 없다면 안도 랠리가 나타날 것이다. 둘째, 제출은 하되 매출 이연이나 이번 분기에 반영되어야 할 매출이 다음 분기로 넘어가면서 이번 분기 실적이 줄어들거나, 메가스피드 관련 공식 발표로 불편한 질문들이 제기되는 등 변수가 있다면 주가에 좋지 않을 것이다. 셋째, 기한을 아예 놓치는 경우인데, 이 경우 증자나 채권 발행 같은 자금 조달이 어려워지고 내부자 매도에도 제약이 생기는 등 여러 문제가 생길 수 있다. 다만 12월 9일 기한을 놓치는 것의 진짜 피해는 엔비디아에 대한 직접적 타격보다 시장 신뢰의 붕괴에 있다. 엔비디아 같은 회사가 이미 한 번 연장을 받고도 문제를 해결하지 못했다는 사실 자체가 시장 신뢰에 큰 타격이 될 수 있기 때문에, 이는 엔비디아에 분명히 나쁜 시나리오다. 화자는 FOMC 결과까지 기다리려 했으나 먼저 잠들 것 같다며, 엔비디아 상황과 금리 이슈가 잘 마무리되고 암호화폐 시장도 안정되기를 바란다는 말로 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=hor31r4QTkw" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-3">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Schuka World (슈카월드)</div>
+          <div class="title">이삭토스트 화제로 인해 관련주 등장?</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이삭토스트가 화제가 되자 투자자들 사이에서 관련주로 이삭엔지니어링과 자이언트스텝이 거론되었던 일화를 다루는 내용이다. 먼저 이삭엔지니어링이 이삭토스트 때문에 주가가 많이 올랐다는 이야기가 나오면서, 이 회사가 이삭토스트 기계를 만드는 기업이라는 소문이 돌았다. 그러나 실제로 찾아보니 이삭엔지니어링은 이삭토스트와 지분 관계나 사업적 연관성이 전혀 없는 회사로 확인되었다. 단지 이름이 비슷하다는 이유만으로 루머가 퍼졌던 것이며, 집단 지성을 통해 이러한 근거 없는 소문을 퍼뜨리지 말아야 한다는 점을 강조한다. 이어서 자이언트스텝이라는 기업이 미국 연방공개시장위원회, 즉 FOMC의 수혜주로 30% 상승할 것이라는 이야기가 등장한다. 이 역시 사실 확인을 해보니 전혀 근거가 없는 낚시성 정보였으며, 자이언트스텝은 실제로는 콘텐츠 기술, 메타버스, 버추얼 분야와 관련된 기업으로 FOMC와 관련된 테마주가 전혀 아니라는 것이 밝혀진다. 연준의 통화정책 관련 테마주라는 설정 자체가 말이 되지 않는 황당한 루머였던 것이다. 전체적으로 이 영상은 특정 이슈나 화제가 발생했을 때 근거 없이 떠도는 관련주 루머들이 얼마나 비합리적이고 근거 없이 퍼지는지를 실제 사례를 통해 보여주며, 투자자들이 이러한 소문에 쉽게 속아 넘어가는 한국 주식시장의 세태를 풍자하고 있다. 이름이 비슷하다는 이유만으로, 혹은 특정 금융 이벤트와 억지로 연결지어 테마주로 포장되는 경우가 많다는 점을 비판적으로 짚으며, 투자 정보를 접할 때 반드시 사실 확인이 필요하다는 메시지를 전달하고 있다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/cTzSq-nwixM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-4">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Schuka World (슈카월드)</div>
+          <div class="title">가치투자의 대가 워런 버핏 96세로 별세</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>워런 버핏이 12월 1일 96세의 나이로 별세했다. 1930년생인 그는 세계에서 가장 존경받는 투자자로 불리며 오마하의 현인이라는 별명으로 유명했고, 창업하지 않고 인수하여 키운 버크셔 해서웨이를 1조 달러가 넘는 글로벌 대기업으로 성장시켰다.</p><p>버핏은 작년 추수감사절 주주서한에서 &quot;천 가지 방법 중 하나로 누군가를 돕는 것은 그 자체로 세상을 돕는 것이다. 그러므로 친절은 비용이 들지 않지만 그 가치는 값을 매길 수 없다&quot;는 문구를 남겨 큰 화제가 되었다. 올해 그의 마지막 주주서한에서는 여기에 &quot;친절은 복리로 불어난다&quot;는 말을 덧붙였다. 그는 벤저민 그레이엄, 조 로젠필드, 톰 머피 같은 은인들에게서 아무 대가 없이 큰 도움을 받았다며, 사람은 혼자 살 수 없으니 친절하라고 당부했다. 또한 이번 추수감사절에는 자신에게 친절을 베푼 사람들에게 감사를 표현하고, 나아가 스스로 누군가의 은인이 되어보라고 권했다.</p><p>버핏은 어린 시절부터 부자가 되겠다는 야망이 컸다고 전해지며, 10대부터 투자에 두각을 나타낸 투자 신동이었다. 1982년, 52세에 포브스 400대 부자 명단에 처음 이름을 올렸을 당시 자산은 2억 5천만 달러였다. 흥미롭게도 그의 막대한 재산의 95%는 65세 이후에 축적된 것으로, 현재 총자산은 약 200조 원에 이른다. 버크셔 해서웨이 주가는 1980년대 초 이후 약 6만 퍼센트 상승했으며, 같은 기간 S&amp;P500 지수는 4400% 상승에 그쳤다. 버크셔는 60년간 연평균 복리 수익률 19.7%를 기록했다.</p><p>버크셔의 현재 포트폴리오는 애플, 아메리칸 익스프레스, 코카콜라, 알파벳, 뱅크오브아메리카, 셰브론, 옥시덴탈, 일본 종합상사들, 크래프트 하인즈 순으로 구성되어 있으며 대부분 소비재, 에너지, 금융 관련 기업들이다. 특히 코카콜라는 버핏을 상징하는 투자로 꼽힌다. 그는 어린 시절 콜라를 팔며 호감을 느꼈고, 1987년 블랙먼데이로 주가가 폭락했을 때 대량 매수한 뒤 지금까지 단 한 주도 팔지 않았다. &quot;훌륭한 기업과 훌륭한 경영진을 보유하고 있다면 가장 좋은 보유 기간은 영원이다&quot;라는 유명한 말도 이때 나왔다. 투자금 약 13억 달러(약 2조 원)는 현재 370억 달러(약 55조 원) 가치로 불어났고 매년 약 1조 원의 배당도 받고 있다.</p><p>버핏은 전통적으로 기술주 투자를 꺼린 것으로 유명했고, 닷컴버블 당시 애플을 공매도해야 할 기업이라고 언급하기도 했다. 하지만 2016년 말부터 애플 주식을 매수하기 시작해 2018년까지 5.2% 지분을 약 360억 달러(약 50조 원)에 사들였다. 그가 생각을 바꾼 계기로 유명한 일화는, 부하 직원이 택시에 아이폰을 두고 내렸을 가능성에 넋이 나간 듯 안절부절못하는 모습과 손녀들이 식사 중에도 휴대폰만 바라보는 모습을 보고 애플이 단순한 IT 기기가 아니라 대체 불가능한 소비재 주식임을 깨달았다는 것이다. 이 투자는 현재까지 보유분 기준 약 8~10배, 2024~2025년경 매도한 물량 기준 약 5배의 수익을 낸 것으로 알려져 있으며, 금액 규모로는 버크셔 역사상 최대 투자로 꼽힌다.</p><p>그 외에도 2008년 금융위기 당시 &quot;미국 경제의 밝은 미래에 베팅하겠다&quot;며 철도 기업 벌링턴 노던 산타페를 약 260억 달러에 인수해 상장폐지시켰고, 1963년 샐러드 오일 스캔들로 주가가 폭락했던 아메리칸 익스프레스를 저가에 매수해 현재 최대주주(지분 22%)가 되었다. 개인적으로 좋아했던 씨즈캔디는 자본투자나 연구개발이 거의 필요 없으면서도 꾸준히 현금을 창출하는 꿈의 기업이라고 평가했다. 2008년에는 찰리 멍거의 권유로 중국 전기차 업체 비야디(BYD)에 2억 3천만 달러를 투자해 14년 만에 20배의 수익을 올렸고, 2019년 7월에는 일본 종합상사 다섯 곳에 약 150억 달러(약 21조 원)를 투자해 이후 코로나19, 러시아-우크라이나 전쟁, 트럼프발 관세 전쟁 등을 거치며 자산가치가 약 3배로 불어났다.</p><p>버핏 투자의 공통된 특징은 미국 소비에 대한 무조건적인 신뢰와, 대체 불가능한 소비재 기업을 가격이 쌀 때 사들이는 가치투자 방식이다. &quot;남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워져라&quot;는 그의 유명한 조언이다.</p><p>버핏의 재산 200조 원 중 99%는 생전에 기부하기로 약속되어 있으며, 자녀들은 신탁을 통해 1%만 받는다. 이미 2006년부터 빌 앤 멀린다 게이츠 재단에 막대한 금액을 기부해왔고, 유언에 따라 버크셔 주식 전량이 2034년 말까지 자선단체에 기부되어야 한다. 버크셔 이사회 의장직은 아들 하워드 버핏이 맡게 되며, 버핏은 &quot;그는 내 아들이기 때문&quot;이라고 설명했다. 후계 최고경영자는 그렉 아벨이며, 버크셔는 3569억 달러(약 400조 원이 넘는)의 현금을 보유하고 있다.</p><p>버핏의 별세 소식에 애플, 코카콜라, 빌 게이츠, 르브론 제임스, 마이클 버리, 마이클 세일러, 오바마 전 대통령, 연준 의장 케빈 워시, 재무장관 베센트 등 각계 인사들이 추모 메시지를 남겼다. 생전 그는 &quot;미국에 베팅하지 말라&quot;는 말로 미국 경제에 대한 낙관론을 자주 표현했으며, &quot;뛰어난 기업의 주식을 보유하고 있다면 가장 좋은 보유 기간은 영원&quot;, &quot;상승장에서 수익을 자신의 실력으로 착각해서는 안 된다&quot;, &quot;손쉬운 돈만큼 사람의 이성을 마비시키는 것은 없다&quot;, &quot;사람을 파멸시키는 가장 큰 원인은 술과 레버리지&quot;, &quot;현금은 기업에게 있어 사람의 산소와 같다&quot; 등의 명언을 남겼다. 지난 5월에도 그는 현재 시장 과열에 대해 &quot;이것은 투자가 아니라 투기와 도박&quot;이라고 경고한 바 있다. 성공의 기준에 대해 그는 &quot;당신이 사랑하는 사람들이 당신을 사랑하는가&quot;라는 질문으로 답했으며, 이는 그가 남긴 마지막 메시지 중 가장 깊은 울림을 준 말로 꼽힌다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=-2CmSWwXTGY" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-5">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">6억 대출 캡 벗겨버리는 &#x27;이 대출&#x27; 자본금 10억으로 25억 상급지 갑니다 [플팩 강연옥 대표 2부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이 영상은 대출을 활용해 상급지로 갈아타려는 사람들을 위한 전략을 다루는 내용이다. 강연옥 대표는 최근 상담을 받는 사람들의 대부분이 자본금 10억 원 정도를 보유하고 있는데, 이 정도 자본으로 15억짜리 집을 사면 단순한 수평 이동이나 소폭 상향에 불과해 의미 있는 갈아타기가 되지 않는다고 말한다. 15억에서 25억 구간으로 가야 의미 있는 상급지 이동이 되는데, 대출 한도에 막혀 쉽지 않은 상황에서 이주비 대출이 2억, 4억, 6억 원의 대출 캡을 우회할 수 있는 핵심 수단이라고 설명한다.</p><p>무주택자와 유주택자, 다주택자의 고민은 서로 다르며, 대출을 레버리지로 자산을 키워본 경험이 있는 사람일수록 대출 지원의 힘을 알고 적극적으로 활용하려 한다. 반면 무주택자는 현금 자산과 조건이 더 좋아도 경험이 없어 불안해하고 급매가 나와도 망설이는 경우가 많다고 지적한다. 2023~2024년 서울 신축 대단지를 생애최초나 신생아 특례 등으로 매수한 사람들의 성공 사례를 언급하며, 전세 보증금 반환 전략만 있다면 생애최초 대출 등을 활용해 무리해서라도 진입하는 것이 좋다고 조언한다. 다만 이는 가족 상황과 재정 준비 정도에 따라 다르므로 모두에게 매수가 정답은 아니라고 강조한다.</p><p>월세와 전세대출 이자 비교 예시로, 보증금 5천만 원에 월세 150만 원을 내는 경우보다 3억 전세대출(금리 4.6%)로 전환하면 월 이자가 120만 원 이하로 더 유리하다고 설명하며, 전세대출 금리와 주담대 금리를 비교해 전세로 살지 매수할지 결정해야 한다고 말한다.</p><p>주택 가격대별 대출 전략도 설명한다. 6억 이하는 보금자리론(DTI만 보고 최대 4.2억, 금리 5%대 초반이나 DSR보다 유리), 9억 이하는 신생아 특례대출(출산·입양 가구 대상, 최대 4억, 나머지 5억은 자기자본 필요)을 활용할 수 있다. 9억~12억 구간은 정책대출 없이 은행 대출에 의존해야 하며, 자본금 9억 정도는 15억대 아파트보다 재개발 이주권을 통해 신축 대단지 입주권을 선점하는 쪽으로 관심이 옮겨가고 있다고 설명한다.</p><p>일반 무주택자는 비규제지역에서 LTV 70%로 유리하고, 생애최초자는 토지거래허가구역에서도 갭투자가 가능하며 15억 이하 매입 시 LTV 70%, 최대 6억까지 전세보증금 담보 후순위 대출도 가능하다고 소개한다. 등기 및 잔금은 허가구역 내 4개월 이내 완료해야 하지만 입주는 유예되며, 의무 거주 기한도 2028년에서 2029년으로 늦춰졌다고 언급한다.</p><p>매도 시점을 고려한 입지 선정으로는 역세권 위주의 구축, 학군·인프라·직주근접을 꼽으며 경기·인천은 특히 교통이 최우선이라고 강조한다.</p><p>대출 조언에서는 은퇴를 앞둔 50~60대에게는 대출을 줄이고 상환 가능한 수준으로 마지막 거처를 정리하라고 권하는 반면, 경제활동이 활발한 20~40대에게는 &quot;대출력&quot;을 키워 내집마련과 갈아타기에 적극 활용하라고 조언한다. 은퇴 후에는 소득 증빙이 어려워 대출이 사실상 막히므로 재직 중에 미리 활용해야 한다고 설명한다.</p><p>상환 능력을 높이는 방법으로는 본업에 충실하며 몸값을 올리고, 부수입이나 사이드 비즈니스로 현금흐름을 늘리는 것이 중요하다고 말하며, DSR 규제는 앞으로 완화되기보다 강화될 가능성이 높다고 전망한다.</p><p>이주비 대출이 주목받는 이유로는 DSR을 보지 않기 때문에 2억·4억·6억 대출 한도를 우회해 25억 이상의 상급지 매입도 가능하다는 점을 들며, 다만 재개발은 사업이기 때문에 리스크가 있으므로 관리처분인가 이후 단계에 투자하는 것을 권장한다. 조합원 지위 승계 가능 여부, 분양권 전매 제한, 감정가와 비례율에 따른 조합원 분담금 등을 꼼꼼히 따져야 하며, 사업시행인가 단계에서는 이주비 대출이 거의 나오지 않고 일반 담보대출을 이용해야 한다고 설명한다. 서울인 등 지역의 프리미엄 하락 사례를 들며 재개발 투자가 무조건 안전한 것은 아니라고 경고한다.</p><p>이주비 대출의 &quot;독소조항&quot;으로는 추가 주택 구입 금지 특약, 입주 의무(완공 후 6개월 내 입주 등) 및 처분 조건이 붙는 경우가 있다고 언급하며, 개포 5단지 사례를 예로 든다. 기본 이주비 대출(규제지역 LTV 40%, 최대 6억)에 추가 이주비 대출을 더할 수 있는데, 추가 이주비 대출은 조합과 협력은행에 따라 조건이 다르고 구입 금지나 입주 의무가 없는 경우도 있어 금리가 1~2% 높더라도 이를 선택하는 사람도 있다고 설명한다. 같은 입지라도 단지별로 이주비 대출 승계 가능 여부가 달라 투자 매력도에 차이가 난다고 말한다.</p><p>계약 시 특약으로는 조합원 지위 승계가 불가능하거나 이주비 대출 승계가 안 될 경우 계약을 무효로 하고 계약금을 반환받는 조항을 반드시 넣을 것을 권장한다. 이주비 대출은 DSR을 보지 않으므로 상환 능력과 신용만 문제없으면 대체로 승인되지만, 이후 잔금 및 분담금 상환 계획이 더 큰 고민거리라고 말한다.</p><p>마지막으로 현재 시장은 패닉바잉이나 추격매수보다는 관망기에 가깝다고 보며, 담보 이주비 대출 등 틈새 전략을 활용해 상급지로 갈아탄 사례들을 언급하면서 내년에는 고가 주택 대출 규제가 더 강화되고 대출 한도가 더 낮아질 가능성이 있으므로, 준비된 사람은 지금 기회를 적극적으로 활용하되 자신의 상황을 정확히 파악하고 공부한 뒤 신중하게 결정하라고 당부하며 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=JxIuOLskAdo" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-6">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">지방에 월세 살면서 보유한 서울 아파트, 지금 팔아야 할까요? [바이집 상담소]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>지방 근무 중인 무주택 아닌 1주택자로 서울 사당동 재건축 초기 단지 아파트를 보유하고 있는 상담 신청자의 사례이다. 2021년 고점에 지방 아파트를 매도했고, 현재 보유 중인 서울 아파트도 당시 고점 근처인 14억 3천만 원에 매수해 한동안 가격 하락으로 고생했으나 지금은 회복되어 호가가 18억 원 수준까지 올랐다. 전세보증금은 약 6억 원이며 세입자는 계약갱신청구권을 사용한 상태다. 본인은 실거주한 적이 없지만 상생임대인 요건을 충족해 거주 요건을 채운 것으로 인정받고 있고, 안전진단을 통과해 재건축 추진위 단계로 진행 중이다. 대출이 많지 않고 현재는 회사 사택에 거주 중이어서 당장 거주 문제는 해결된 상태다. 다만 세제 개편안과 토지거래허가구역 규제 때문에 실거주하지 않으면 나중에 크게 불리해질 것이라는 우려를 갖고 있다. 2027년 4월 전세 계약이 끝나는 시점에 상생임대인 혜택을 받아 세금을 줄여 매도하면 약 11억 원의 현금을 손에 쥘 수 있을 것으로 예상하지만, 2029년이나 2031년까지 보유를 끌고 가면 비거주 비과세 요건을 충족하지 못해 세금 부담이 커지거나 조합 설립 이후에는 아예 매도가 어려워질 수 있다는 점도 걱정하고 있다. 반대로 지금 바로 매도하면 서울의 신축 가능성이 높은 아파트를 너무 일찍 처분하는 것은 아닌지 고민하고 있다. 신청자가 떠올린 선택지는 세 가지다. 첫째, 2027년 전세 종료 시점에 매도하고 세금을 낸 뒤 남은 자금으로 다른 재개발 구역 등에 재투자하는 방법. 둘째, 회사 사택 거주가 끝나는 2029년까지 보유하다가 매도 자금과 대출을 더해 현재 거주 중인 지방 도시에서 2급지나 3급지 아파트를 매수해 실거주 안정을 도모하는 방법. 셋째, 조합 설립 여부와 상관없이 끝까지 보유하며 서울의 미래 가치에 베팅하고, 2030년 이후에는 사택을 나와 월세로 버티면서 가족 전체가 결국 서울로 이주하는 것을 목표로 하는 방법이다. 또한 전용 84㎡ 대신 59㎡로 평형을 줄이면 약 2억 원의 환급금을 받을 수 있다는 이야기도 들었다고 덧붙였다.</p><p>상담에 참여한 전문가들은 매도보다는 보유를 유지하는 쪽을 권했다. 첫 번째 이유는 세제 개편안이 아직 확정되지 않았고 세금 제도는 정권이나 시장 상황에 따라 매년 바뀔 수 있는데, 아직 확정되지도 않은 안을 근거로 매도를 결정하는 것은 위험하다는 점이다. 두 번째 이유는 실제 세금 부담 수준이다. 매수가 14억 3천만 원에서 현재 호가 18억 원으로 약 3억 7천만 원 오른 수준이면 세금 부담이 그렇게 크지 않으며, 수십억 원대 자산 상승을 겪는 사람들이 걱정할 수준이지 이 경우는 크게 걱정할 필요가 없다는 의견이었다. 오히려 지금 매도한 뒤 집값이 더 오르면 그때 느낄 상실감이 세금을 내는 고통보다 훨씬 클 것이라는 점도 지적됐다. 세 번째 이유는 매도 후 자금 운용의 어려움이다. 매도 시 보증금을 제외하고 세후 약 11억 원 정도의 현금이 남는데, 서울 및 수도권 주요 지역은 토지거래허가구역으로 묶여 있어 지방 거주자는 매수가 불가능하고, 비규제지역에서는 이 정도의 큰 자금을 투입할 만한 마땅한 투자처를 찾기 어렵다는 것이다. 예컨대 요즘 인기 지역인 산본에 3~4억 원대로 한 채를 매수한다 해도 남은 8억 원가량을 어디에 둘지 애매해진다는 설명이다. 부동산은 자산을 담는 그릇 역할을 하는데, 세금을 내고 자산을 현금화해도 이를 담을 마땅한 그릇이 없다면 그냥 보유하며 세제가 보다 합리적으로 바뀌는 시점을 기다리는 것이 낫다는 결론이다. 또한 처분하지 않는 한 양도소득세가 발생하지 않고, 현재 가격 수준에서는 보유세인 종합부동산세가 급격히 커질 정도의 구간도 아니며, 재건축에 들어가면 종부세 자체가 부과되지 않는다는 점도 짚었다. 다만 안전진단을 통과해 추진위 단계일 뿐 아직 정비구역 지정도 되지 않은 초기 단계이므로 지나치게 높은 기대는 경계해야 한다는 점도 함께 언급됐다.</p><p>전문가들은 신청자가 서울을 완전히 떠나면 추후 서울 재진입이 매우 어려워질 가능성이 크다는 점을 가장 큰 리스크로 짚었다. 최근 재건축 조합원 입주권을 선점하려는 수요가 커지면서 초기 재건축, 재개발 단지의 프리미엄이 높아지는 추세인데, 이는 조합원 분양가가 일반 분양가나 청약, 일반 매매보다 저렴하기 때문에 앞으로도 이런 선호 현상이 지속될 것이라는 전망이다. 재건축은 입지와 기반시설이 양호한 지역의 노후 주택을 허물고 새로 짓는 것이고, 재개발은 기반시설이 열악한 지역에서 이루어지는 것이라 원칙적으로는 재건축이 더 유리하지만, 재건축은 실거주자만 조합원이 될 수 있어 거주 요건이 없는 사람들이 재개발 투자로 몰리는 경향도 있다고 설명했다. 다만 신속통합기획으로 진행되는 사업은 실거주 요건이 있는 반면, 임대사업자로 등록하면 거주하지 않아도 되는 방식으로 입지가 좋은 지역에 투자하는 사람들도 있다고 덧붙였다. 초기 단계이면서 대지지분이 높고 세대수가 1500세대 이상으로 예상되는 구역을 선별해 매수한다면 후회가 적을 것이라는 조언도 있었다.</p><p>지방에서 거주하며 서울에 집 한 채를 보유하는 전략이 앞으로도 유효한지에 대해서는, 지방 인구가 구조적으로 줄어드는 추세이고 공공기관이나 기업이 지방으로 이전하더라도 가족 전체가 함께 내려가기보다는 주중에는 따로 지내는 형태가 많아, 지방에 정착한 사람들이 서울에 별도의 집을 마련하거나 보유하려는 경향은 앞으로도 이어질 것이라는 의견이 제시됐다. 용산처럼 입지가 우수한 지역에서 재개발이 다수 진행되고 있는 점도 이러한 흐름을 뒷받침한다. 지방 광역시 내에서도 양극화가 벌어지고 있어 지방의 최상급지라 하더라도 수도권에 비해 수익률이 떨어질 가능성이 크다는 의견도 있었는데, 지방이라는 빙산이 전체적으로 녹아내리고 있는 와중에도 일부 상급지는 남아 있지만 장기적으로는 점차 축소되는 흐름이라 확률적으로는 수도권이 더 유리하다는 진단이다. 수도권 집중은 공공기관 한두 곳을 지방으로 분산 이전한다고 해결될 문제가 아니며, 대학 진학과 취업이 서울에 집중되어 있는 구조 자체가 쉽게 바뀌지 않는다는 점도 짚었다. 세종시로의 이전 수요에 대해서도, 공무원들이 실제로 가족 전체를 이주시키기보다는 교통 여건 개선으로 주말부부 형태를 유지하는 경우가 많아 매매보다는 전월세 수요 증가에 그칠 가능성이 크고, 공공기관 이전이 서울의 주택 수요를 크게 완화시키지는 못할 것이라는 전망도 제시됐다. 결론적으로 전문가들은 신청자에게 세제 개편안의 불확실성, 상대적으로 크지 않은 세금 부담, 매도 후 마땅한 재투자처의 부재, 서울 재진입의 어려움 등을 종합적으로 고려할 때 보유 중인 사당동 재건축 아파트를 매도하지 말고 계속 보유할 것을 권고했다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=GwVyApkhcsc" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-7">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">비참한 노후 피하려면 당장 ‘이것부터&#x27; 하세요 [박종연 부장 3부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>박종연 부장이 전하는 은퇴 준비와 연금 투자에 관한 내용이다. 국민연금 평균 수령액은 월 70만원 정도에 불과한데, 노후 생활비로는 월 300만원 이상이 필요하기 때문에 연금저축, ISA, IRP 같은 세제혜택 계좌부터 최대한 일찍 채워야 한다는 것이 핵심 메시지다.</p><p>그는 교장으로 45년 재직한 아버지가 IMF 직후 고금리를 믿고 퇴직금을 일시금으로 받았다가, 이후 금리가 급락하면서 이자만으로 생활비를 충당하지 못해 원금까지 헐어 쓰며 노후에 후회하는 모습을 보고 연금의 중요성을 깨달았다고 한다. 죽을 때까지 꾸준한 현금흐름을 만들어주는 연금이 목돈보다 훨씬 중요하다는 것이다.</p><p>인생의 현금흐름을 보면 태어나서 30세까지는 지출이 수입보다 많은 적자 구간이고, 30세부터 60세까지 약 30년은 수입이 지출을 초과하는 흑자 구간이며, 60세 이후에는 다시 지출이 수입을 초과한다. 결국 30세에서 60세까지의 30년이 평생 벌어서 노후를 준비해야 하는 유일한 기간인데, 이 기간에 결혼, 육아, 내 집 마련까지 해야 하다 보니 은퇴 준비가 쉽지 않은 것이 한국의 현실이라고 설명한다.</p><p>한국 60세 이상 가구의 평균 순자산은 약 5억원이지만 중위값은 3억원이 채 안 되고, 부부 기준 은퇴 후 필요한 생활비는 월 300만에서 350만원, 연간 약 3600만원이며 기대수명이 늘어 은퇴 후 30년을 더 살아야 하니 산술적으로 10억원 가량이 필요하다. 그러나 실제 보유 자산은 평균 3억원 수준이고 국민연금도 월 70만원에 불과해 구조적으로 많은 사람이 노후 빈곤에 빠질 수밖에 없다고 지적한다. 그는 개미와 베짱이 우화를 언급하며 경제활동이 가능한 시기에 미리 노후를 위한 식량을 비축해야 한다고 강조한다.</p><p>본인이 추구하는 개념은 &#x27;골든 리타이어먼트&#x27;로, 30세부터 60세까지 수입이 지출을 초과하도록 벌고 저축하고 연금에 투자해 은퇴 시점에 준비된 상태가 되는 것이다. 최근 유튜브 등에서 40대, 50대에 파이어족을 달성했다는 식의 콘텐츠가 과도하게 미화되고 있는데, 경제활동이 가능한 한 오래 일하는 것이 바람직하며 노동 자체에 분명한 미덕이 있다고 말한다. 조기 은퇴를 원하는 마인드를 바꿀 필요가 있으며, 부득이하게 일을 그만두게 된다면 지출과 수입을 시뮬레이션해 재무 계획을 세워야 하고, 수입을 늘릴 수 없다면 지출을 줄이는 것이 맞다고 조언한다.</p><p>퇴직금은 일시금으로 받지 말고 반드시 연금계좌로 이체해 10년 이상 연금으로 수령해야 퇴직소득세 감면 혜택을 받을 수 있다. 또한 연금계좌는 여러 개로 나눠 관리해야 하는데, 돈마다 적용되는 세금이 다르기 때문에 인출 순서를 원하는 대로 조절하려면 연금저축 1, 2와 IRP 1, 2 등 네 개 정도의 계좌로 나누어 운용하는 것이 좋다고 추천한다.</p><p>자신의 저서 제목인 &#x27;월 1000만원 연금 부자&#x27; 이야기도 들려준다. 본인은 50세이며 군 제대 후 25세에 입사해 25년간 국민연금을 납부했고, 10년 더 일해 정년인 60세까지 35년을 채운 뒤 60세부터 65세까지 임의로 계속 납부하면 총 40년을 채워 소득대체율 40%를 적용받아 65세부터 국민연금만으로 월 300만원을 받을 수 있다고 설명한다. 여기에 35년간 쌓은 퇴직연금 원금 약 3억 5천만원을 ETF 등으로 운용해 10년간 두 배로 불려 약 7억원을 만들고 이를 20년에 걸쳐 나누면 월 300만원 정도가 되며, 20대 중반에 가입한 고금리 확정형 개인연금에서 추가로 월 400만원을 받을 수 있어 70대에는 국민연금 300만원, 퇴직연금 300만원, 개인연금 400만원을 합쳐 월 1000만원의 연금을 받게 될 것이라고 전망한다. 이는 특별한 행운이 겹친 사례이지만, 30년 정도 국민연금과 퇴직연금을 성실히 납부하고 매년 세액공제 한도인 900만원까지 개인적으로 투자하면 누구나 월 400만에서 500만원 수준의 연금소득을 만드는 것이 충분히 가능하다고 말한다.</p><p>최근 삼성전자, SK하이닉스 등 주가 급락으로 연금계좌 투자자들의 우려가 큰데, 그는 개별 종목보다 나스닥100, S&amp;P500 등 국내 상장 ETF에 투자할 것을 권한다. 연금계좌 투자에는 세 가지 절세 혜택이 있는데, 첫째 연간 900만원 한도로 납입하면 총급여 5500만원 이하 기준 16.5%인 약 150만원을 세액공제로 돌려받고, 둘째 일반 계좌라면 이자와 배당에 15.4% 원천징수되는 세금이 연금계좌에서는 인출 전까지 과세이연되어 복리 효과를 누릴 수 있으며, 셋째 55세 이후 연금으로 수령하면 연령에 따라 3.3%에서 5.5%의 저율 연금소득세만 부담하면 된다는 것이다. 다만 55세 이전에는 인출할 수 없다는 단점이 있으므로 당장 필요하지 않은 자금으로 운용해야 한다고 조언한다.</p><p>노후에는 의료비와 간병비 등 추가 지출이 발생하는데, 이는 기대수명이 늘어난 데서 비롯된 문제이며 건강하게 오래 살거나 아프게 오래 사는 두 갈래 길 중 하나를 맞이할 수밖에 없다고 말한다. 보험으로 대비하지 못했다면 목돈 지출에 대비한 별도 자금을 마련해야 한다고 조언하며, 가능하다면 60세까지는 계속 일하는 것이 건강과 노후 준비 모두에 유리하다고 강조한다.</p><p>40대, 50대에 아직 연금 준비가 안 된 사람을 위한 계좌 구성 순서도 제시한다. 먼저 내 집 마련이 선행되어야 하고, 그 이후 여유자금이 있다면 연금저축에 600만원, IRP에 300만원을 채워 세액공제 한도 900만원을 모두 채우는 것이 1순위다. 여력이 더 있다면 연간 2000만원, 5년간 최대 1억원까지 납입 가능한 ISA 계좌를 활용하는데, 이는 수익 중 일정 금액까지 비과세이고 초과분도 9.9% 분리과세로 종합소득 합산을 피할 수 있어 유리하다. 그래도 자금이 남는다면 세액공제는 받지 못하지만 추가로 1800만원까지 납입 가능한 별도의 연금저축계좌를 만들어 과세이연과 저율과세 혜택은 유지하면서 필요시 자유롭게 인출할 수 있는 자금으로 활용할 것을 권한다. 이렇게 하면 연간 최대 3800만원까지 투자할 수 있다.</p><p>연 7% 수익률을 목표로 하는 것이 적당하며, 그 이상은 위험하고 그 이하는 지나치게 보수적이라고 본다. 72의 법칙에 따르면 연 7% 수익률로는 원금이 약 10년 만에 두 배가 되며, 매년 3800만원씩 10년간 적립식으로 투자하면 원금 약 3억 8천만원이 약 5억 5천만원으로 불어난다는 시뮬레이션 결과를 제시한다. 5억원 이상이 쌓이면 배당주, 리츠, 커버드콜 등 연 10% 수익률 상품에 투자해 연 5000만원, 월 약 350만원의 현금흐름을 만들 수 있어 원금을 조금씩 헐어 쓰더라도 충분히 생활이 가능하다고 설명한다.</p><p>마지막으로 연금 투자를 한마디로 요약하는 &#x27;오삼순&#x27; 이라는 표현을 제시한다. &#x27;오&#x27;는 복리 효과를 극대화하기 위해 최대한 일찍 시작해야 한다는 것, &#x27;삼&#x27;은 자산을 분산하고 장기간 분할 매수하며 리밸런싱하는 세 가지 투자 원칙을 지키는 것, &#x27;순&#x27;은 여러 연금계좌를 특성에 맞게 나누어 보유하고 인출 시 순서를 지켜 세금을 절약하는 것을 의미한다고 설명하며 연금 투자를 당부한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=8l3mtGkJIiI" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-8">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">자산 가격 급등락의 시대, 부자도 놓쳤던 돈 버는 기회</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>밸류업 보고서는 매년 발표되는 자료로, 올해는 KB금융그룹이 발표한 2026 한국 부자 보고서를 바탕으로 부자들이 어떻게 부를 늘렸는지, 그리고 그들조차 놓친 기회가 무엇인지 다룬다. 금융자산 10억 원 이상을 부자, 100억 원 이상을 고액자산가, 300억 원 이상을 초고액자산가로 분류한다. 종잣돈 형성 경로를 보면 상속과 증여로 부자가 된 경우도 있지만, 근로소득, 사업소득, 금융투자, 부동산을 통해 자산을 일군 사례가 훨씬 많다. 평균적으로 약 5억에서 6억 원 정도의 종잣돈을 모은 뒤 몇 차례의 의미 있는 투자에 성공해 부자가 되었고, 평균적으로 40세 전후에 본격적인 투자를 시작한 것으로 나타났다.</p><p>특히 올해는 주식으로 돈을 벌었다는 응답이 작년 대비 크게 늘었다. 작년 말부터 주식시장이 급등해 올해 중반까지 코스피가 24년 말 대비 70%가량 상승했고, 한때는 세 배 가까이 오른 시기도 있었다. 그 결과 금융자산 10억 원 이상 보유자가 54만5천 명으로 1년 새 7만 명이나 늘었으며, 이는 전체 인구의 1%를 넘어선 최초의 기록이다. 늘어난 7만 명 중 6만8천 명이 10억에서 100억 원 구간에 속해, 이른바 중산층에서 부자로 올라선 사람들이 많았던 반면 100억 이상 구간의 증가는 상대적으로 적었다. 이는 자산 규모가 커질수록 유동성이 풍부한 삼성전자나 SK하이닉스 같은 대형주 위주로 투자할 수밖에 없기 때문이며, 이런 대형주들이 급등하면서 기존 부자들이 더욱 부유해지는 결과로 이어졌다. 올해 주식으로 수익을 낸 부자의 비율은 작년 40%에서 66%로 크게 증가해, 사실상 올해는 주식의 해였다고 할 수 있다.</p><p>그렇다면 부자들이 주식이 좋다고 집을 팔았는가 하면 그렇지 않다. 2025년 한 해 동안 부자들의 자산 중 부동산 비중은 오히려 줄어들었다가 올해 다시 소폭 늘었는데, 이는 주식으로 번 돈을 보태 더 좋은 집으로 갈아타려는 수요가 있었기 때문으로 해석된다. 실제로 주식을 팔아 마련한 자금으로 주택을 구입했다는 사례가 많이 보도되기도 했다. 다만 전체적으로 보면 부동산보다 주식 투자 비중이 훨씬 컸고, 부자들이 집을 산 이유로는 실거주 목적과 향후 가격 상승 기대가 가장 컸으며, 상업용보다는 아파트 등 주거용 부동산 선호가 두드러졌다.</p><p>올해 번 돈이 많아지면서 부자들의 최대 고민은 상속과 증여세 문제로 옮겨갔다. 수십억 원의 수익을 낸 사람들이 이를 자녀에게 물려줄 때 내야 할 세금 부담을 걱정하는 경우가 크게 늘었으며, 내년에는 절세와 자산 보호가 주요 화두가 될 것으로 보인다. 금의 경우 연초 기대와 달리 올해 내내 부진한 성과를 보여 관심이 줄어든 반면, 주식의 변동성이 컸던 만큼 ETF에 대한 관심은 작년보다 크게 늘었다. 반면 고강도 세금 규제가 이어지는 주거용 부동산에 대한 관심은 상대적으로 줄어드는 추세다.</p><p>이 설문은 코스피가 7월 급락하기 전인 6월경 진행된 것으로 보이는데, 급등 후 조정 국면에서 부자들은 그동안의 상승이 계속될 것이라는 기대를 비현실적으로 보고 있으며, 이미 충분한 수익을 거뒀다고 판단해 차익을 실현한 경우도 많았다. 뒤늦게 진입한 사람들은 단기 반등을 기대하지만 이것이 쉽지 않을 수 있다는 점을 유의해야 한다. 자산을 매도한 자금은 현재 현금으로 보유하며 관망하는 분위기가 우세한 것으로 나타났다. 추가로 공격적인 재투자를 할지, 세금을 고려해 자산을 보존할지, 혹은 추가 하락을 기다릴지 다양한 선택지 사이에서 관망세가 지배적이다.</p><p>부자들 역시 투자에 대한 아쉬움이 적지 않다. 자산군별로 기회를 놓쳤다고 느끼는지 물었을 때 약 절반이 그렇다고 답했으며, 주식에서는 너무 일찍 팔았다는 후회가 가장 많았고, 더 많이 투자하지 못했다거나 투자하려 했지만 하지 못한 경우도 있었다. ETF와 부동산에서도 마찬가지로 너무 일찍 팔았거나 사려고 했지만 사지 못했다는 후회가 공통적으로 나타났다. 결국 성과는 항상 상대적인 것이어서 부자들도 일반 투자자와 비슷한 아쉬움을 느낀다는 점이 확인됐다. 전문가들은 평생 없어도 되는 여윳돈으로만 투자하고 빚이나 레버리지를 동원하지 말라고 조언하는데, 인생을 걸고 투자하는 사람일수록 실제로 모든 것을 걸어야 하는 상황에 몰리기 쉽기 때문이다.</p><p>결론적으로 올해는 주식을 통해 7만 명의 신규 부자가 탄생했고, 이들 다수는 현재 현금을 보유한 채 양질의 고가 주택을 매입할 기회를 기다리고 있다. 반면 자신의 집을 팔아 주식에 올인한 사례는 거의 없으며, 많은 이들이 여전히 부동산에 대한 신뢰를 가지고 있다. 안타깝게도 올해를 거치며 부자와 일반 사람들 사이의 자산 격차는 더욱 벌어졌다. 투자에서 손실을 보는 경우는 대체로 욕심을 부릴 때 발생하며, 충분하다고 느끼고 내려놓을 때가 오히려 적절한 매도 시점이 되는 경우가 많다는 교훈을 전하며, 여윳돈으로 투자하고 빚을 피하며 남들이 몰릴 때 따라가지 않는 부자들의 특성을 내년에는 더 많은 사람이 실천해보기를 기대한다는 메시지로 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=86S9N4sAzNM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-9">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Andrei Jikh</div>
+          <div class="title">Silver Isn&#x27;t Really About Silver</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>실버는 사실 실버 자체에 관한 이야기가 아니라 돈, 권력, 산업, 에너지, 기술이 교차하는 지점에 관한 이야기다. 어떤 사람들은 실버 가격이 이제야 제 가치를 찾아가고 있다고 말하고, 다른 사람들은 지금이 고점이니 매수에 주의하라고 말한다. 하지만 실버 가격이 100달러까지 오를지 아니면 50달러로 다시 내려갈지는 가장 흥미로운 지점이 아니다. 정말 흥미로운 점은 약 100년 전 중국이 실버와 관련해 뼈아픈 교훈을 얻었다는 사실이다. 당시 실버는 중국에 불리하게 이용되었다. 핵심은 가공 과정을 통제하고 유통 경로를 통제하는 것이다. 그리고 지금 브릭스 국가들이 하려는 일이 바로 이것이다. 금을 이용해 신뢰를 다시 쌓고, 골드 코리도어를 통해 금을 분산된 방식으로 보관하며, 현대 세계가 없어서는 안 될 핵심 원자재인 실버와 희토류를 통제하려는 것이다. 이렇게 하면 단순히 해당 물자들의 가격에 영향을 미치는 데 그치지 않고, 누가 무언가를 만들 수 있고 누가 기다려야 하며 누가 자국 경제 자금을 조달하기 위해 손을 벌려야 하는지를 좌우하게 된다. 이것이 바로 레버리지다. 그리고 협력에서 멀어지고 있는 세계에서 레버리지는 가장 중요한 통화와도 같다. 실버는 이 이야기 속에서 다음으로 쓰러질 작은 도미노와 같은 존재다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/8AqjClNR3mg" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-10">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Andrei Jikh</div>
+          <div class="title">The Bitcoin Singularity Is Here</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>비트코인이 최근 2024년 이후 최저 수준으로 급락했는데, 그 발단은 미국 국가안보국 NSA가 발표한 하나의 경고문이었다. 이 경고문은 매우 모호하고 구체적인 내용을 담고 있지 않았지만, 테크 업계와 비트코인 시장 전체를 뒤흔들었다. 어떤 사람이 클라우드플레어 CEO에게 AI가 인터넷과 은행 시스템 전반을 보호하는 암호화 방식인 RSA 2048을 해독했는지 물었고, 그는 그보다 더 심각한 것들도 있다고 답했다. 이어서 그는 사람들에게 RSA나 타원곡선 암호화를 사용하는 모든 것이 영향을 받을 수 있다고 가정하라고 말했는데, 바로 이 타원곡선 암호화 방식이 비트코인을 보호하는 데 사용되는 기술이다. 이 발언이 알려진 지 몇 시간 만에 비트코인 가격은 2024년 이후 최저 수준으로 폭락했다. 이로 인해 AI가 비트코인의 암호화 체계를 곧 무너뜨릴 수 있는가 하는 의문이 제기되고 있다. 이에 대한 첫 번째 해석은 AI가 실제로 비트코인을 깨뜨리지는 못할 것이라는 시각이다. 이 주장에 따르면 이는 단지 AI 업계가 자신들을 실제보다 더 위협적이고 강력한 존재로 포장하려는 시도에 불과하다. 최근 앤트로픽이 사상 최대 규모의 기업공개를 단행했고 오픈AI는 1조 달러가 넘는 자금을 조달하고 있는 상황에서, 이러한 공포 심리를 이용해 AI 기업들의 기업 가치를 끌어올리고 주주들이 계속해서 주식을 매수하도록 유도하려는 의도가 있다는 것이다. 또한 만약 사람들이 개인이 직접 자산을 보관하는 자가 수탁 방식이 더 이상 안전하지 않다고 믿게 된다면, 결국 이익을 보는 쪽은 비트코인을 대신 보관해 주겠다고 나서는 은행과 상장지수펀드 ETF 발행사들이라는 점도 지적된다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/Dm2jcZf-jtM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-11">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">The Plain Bagel</div>
+          <div class="title">BREAKING: The Federal Reserve Just Broke The Stock Market</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이 작업은 제공된 트랜스크립트를 한국어로 요약하는 단순 작업이라 별도의 외부 리서치가 필요하지 않습니다. 바로 요약을 작성하겠습니다.</p><p>연방준비제도가 올해 두 번째로 기준금리를 0.25%포인트 인상했으며 앞으로도 추가 인상이 예상되는 가운데, 증시가 매우 불안정한 상황에 놓여 있다는 내용을 다루는 영상이다. 최근 주식시장은 2008년 이후 최악의 11월을 기록했고, 주택 판매는 16년 만에 최저 수준으로 떨어졌으며, 인공지능 관련 거품이 꺼지면서 경기침체로 이어질 수 있다는 우려가 커지고 있다. 영상은 먼저 1985년 이후 처음으로 뉴욕증시가 월요일부터 금요일까지 하루 23시간 거래되는 체제로 전환된 사실을 소개한다. 이는 해외 투자자들이 시차 없이 거래할 수 있고 밤사이 뉴스에 즉각 반응할 수 있다는 장점이 있지만, 새벽 시간대에는 유동성이 적어 소규모 주문만으로도 가격이 크게 출렁일 수 있고 시세 조작에 취약해지며 수면 전 충동적인 거래가 늘어날 수 있다는 부작용도 지적한다. 연초 대비 증시 상승률이 약 5%에 그쳐 평균을 밑돌고 있으며, 엔비디아의 실적 발표 지연과 인공지능 기업들 간의 순환 출자성 매출 구조에 대한 의혹이 시장의 신뢰를 흔들고 있다고 설명한다. 금리가 당분간 높은 수준을 유지할 것으로 보여 과거와 같은 유동성 장세를 기대하기 어렵다는 점도 언급된다. 2000년 닷컴버블 붕괴 당시처럼 증시가 급락 후 13~40% 반등했다가 다시 하락하는 패턴이 약 3년간 반복되었던 사례를 들며, 지금 시장이 바닥인지 추가 상승의 초입인지 구분하기 어려운 상태이고 뒤늦게 방향이 분명해질 때는 이미 손실이 발생한 뒤일 가능성이 크다고 경고한다. 현재 시장이 거의 완벽한 시나리오를 전제로 가격이 형성되어 있어 작은 악재에도 큰 충격을 받을 수 있다는 점이 특히 우려스럽다고 강조한다. 주택시장과 관련해서는 모기지 금리가 7~7.5%를 넘어서면서 질로우는 이 수준이 2027년까지 이어질 수 있다고 전망하며, 주택 판매량은 2008년 금융위기 이후 최저치로 떨어졌지만 집값은 오히려 사상 최고치를 기록하는 역설적 현상이 나타나고 있다고 설명한다. 이는 낮은 금리로 집을 산 매도자들이 원하는 가격을 받지 못하면 매물을 거둬들이는 반면, 가격에 덜 민감한 소수의 구매자들만 거래를 성사시키면서 평균 가격이 높게 유지되기 때문이라고 분석한다. 전문가들은 2030년경 모기지 금리가 6% 초반대로 내려올 것으로 보지만 과거 수준까지 떨어지지는 않을 것으로 예상하며, 급하게 집을 팔아야 하는 사람은 손해를 볼 가능성이 크고 여유가 있는 사람은 버티며 최고가를 노릴 수 있다고 설명한다. 다만 입지와 가격대에 따라 여전히 호가보다 높은 가격에 팔리는 주택도 있어 좋은 매물은 서두르는 것이 유리하고, 넉 달에서 여섯 달 이상 팔리지 않는 매물에는 훨씬 낮은 가격을 제시해볼 만하다고 조언한다. 연준의 이번 금리 인상 배경에는 인플레이션이 3.8%까지 다시 오르고 실업률이 4%를 조금 넘는 수준에 머무르고 있다는 판단이 있지만, 현재 물가 상승의 상당 부분은 중동 전쟁으로 인한 유가 상승에서 비롯된 것이어서 금리 인상만으로는 근본적인 해결이 어렵다고 지적한다. 연준은 금리 인상을 통해 소비를 줄여 물가 상승 압력을 다소 완화하려는 목적으로 보이며, 최신 경제전망요약에 따르면 2027년까지 추가 금리 인상이 예상되고 기준금리가 기존 전망치인 4.1%보다 높은 4.6%까지 오를 수 있다고 밝혔다. 발표자는 현재 연준 의장 체제에서는 제롬 파월 시절과 달리 향후 정책 방향에 대한 단서를 거의 얻을 수 없어 시장이 미리 대비하기 어렵다는 점에 아쉬움을 표한다. 투자 전략 측면에서는 현재 증시가 소수의 대형 기술주에 지나치게 의존하고 있어 이들 기업의 실적이 흔들릴 경우 경제 전체가 타격을 받을 위험이 있다고 지적하며, 닷컴버블 붕괴 당시 기술주는 70% 폭락했지만 나머지 업종은 거의 본전을 유지했던 사례를 들어 기술주 외에 인덱스 펀드, 해외 시장, 현금이나 채권 등으로 분산 투자할 필요성을 강조한다. 현재도 기술주는 20% 하락한 반면 나머지 업종은 1.8% 상승한 상태라는 점을 그 근거로 제시한다. 전반적으로 발표자는 평소에는 시장에 낙관적이지만 지금은 투자자들이 지나치게 앞서 나갔다고 보며, 최근의 조정이 오히려 필요한 건전한 현상일 수 있다고 평가한다. 다만 은퇴를 앞둔 사람에게는 이런 하락이 치명적일 수 있는 반면, 투자 기간이 수십 년 남은 젊은 투자자에게는 오히려 저가 매수의 기회라고 조언한다. 대부분의 투자자가 인플레이션조차 따라가지 못하는 수익률을 내는 이유는 시장이 고점일 때 흥분해서 매수하고 폭락할 때 공포에 질려 매도하는 행동을 반복하기 때문이며, 아무것도 하지 않고 장기 보유만 했어도 좋은 성과를 냈을 것이라고 강조한다. 결론적으로 지금 수준의 시장 하락은 역사적으로 특별한 일이 아니며, 계속 매수할 자금이 있는 투자자에게는 오히려 기회가 될 수 있다는 메시지로 영상을 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=hMJfxEyXGuQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-12">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] &quot;완전 판이 바뀌는 거예요&quot;...이제 검색도 쇼핑도 끝났다, 네이버•쿠팡이 지금 큰일 난 이유 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이번 영상은 강정수 박사가 AI 에이전트 시대가 네이버, 쿠팡과 같은 기존 유통 플랫폼에 어떤 위협이 되는지를 설명하는 내용이다. 그는 앞으로의 AI 에이전트 시대는 고민과 대화의 시장이 될 것이라고 말한다. 소비자가 자신의 문제를 털어놓고 상담하는 과정 자체가 핵심이며, 구매는 그 결과일 뿐 시작점이 아니라는 것이다. 예를 들어 앤스로픽은 기존에 기업 고객 중심이었지만 2026년 11월부터 개인용 금융 상담 에이전트 서비스를 시작했는데, 이는 돈에 대한 고민을 나누는 파트너를 자처함으로써 소비자 시장에 진출하려는 전략이다. 강 박사는 사람들이 주로 쓰는 대형 에이전트 하나를 중심으로 쓰되, 법률이나 연애상담 등 특정 분야는 전문 에이전트를 추가로 활용하는 방식으로 시장이 재편될 것이라고 전망한다.</p><p>이어서 그는 AI 에이전트가 쇼핑의 관문이 되면서 기존에 업종이 달랐던 기업들도 경쟁자가 되는 상황을 설명한다. 미국 블랙프라이데이 사례에서 뮤즈라는 AI 쇼핑 에이전트를 분석한 결과, 소비자들이 리테일 사이트뿐 아니라 브랜드의 자사몰에서도 구매하는 비율이 크게 늘었다. AI는 권위 있는 사이트를 선호하고, 가격이 다소 비싸더라도 배송이나 신뢰성을 근거로 자사몰 구매를 추천하는 경향을 보였다. 또한 AI는 수만 개의 리뷰를 빠르게 분석해 소비자 개인의 건강 상태나 소비 성향에 맞는 제품을 추천할 수 있어, 단순히 별점이나 순위가 높은 제품이 아니라 개인에게 최적화된 제품을 선택하게 해준다. 이로 인해 자사몰 솔루션을 제공하는 쇼피파이 같은 기업의 주가가 상승하는 등 새로운 기회가 열리고 있다고 설명한다.</p><p>네이버와 쿠팡이 AI 에이전트의 접근을 차단한 것에 대해서는, 아마존도 동일하게 뮤즈를 차단했고 월마트는 반대로 개방했다는 점을 언급한다. 차단의 이유는 두 가지로, 하나는 소비자의 위임 여부를 확인할 수 없고 AI가 악성 행위에 노출될 수 있다는 안전상의 이유이고, 다른 하나는 충동구매나 업셀링이 불가능해져 매출과 소비자 접점을 잃게 된다는 이유다. 하지만 그는 이러한 차단이 오래가지 않을 것이라고 본다. 첫째, 메타의 퍼스널 AI 에이전트 프로토콜이나 구글의 UCP(유니버설 커머스 프로토콜) 같은 위임장 기반 프로토콜이 이미 만들어지고 있어 안전 문제가 해결될 수 있다는 것이다. 둘째, 벤 톰슨의 이론을 인용하며 아마존이나 쿠팡, 네이버처럼 대규모 물류 투자를 한 기업들은 물량이 줄어들면 개별 소비자가 부담해야 할 배송비용이 커지기 때문에 결국 이 시장에 들어올 수밖에 없다고 설명한다. 실제로 G마켓은 오픈AI와 계약했고 올리브영도 AI 에이전트와 협력하고 있어, 뷰티 등 특정 카테고리의 매출이 쿠팡과 네이버에서 이탈할 가능성이 크다고 지적한다.</p><p>카카오 등 자사 서비스 중심의 AI 에이전트 경쟁력에 대해서는 회의적인 입장을 보인다. 구글이 유튜브, 지메일, 구글독스, 검색에 에이전트를 넣더라도 이는 기존 서비스를 편리하게 쓰는 것일 뿐, 소비자가 자신의 건강이나 연애 고민 같은 내밀한 문제를 네이버나 카카오라는 기존 브랜드에 직접 털어놓기는 심리적 장벽이 크다는 것이다. 그래서 네이버나 카카오도 결국 새로운 브랜드를 만들거나 다른 브랜드를 인수하는 방식으로 접근할 가능성이 높다고 본다. 그는 챗GPT가 다이아라는 새로운 브랜드를 만든 것도 같은 맥락이며, 귀엽고 친근한 이미지로 소비자의 경계심을 낮추고 개인정보를 자연스럽게 공유하도록 유도하는 새로운 브랜딩 전략이라고 설명한다. 새로운 시장이 열리면 기존 브랜드보다 신흥 브랜드에게 기회가 생기며, 소비자에게 중요한 것은 브랜드 자체가 아니라 자신의 문제를 실제로 해결해주는지 여부라고 강조한다.</p><p>피클이라는 소규모 AI 에이전트 스타트업의 생존 가능성에 대해서는 긍정적으로 평가한다. 와이콤비네이터의 투자를 받았고, 과거와 달리 AI 기술이 대기업과 소규모 기업 간의 개발 인력이나 서버 규모 격차를 상당 부분 무너뜨렸기 때문에 소수 인원으로도 경쟁이 가능하다는 것이다. 특히 미국의 월그린 약국 체인 사례처럼, 처방전 조제 비용이 부당하게 책정되지 않았는지 검토하고 소비자 대신 항의 전화를 해주는 등 소비자 편에서 적극적으로 싸워주는 신뢰 기반 브랜딩이 중요하며, 이런 신뢰를 구축한 기업이 결국 시장에서 승리할 것이라고 전망한다.</p><p>마지막으로 그는 정부의 역할에 대해 언급한다. 초기 시장 질서에 정부가 과도하게 개입하는 것은 바람직하지 않지만, 소비자 피해를 최소화하고 공정한 경쟁 환경을 만들어주는 역할은 시급히 필요하다고 주장한다. 현재 한국에는 위임장 성격의 프로토콜이 없어 AI 에이전트가 소비자를 얼마나 정확히 대리하고 있는지 확인할 방법이 없다는 점을 지적한다. 또한 그는 콜레스테롤 수치, 반려동물 정보, 개인적 고민 등 AI 에이전트와의 대화에서 노출되는 정보를 주민등록번호나 계좌번호와 같은 기존의 1차 개인정보와 구분되는 제2의 개인정보로 규정하고, 이에 대한 입법과 사고 발생 시 보상 체계 마련이 시급하다고 강조한다. 그는 KTX 예매처럼 특정 플랫폼에만 특혜를 주는 방식은 자유 경쟁을 침해하는 것이라며, 대기업뿐 아니라 신흥 소규모 기업도 공정하게 경쟁할 수 있는 환경을 정부가 조성해야 모바일 앱 시장이 그랬던 것처럼 에이전트 시장에서도 건강한 고용 창출과 서비스 경쟁이 일어날 수 있다고 말하며 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=zTnQ1ENdI50" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-13">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] 이제 붕괴 정점 진입하나...시장 눈치 보기 시작한 연준, 앞으로 시장에 일어날 일 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이 영상은 KBW의 이코노미스트 유신익 박사가 진행하는 경제 분석 콘텐츠로, 최근 AI 산업을 중심으로 한 시장 붕괴 우려와 연방준비제도의 정책 방향, 그리고 향후 전망을 다룬다.</p><p>현재 금융시장은 방향성을 찾지 못하고 흔들리는 모습을 보이고 있으며, 불확실하고 보이지 않는 요소에 대한 공포가 커진 상태다. 이는 마치 어두운 곳에서 짖어대는 겁 많은 개와 같은 모습으로, 최근 AI 기반 옵션거래, CTA 추종펀드, 델타감마 헤징 등 AI 관련 매매 기법이 늘면서 시장이 좋을 때는 과도하게 낙관하고 나쁠 때는 과도하게 비관하는 미성숙한 패턴을 보이고 있다. 올해 상반기 뜨거웠던 시장은 버블이었고 이 버블은 이제 어느 정도 꺼진 상태인데, 문제는 현재 모두가 위기를 기정사실처럼 받아들이고 있다는 점이다.</p><p>시장의 막연한 불안감은 세 가지로 요약된다. 첫째, 연준이 앞으로도 기준금리를 계속 인상할 것이고 금융이 위축되면서 AI와 무관한 곳에서도 과거 실리콘밸리은행 사태처럼 무언가 터질 수 있다는 불안이다. 둘째, AI 산업은 막대한 자본과 투자가 필요한 산업이기 때문에 금리가 다시 오르고 이 분야가 벽에 부딪히면 결국 그 충격이 은행으로 이어질 수 있다는 불안이다. 셋째, 트럼프 행정부가 이미 의회와 임시예산을 둘러싸고 충돌하고 있는데 내년에 민주당이 의회를 장악하면 충돌이 더 심해질 것이라는 우려다. 그러나 민주당은 구호를 외치고 감시와 통제를 강화할 수는 있어도 실제로 연방정부 정책을 무력화할 실질적 수단은 많지 않다는 것이 핵심이다.</p><p>화자는 자신이 비관론자가 아니라 유연한 입장이라고 강조하며, 금융이 기준선 대비 과열되면 버블이라 부르고 기준선 아래로 떨어지면 과도한 붕괴 공포라고 판단한다고 설명한다. 현재는 붕괴에 대한 공포가 과도한 상황으로 본다. 사람들은 금리에 대해서는 많이 공부했지만 상업은행의 자본흐름과 유동성에 대해서는 잘 모른다는 점을 지적한다. 상업은행들은 지난 10년간 구조적 변화를 거쳐 2023년을 기점으로 완전히 탈바꿈했는데, 과거에는 금리와 기업 사이에 자본시장이라는 채널이 있어 금리가 오르면 자본시장이 위축되고 기업, 금융, 은행이 한꺼번에 무너지는 구조였다면, 지금은 은행이 자본시장이 감당하지 못하는 부분을 받쳐주는 방어 체계를 갖추고 있다는 점이 다르다. 실제로 2023년 3월 실리콘밸리은행 사태 당시 국채 투자 손실로 인한 신용경색 우려가 있었지만, 대형 은행들의 인수합병을 통해 유동성이 모이고 이들이 채권시장을 방어하는 역할을 하면서 연준은 금리 인상을 멈추지 않고도 위기를 넘길 수 있었다. 다만 최근 분석에 따르면 은행이 직간접적으로 노출된 숨은 부채가 1조 7천억에서 1조 8천억 달러에 달한다는 점은 경계해야 할 리스크로 꼽힌다. 이 중 약 7천억 달러는 이미 인출되었고 약 1조 달러가 남아 있는데, 이는 비은행기관을 통해 간접적으로 유입된 자금으로 상환 리스크에 대비해 SRT를 최우선 담보로 설정해둔 구조다.</p><p>화자는 AI 산업 성장 주기를 그래프로 설명하며 상반기는 버블 구간이었다고 말한다. 당시 버블로 판단한 이유는 첫째 정책적 기강 해이로, 수자원, 환경오염, 전력공급, 연방 인허가법 및 주별 기준 준수 등의 문제가 덮여 있었고 둘째 과잉투자로, 취약한 기업들조차 회사채 발행으로 막대한 자본을 조달하면서 장비와 서버 가격이 비정상적으로 치솟았으며 셋째 가장 중요한 보안 문제로, AI 산업은 정보를 극한까지 활용하는 산업인데 개인정보, 기업정보, 국가안보 관련 정보 보호를 위한 규제와 원칙이 마련되지 않은 채 산업이 성장해왔다는 점이다. 지금은 이러한 정책과 규제 논의가 시작되었고 산업이 스스로 규칙을 만들어가는 단계로 한 단계 올라선 상태로 평가한다. 다만 과잉투자 문제 해소 과정에서 기업 파산과 인수합병이 발생할 수 있으며, 보안 문제는 기업마다 정보처리 능력과 추론 능력 차이가 커서 해결에 시간이 걸릴 것으로 본다.</p><p>보안 문제로 인해 이미 주가 타격을 입은 기업들이 존재하며, 보안에 취약한 기업은 시장에서 실패 기업으로 인식되어 주가 변동성이 커질 수밖에 없다고 설명한다. 그러나 산업 전체로 보면 결국 완전한 과점 산업 구조로 향하고 있다고 진단한다. 개인의 금융과 쇼핑 정보를 모두 보유한 퍼스널 AI 또는 에이전트 AI 서비스는 한번 사용하면 다른 서비스로 잘 옮기지 않는 특성이 있어, 치열한 경쟁 끝에 소수의 지배적 에이전트만 살아남는 완전한 과점 시장이 형성될 것이라는 전망이다. 이러한 라이징 스타 기업이 되려면 충분한 정보와 데이터셋을 확보할 능력이 필요하며, 이들은 개인의 소비 패턴과 리듬을 분석해 과도한 지출이나 충동구매를 평균적인 수준으로 조정해주는 방식으로 성장할 것으로 본다.</p><p>이러한 전망의 기준선으로 미국 ICT 산업 생산지수를 제시한다. 이 지수는 엔비디아를 둘러싼 순환금융과 데이터센터 이슈로 인한 의회 청문회 등 불확실성에 노출되어 있고, 은행에 연계된 숨은 부채 우려도 있지만, 민주당의 수출 통제, AI 공시 회계, 지배구조, 순환금융 규제, 데이터센터 인허가 이슈 등으로 인한 우려는 상반기 혁명론이 과도했던 것처럼 현재의 비관론도 과도하다고 평가한다. 필라델피아 반도체지수가 ICT 산업생산지수 대비 역사상 거의 최고 수준으로 괴리되어 있는데, 상반기에는 이 지수가 ICT 생산지수를 과도하게 앞질러 버블로 판단했던 것처럼, 현재는 반대로 과도하게 비관적으로 평가되고 있다고 본다.</p><p>엔비디아의 실적 발표 지연과 시장 기대치 미달 우려에 대해서는, 엔비디아가 외부 자금을 AI 산업 전체에 끌어들이고 순환시켜 결국 자사 GPU 구매로 이어지게 하는 역할을 해왔는데 외부 자금 유입 속도가 둔화되면서 GPU 구매 속도도 함께 둔화되고 ICT 생산지수가 횡보하거나 소폭 하락할 수 있다고 설명한다. 반도체 고점론과 D램 가격 하향 조정 전망, 정책 이슈로 인한 데이터센터 계획 지연 등이 겹치면서 당분간 지수는 횡보할 가능성이 있지만, 장기적으로는 금융 여건이 개선되면 다시 반등할 잠재력이 충분하다고 본다. 결론적으로 상반기에는 혁명론을 과도하게 앞당겨 반영해 지나치게 낙관적이었다면, 지금은 반대로 부정적 요인을 지나치게 앞당겨 반영해 지나치게 비관적인 상태이며, 이러한 어색하고 애매한 흐름이 현재 시장 상황이라고 요약하며 영상을 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=-ukWcmI0s1k" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-14">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] &quot;이게 더 위험한 상황&quot;...돈 쏟아붓고도 안 멈추는 엔저, 진짜 폭탄은 &#x27;반대쪽&#x27;에 있다 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>일본의 엔저 현상이 구조적인 요인으로 인해 좀처럼 해소되지 않고 있으며, 오히려 금리 인상에도 불구하고 엔화 약세가 지속되는 역설적인 상황이 벌어지고 있다. 일반적으로 금리를 올리면 통화 가치가 오른다고 생각하지만, 환율은 금리 수준 자체보다 국가 간 금리차와 통화에 대한 신뢰에 의해 더 크게 좌우된다. 일본의 경우 국내 예금 금리가 올랐다고 해도 다른 나라들도 함께 금리를 올렸기 때문에 투자 유인이 바뀌지 않았고, 미일 금리차는 여전히 2.75퍼센트포인트 수준을 유지하고 있어 엔화를 팔고 달러를 사려는 유인이 그대로 남아 있다. 현재 일본의 정책금리는 1.25퍼센트, 물가상승률은 약 2퍼센트로 실질금리가 마이너스 상태이기 때문에 엔화를 보유할 이유가 더욱 없어진 상황이다.</p><p>일본은행의 정책 방향성도 매우 불투명하다. 위원들 사이에서도 중립금리 추정치가 1.1퍼센트에서 2.5퍼센트까지 폭넓게 갈리는 등 의견이 크게 엇갈리고 있으며, 시장에서는 최종적으로 1.75에서 2퍼센트 수준에서 금리 인상이 마무리될 것으로 보고 있다. 우에다 총재는 지난해 12월 금리 인상 이후에도 물가 억제와 추가 인상 여부에 대해 오락가락하는 모습을 보이며 엔화에 대한 신뢰를 오히려 떨어뜨렸다. 여기에 내년 7월 매파 성향 위원 두 명의 임기가 끝나는데, 다카이치 총리가 후임을 지명할 것으로 알려지면서 비둘기파적인 인사가 임명될 경우 재정 부담을 우려해 금리 인상에 소극적일 수 있다는 우려도 시장에 반영되고 있다. 확장적 재정정책으로 국채 발행이 급증하면서 10년물 국채금리가 3퍼센트까지 상승했는데, 이는 수익률이 좋아서가 아니라 재정 리스크에 따른 위험 프리미엄이 반영된 결과로 해석되며, 일본 국채 매도와 엔화 매도가 동시에 일어나는 현상까지 나타나고 있다.</p><p>더 근본적인 문제는 일본이 구조적으로 돈이 해외로 빠져나가는 시스템을 가지고 있다는 점이다. 고유가로 인해 무역수지는 6개월 연속 적자를 기록했고, 경상수지는 사상 최대 흑자를 기록했지만 이는 대부분 해외 투자에서 발생한 이자나 배당 소득으로, 실제로 엔화로 환전되어 들어오지 않고 그대로 해외에 쌓이는 장부상의 흑자에 불과하다. 바클레이스 추정에 따르면 해외 투자로 빠져나가는 자금은 약 40조 엔으로 경상수지 흑자의 약 두 배에 달해 들어오는 돈보다 나가는 돈이 훨씬 많은 구조다. 여기에 더해 가계 부문에서는 비과세 계좌인 니사를 통해 해외 주식 투자가 활발해지고 있고 기업들도 해외 직접투자를 늘리고 있어 달러에 대한 수요가 구조적으로 계속 커지고 있다. 이 때문에 아무리 외환시장에 개입해도 엔저 흐름이 오래 지속될 수밖에 없다.</p><p>게다가 투기 세력들은 이제 개입 패턴을 학습해 일정 수준을 넘으면 개입이 들어온다는 것을 알고 있어, 개입으로 엔화가 일시적으로 강세를 보여도 155엔 선에 도달하면 수입업자와 투기 세력들이 다시 달러 매수에 나서는 패턴이 반복되고 있다. 이는 시장의 학습 효과이자 개입의 한계를 보여주는 사례다. 결국 현재의 개입은 시간을 버는 것에 불과하며, 근본적인 해결을 위해서는 첫째 미일 금리차 축소, 둘째 재정 준칙의 명확화를 통해 일본 정부가 재정 확대를 멈추고 재정 건전화 노력을 보인다는 신뢰를 시장에 심어줘야 한다고 지적한다.</p><p>금리가 오를 때 위기는 항상 가장 약한 고리, 즉 빌린 돈으로 투자한 곳에서 먼저 터지기 마련인데, 신흥국 시장에 충격을 줄 수 있는 가장 큰 위험 요인으로 엔 캐리 트레이드가 지목된다. 엔 캐리 트레이드는 낮은 금리로 엔화를 빌려 해외의 고금리 자산에 투자하는 거래로 정확한 규모는 추산하기 어렵지만 대체로 수백조 엔 규모로 추정된다. 일본이 금리를 올리고 있는데도 엔화를 계속 빌리는 이유는 미일 금리차가 여전히 2.75퍼센트포인트로 유지되고 있기 때문이다. 다만 중요한 변화도 있는데, 환위험을 헤지하는 일본 기관투자자들의 경우 헤지 비용이 금리차를 모두 상쇄해버려 오히려 미국 국채보다 일본 국채가 더 나은 선택지가 되면서 헤지된 자금은 점차 일본으로 회귀하고 있고, 남아 있는 것은 헤지하지 않고 엔저에 베팅한 자금이라 더욱 위험하다. 이런 자금은 대개 신흥국 시장에 대거 유입되어 있어서, 2024년 8월처럼 엔화가 갑자기 급격히 강세로 전환되면 이 자금들이 일시에 빠져나가면서 한국을 포함한 신흥국 증시가 크게 흔들릴 수 있는 매우 위험한 상황이 발생할 수 있다. 그래서 엔화는 절대적인 수준보다 변화의 속도를 주시해야 하며, 며칠 사이에 엔화가 급격히 강세로 전환되는 것은 엔 캐리 트레이드 청산의 신호로 봐야 한다. 이는 외국인 투자자금의 흐름이 원화 환율과 동반해서 움직이기 때문에 한국 입장에서도 매우 중요하게 지켜봐야 할 지표다.</p><p>한편 2022년에는 전 세계가 코로나 이후 인플레이션에 대응해 일제히 금리를 올렸지만 일본만 예외였고, 당시 원달러 환율은 1440원대까지 치솟으며 원화가 극도로 약세를 보였다. 그러나 지금은 반대로 중국이 금리를 내리고 있고 일본은 뒤늦게 금리를 올리고 있지만 여전히 낮은 수준이며, 한국은 반도체 수출 호조로 원화가 강세를 보이고 있어 2022년과 정반대의 상황이다. 문제는 이러한 원화 강세를 체감하기 어렵다는 점이다. 과거 원달러 환율이 1400원에서 1600원까지 갔을 때는 수입물가가 치솟아 물가에 큰 부담을 주고 해외여행 등 체감 부담도 컸는데, 지금은 원화가 강세임에도 국제유가가 여전히 높은 수준을 유지하고 있고 환율 효과가 소비자에게 반영되기까지 시차가 있어 그 효과를 체감하기 어려운 상황이다.</p><p>마지막으로 금융시장이나 실물경제의 위기 가능성을 판단하려면 금리, 신용, 환율과 같은 거시경제 지표들을 지속적으로 주시해야 한다고 강조한다. 위기는 흔히 예고 없이 찾아온다고 여겨지지만 실제로는 여러 지표들이 계기판처럼 사전에 위험 신호를 보여주는 경우가 많으며, 여러 데이터가 동시에 같은 방향으로 움직일 때 시장을 더욱 면밀히 살펴봐야 한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=Xe8kTxhJEII" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-15">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">요즘 나 빼고 다 결혼하는듯? | 무두절 EP.2</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>한 유튜브 콘텐츠 팀의 사내 토크 코너에서 진행자들이 결혼과 연애를 주제로 나눈 대화를 정리한 내용이다. 방송은 퇴근 후 야근으로 촬영되었으며, 출연진 중 프로듀서 윤재가 12월 결혼을 앞두고 청첩장을 돌리며 등장해 대화의 중심이 된다. 나머지 출연진은 모두 미혼이며, 윤재를 제외한 세 명 중 한 명은 현재 열애 중이다.</p><p>출연진들은 20대와 30대의 연애 방식 차이를 이야기하며, 과거에는 학벌을, 나이가 들어서는 연봉을 은근히 과시하는 문화가 있다고 언급한다. 대학 시절 소개팅과 미팅 경험, 회사 간 미팅 문화, 그리고 연예인급 외모의 친구들 사이에서 입담으로 어필했던 경험담이 오간다. 한 출연자는 방송 출연 이후 소개팅 상대가 자신이 아니라 프로그램 자체에 관심을 갖는 경우가 많아졌다고 토로하며, 유명세와 개인에 대한 관심이 분리되는 데 대한 아쉬움을 표현한다. 또한 동성애자들에게 인기가 많다는 농담 섞인 대화도 이어진다.</p><p>나이가 들수록 괜찮은 사람이 남아있지 않다는 통념에 대해, 출연진들은 그것이 꼭 사실은 아니며 단지 아직 맞는 사람을 만나지 못했을 뿐이라는 의견을 낸다. 결혼을 전제로 한 만남에서는 처음부터 결혼 의사와 자녀 계획 등을 직접적으로 묻는 효율적인 방식이 늘고 있으며, 이는 서로의 시간을 아끼기 위한 배려로 받아들여진다는 이야기도 나온다.</p><p>연애와 결혼은 다르다는 데 모두 공감하며, 첫눈에 반하는 사랑보다는 가치관이 맞고 대화가 끊이지 않는 사람, 혹은 결혼을 결심할 시기에 마침 곁에 있던 사람과 맺어지는 경우가 많다는 경험을 공유한다. 결혼을 앞두고 느끼는 불안 요소로는 커리어나 새로운 도전을 포기해야 하는 risk, 가장으로서의 책임감 등이 꼽히며, 동시에 배우자의 지지가 오히려 자신감을 북돋아준다는 긍정적인 경험도 나눈다. 결혼 후 돈 관리 방식에 대해서는 수입을 합쳐 함께 운용하거나, 투자에 능한 배우자에게 맡기는 방식 등 다양한 사례가 소개된다.</p><p>결혼 자금에 대한 논의에서는 소셜미디어의 영향으로 결혼에 거액이 필요하다는 과장된 인식이 퍼져 있지만, 실제로는 많은 친구들이 그 정도 돈 없이도 결혼한다는 현실적인 의견이 나온다. 중요한 것은 재산이나 소득 자체보다 신뢰할 수 있는 사람인지, 책임감과 성장 가능성이 있는지이며, 통신비 연체나 범칙금 같은 사소한 습관에서 사람의 됨됨이를 알 수 있다는 이야기도 나온다. 결혼 전 반드시 맞춰봐야 할 요소로는 종교, 정치 성향, 혼자만의 시간에 대한 욕구, 식습관(배달음식 선호 여부 등) 등이 거론되며, 특히 혼자 있는 시간을 존중하는 것이 결혼 생활에서 매우 중요하다는 데 의견이 모인다.</p><p>결혼식 비용에 대해서는 서울 평균 결혼 비용이 3천만 원을 넘어섰다는 통계와 함께, 웨딩홀 예식 시간대에 따른 가격 차이, 스드메(스튜디오·드레스·메이크업) 패키지, 웨딩박람회 이용 시 주의할 점, 메이크업 디렉터 지정 및 취소 특약 조항, 액자 추가 비용 등 예비부부들이 겪는 불합리하고 과도한 비용 구조에 대한 불만이 터져 나온다. 축의금 문화에 대해서도 논의하며, 코로나 시기에 생겨난 청첩장 전달 시 식사 대접 문화가 이제는 하나의 관행이 되어 축하의 의미가 금전적 관계로 변질되었다는 지적이 나온다. 참석 여부와 초대 여부에 따라 축의금을 주고받는 기준을 명확히 세워야 한다는 의견도 공유된다.</p><p>마지막으로 결혼이 꼭 필요한지에 대한 질문에는 의견이 갈린다. 외로움을 많이 타는 성향이라 둘이 함께하는 삶을 선호한다는 의견이 있는 반면, 결혼이 필수는 아니며 혼자서도 충분히 잘 살 수 있는 시대이기 때문에 맞는 사람을 만나면 좋고 아니면 그만이라는 의견도 있다. 다만 혼자 살기로 한다면 노후 준비와 건강 관리, 경제적 자립이 중요하다는 데는 공통된 의견을 보이며 대화를 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=2jrTZqS9zw4" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-16">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">예랑이가 말하는 웨딩업계 현실</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>예랑이와 예신으로 추정되는 두 사람이 웨딩업계, 특히 스드메 관련 업계의 추가금 관행에 대해 이야기를 나눈다. 메이크업을 받을 때도 추가 비용이 발생하는데, 이는 신부를 웃게 만들어주는 서비스에 대해 돈을 더 받기 때문이라고 말한다. 또한 특정 숍에서 처음 타임으로 예약하면 오픈 비용이라는 명목으로 추가 요금을 받는데, 그 이유는 신랑 신부가 그 시간대에 영업을 처음 열게 만들었다는 것이다. 이에 대해 한 사람이 어이없다는 반응을 보인다.</p><p>이어서 이러한 구조가 사회적으로 개선되어야 한다는 의견이 나온다. 신혼부부들에게서 돈을 뜯어내는 구조처럼 되어 있다는 것이다. 업체마다 기준이 없고 가격이 제각각이며, 먼저 물어보지 않으면 업체 측에서 먼저 알려주지 않는다는 문제도 지적된다. 메이크업을 제대로 받으려면 원장부터 말단 직원까지 레벨이 나뉘어 있고 가격도 다 다른데, 당연히 신부들은 가장 숙련된 원장에게 받고 싶어 하지만 원장의 메이크업 비용은 50만 원에서 60만 원 정도로 비싸다고 한다. 게다가 계약 특약 사항에 따라 해당 날짜에 신부보다 더 중요한 고객, 예를 들어 연예인 예약이 잡히면 기존에 예약한 신부의 예약이 취소될 수 있다는 조항이 있으며, 이런 조항이 없는 업체가 거의 없다고 말한다. 이에 대해 한 사람은 그런 조항이 별로라고 부정적으로 평가하지만, 다른 한 사람은 오히려 좋다는 반응을 보이며 대화가 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/2Xqg3TywxOc" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-17">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">🔴 LIVE [슈카의 시황방송] 12월10일ㅣ미국 기준금리 상승, 앞으로도 오를거라고 예고</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>Transcript is in Korean already; producing the summary directly.</p><p>과학기술인공제회 관련 잡담과 게임 추억담으로 시작한 슈카의 시황 방송에서 핵심은 미국 연준의 기준금리 인상 소식이다. 연준은 25bp 인상을 단행해 기준금리를 4%에서 4.25%로 올렸으며 이는 3개월 만의 인상이고 위원 12명 전원 만장일치로 결정됐다. 점도표를 보면 내년에도 두세 차례 추가 인상이 예상되며 대부분의 위원이 내년 기준금리를 4.75%에서 5% 수준으로 전망하고 있다. 연준 인사인 케빈 워시는 물가 안정을 위해 인플레이션을 낮추는 것이 연준의 의무라며 긴축 기조를 강조했다. 이와 관련해 트럼프 대통령 측근이 주말 동안 대통령이 연준 이사들에게 구체적 요구사항을 이메일로 전달했다는 보도가 나왔으나 케빈 워시는 기자회견에서 해당 이메일을 받지 못했으며 어떤 연준 이사도 이를 중요하게 받아들이지 않았을 것이라고 답했다. 이에 격분한 트럼프 대통령은 장문의 SNS 글을 올려 연준이 미국 경제를 파괴하고 있다고 비판하며 금리를 인상이 아닌 인하해야 하고 막대한 통화량을 부채 상환에 활용해 이자 비용을 절감해야 한다고 주장했다. 또한 다른 나라들이 미국의 높은 금리 덕분에 재정 건전성을 유지하며 엘리트 국가가 됐다는 취지의 발언을 하며 미국이 세계 최저 금리를 유지해야 한다고 강조했다. 이에 대해 진행자는 미국의 높은 시가총액과 구매력은 사실상 세계화와 다른 나라들의 기여 덕분이라는 반론을 제시하며 일방적인 이득이나 손해보다는 상호 이익의 구조로 보는 것이 타당하다는 의견을 밝혔다.</p><p>이날 국내 증시는 전반적으로 강세를 보였다. 코스피는 약 2% 코스닥은 약 1.3% 상승했으며 삼성전자는 3% 이상 하이닉스도 3%대 상승을 기록했다. LG전자 현대일렉트릭 카카오 효성중공업 LG화학 삼성바이오로직스 삼성전기 미래에셋증권 등 다수 종목이 동반 상승했다. 다만 두산중공업은 직원들의 보유 물량 부담으로 상대적으로 약세를 보였다는 농담 섞인 언급이 있었다. 차트 분석에서는 11월 이후 코스피가 왼쪽 어깨 머리 오른쪽 어깨 형태의 리버스 헤드앤숄더 패턴을 형성하고 있다며 목표치로 6000선까지 상승 가능성을 제시했다. 삼성전자 동시호가에서 일시적으로 수천억 원 규모의 매수 물량이 쌓였다가 사라지는 현상이 포착됐는데 이는 옵션 만기와 관련된 것으로 추정되며 펀더멘털에 영향을 주는 사안은 아니라고 설명했다.</p><p>또 다른 주요 화제는 한국은행이 발표한 올해 한국의 1인당 국민총소득 GNI가 4만 5000달러를 넘어설 것이라는 전망이었다. 이는 전년 대비 명목 기준으로 약 20% 가까이 급등한 수치로 반도체 산업의 호황이 평균치를 크게 끌어올린 결과로 분석된다. 진행자는 특정 산업 한 곳이 벌어들인 수익이 전체 평균을 왜곡시키는 극단적인 K자형 경제 양극화 현상이라고 지적하며 실제 국민 체감 경기와는 상당한 괴리가 있다고 설명했다. 특히 내수 경기는 고금리 고물가 상황과 낮은 출산율로 인한 소비 여력 감소로 어려운 상황이 지속되고 있다고 진단했다. 아울러 인구 1억 명 이상이면서 1인당 국민소득이 4만 달러를 넘는 나라는 세계적으로 매우 드물다는 점을 언급하며 만약 남북통일이 이루어져 인구가 늘었다면 한국이 미국과 함께 이런 조건을 갖춘 거의 유일한 국가가 될 수 있었을 것이라는 가정적인 이야기도 나눴다. 방송 말미에는 사회의 주된 소비와 문화를 이끄는 세대의 연령대가 저출산 고령화로 인해 점점 높아지고 있다는 사회적 변화에 대한 소회를 전하며 전반적으로 오늘 증시는 반도체주를 중심으로 양호한 흐름을 보였고 내일도 상승세가 이어지길 기대한다는 말로 방송을 마무리했다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=SWx3noBx2kE" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <b>Investment Digest</b> · generated automatically. Not financial advice — personal reading notes only.
+  </footer>
+</div>
+<script>
+(function() {
+  var h = window.location.hash;
+  if (h && h.indexOf("#vid-") === 0) {
+    var el = document.querySelector(h);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView({block: "start"});
+    }
+  }
+})();
+</script>
+</body>
+</html>

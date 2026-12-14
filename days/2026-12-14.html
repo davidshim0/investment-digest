@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-14 — Investment Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FBF6EC">
+<script>(function(){
+  var t = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();</script>
+<style>
+:root{
+  --paper:#FBF6EC; --paper-2:#F3EADA; --card:#FFFDF8;
+  --ink:#332C24; --ink-soft:#6E6456; --ink-faint:#9A8E7C;
+  --line:#E7DBC6; --line-strong:#D8C8AC;
+  --honey:#E8A33D; --honey-deep:#C27D14; --honey-soft:#FBEACB;
+  --dram:#2C8C7C; --dram-soft:#DCEFE9;
+  --ltram:#5A61B4; --ltram-soft:#E6E6F6;
+  --optane:#C0563B; --optane-soft:#F7E1D8;
+  --shadow-sm:0 1px 2px rgba(80,60,30,.06),0 2px 8px rgba(80,60,30,.05);
+  --shadow-md:0 6px 18px rgba(90,66,28,.10),0 16px 36px rgba(90,66,28,.08);
+  --radius:18px; --radius-sm:12px; --maxw:1500px;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Mulish",-apple-system,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  /* status scale: buy (green) -> hold (neutral) -> sell (red). Never used alone --
+     every status also carries an icon glyph + text label. */
+  --buy:#1F7A4D; --buy-soft:#DDF0E3;
+  --buyhold:#6E9A3C; --buyhold-soft:#EAF2D8;
+  --hold:#8A7F6C; --hold-soft:#F3EADA;
+  --holdsell:#C27D14; --holdsell-soft:#FBEACB; --holdsell-text:#8A5A0E;
+  --sell:#B23D26; --sell-soft:#F7E1D8;
+}
+/* Dark theme -- same design tokens, re-tuned for a dark warm-charcoal background
+   instead of the light "paper" one. Applied via a data-theme attribute on <html>
+   (set before first paint by the inline init script in <head>, so there's no
+   flash of the wrong theme) rather than only prefers-color-scheme, so the
+   toggle button can override the system setting and remember the choice. */
+:root[data-theme="dark"]{
+  --paper:#181512; --paper-2:#211D18; --card:#221E19;
+  --ink:#EEE7D9; --ink-soft:#BBB09C; --ink-faint:#8C8172;
+  --line:#38332A; --line-strong:#4A4335;
+  --honey:#F0B85B; --honey-deep:#F5C878; --honey-soft:#3A2D16;
+  --dram:#4FC0A9; --dram-soft:#173129;
+  --ltram:#9098E8; --ltram-soft:#242850;
+  --optane:#E68A6B; --optane-soft:#3B241B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 6px 18px rgba(0,0,0,.45),0 16px 36px rgba(0,0,0,.4);
+  --buy:#5FCB93; --buy-soft:#173121;
+  --buyhold:#A9CC6D; --buyhold-soft:#262E16;
+  --hold:#BBB09C; --hold-soft:#2A2620;
+  --holdsell:#F0B85B; --holdsell-soft:#3A2D16; --holdsell-text:#F0B85B;
+  --sell:#EE8065; --sell-soft:#3A211A;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.6;background:var(--paper);
+  background-image:radial-gradient(circle at 10% 6%,rgba(44,140,124,.06),transparent 42%),radial-gradient(circle at 90% 18%,rgba(90,97,180,.06),transparent 44%),radial-gradient(circle at 50% 120%,rgba(232,163,61,.07),transparent 55%);
+  -webkit-font-smoothing:antialiased;min-height:100vh;transition:background-color .25s,color .25s}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(circle at 10% 6%,rgba(79,192,169,.08),transparent 42%),radial-gradient(circle at 90% 18%,rgba(144,152,232,.08),transparent 44%),radial-gradient(circle at 50% 120%,rgba(240,184,91,.06),transparent 55%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.theme-toggle{position:fixed;top:18px;right:18px;z-index:30;display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);
+  cursor:pointer;box-shadow:var(--shadow-sm);font-size:17px;line-height:1;padding:0;transition:border-color .2s,color .2s,transform .15s}
+.theme-toggle:hover{border-color:var(--honey);color:var(--honey-deep);transform:scale(1.06)}
+.theme-toggle .tt-sun,.theme-toggle .tt-moon{display:none}
+:root[data-theme="light"] .theme-toggle .tt-moon{display:inline}
+:root[data-theme="dark"] .theme-toggle .tt-sun{display:inline}
+@media(max-width:480px){.theme-toggle{top:12px;right:12px;width:38px;height:38px;font-size:15px}}
+:root[data-theme="dark"] .eyebrow{border-color:var(--line-strong)}
+a{color:var(--honey-deep);text-decoration:none;border-bottom:1.5px solid var(--honey-soft);transition:border-color .2s}
+a:hover{border-color:var(--honey)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;color:var(--ink);margin:0 0 .5em}
+.head{padding:52px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--honey-deep);background:var(--honey-soft);padding:7px 14px;border-radius:999px;border:1px solid #F0DCB0;margin-bottom:18px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 4px rgba(232,163,61,.2)}
+.head h1{font-weight:700;font-size:clamp(2.1rem,5.6vw,3.2rem);letter-spacing:-.015em;margin:0 0 .3em}
+.head p{font-size:clamp(1rem,2vw,1.1rem);color:var(--ink-soft);max-width:60ch;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;color:var(--ink-soft);border-bottom:none;margin-bottom:18px}
+.back:hover{color:var(--honey-deep)}
+
+.sec{margin:30px 0 0}
+.sec-h{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+a.cardlink{text-decoration:none;color:inherit;border-bottom:none}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .18s,box-shadow .18s,border-color .18s;height:100%;display:flex;flex-direction:column}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.gcard h2{font-size:1.18rem;letter-spacing:-.01em;margin:0 0 .3em}
+.gcard .date{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.gcard .counts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.gcard .tickers{font-size:.88rem;color:var(--ink-soft);margin:0 0 12px;flex:1}
+.gcard .go{font-family:var(--body);font-weight:700;font-size:.88rem;color:var(--honey-deep);display:inline-flex;align-items:center;gap:6px}
+.gcard:hover .go{color:var(--ltram)}
+
+.status{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.03em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.status.buy{background:var(--buy-soft);color:var(--buy)}
+.status.buyhold{background:var(--buyhold-soft);color:var(--buyhold)}
+.status.hold{background:var(--hold-soft);color:var(--hold)}
+.status.holdsell{background:var(--holdsell-soft);color:var(--holdsell-text)}
+.status.sell{background:var(--sell-soft);color:var(--sell)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.panel.buy{border-left:4px solid var(--buy)}
+.panel.buyhold{border-left:4px solid var(--buyhold)}
+.panel.hold{border-left:4px solid var(--hold)}
+.panel.holdsell{border-left:4px solid var(--holdsell)}
+.panel.sell{border-left:4px solid var(--sell)}
+.panel h3{font-size:1.08rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel .empty{color:var(--ink-faint);font-style:italic;font-size:.94rem;margin:0}
+.pick{padding:10px 0;border-top:1px dashed var(--line)}
+.pick:first-of-type{border-top:none;padding-top:2px}
+.pick .ticker{font-weight:700;font-family:var(--display);font-size:1.02rem;margin-bottom:2px}
+.pick .rationale{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+.tickerbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.tchip{font-family:var(--mono);font-weight:700;font-size:.82rem;background:var(--paper-2);color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px}
+
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin:12px 0;overflow:hidden}
+.vcard summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.vcard summary::-webkit-details-marker{display:none}
+.vcard .vmeta{flex:1;min-width:0}
+.vcard .channel{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--honey-deep);margin-bottom:3px}
+.vcard .title{font-weight:700;font-size:1rem;color:var(--ink)}
+.vcard .chev{margin-left:auto;color:var(--ink-faint);transition:transform .25s;font-family:var(--mono);flex:0 0 auto}
+.vcard[open] summary .chev{transform:rotate(180deg)}
+.vcard .body{padding:0 20px 20px 20px;color:var(--ink-soft);font-size:.95rem}
+.vcard .body p{margin:0 0 12px}
+.vcard .watch{font-family:var(--mono);font-size:.82rem}
+
+.foot{margin:54px 0 40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-faint);font-family:var(--mono);line-height:1.7}
+.foot b{color:var(--ink-soft)}
+.empty-state{color:var(--ink-faint);font-style:italic;padding:24px 2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.zchart-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-sm)}
+.zchart-asof{font-size:.86rem;color:var(--ink-faint);margin-bottom:14px;line-height:1.5}
+.zchart-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+@media(max-width:820px){.zchart-grid{grid-template-columns:1fr}}
+.zrank-list{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:18px}
+@media(max-width:820px){.zrank-list{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:14px}}
+.zrank-row{display:grid;grid-template-columns:12px 1fr auto auto;align-items:center;gap:9px;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+.zrank-row:first-of-type{border-top:none}
+.zrank-row.zrank-head{border-top:none;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.zrank-dot{width:10px;height:10px;border-radius:50%}
+.zrank-ticker{color:var(--ink);font-weight:600}
+.zrank-val{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right}
+.zrank-val.pos{color:var(--buy)}
+.zrank-val.neg{color:var(--sell)}
+.zrank-alloc{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right;color:var(--ink-soft);min-width:52px}
+.zchart-note{font-size:.85rem;color:var(--ink-faint);margin:16px 0 0}
+
+.date-groups{display:flex;flex-direction:column;gap:16px}
+.date-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s,box-shadow .18s}
+.date-group:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.date-group .dg-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.date-group .dg-date{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);border-bottom:1.5px solid var(--honey-soft)}
+.date-group .dg-date:hover{color:var(--honey-deep);border-color:var(--honey)}
+.date-group .dg-count{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.date-videos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.date-videos li{display:flex;flex-direction:column;gap:3px;font-size:.94rem}
+.date-videos .dv-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.date-videos .dv-channel{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--honey-deep);
+  background:var(--honey-soft);border-radius:999px;padding:2px 9px;flex:0 0 auto}
+.date-videos .dv-title{color:var(--ink)}
+.date-videos .dv-summary{color:var(--ink-faint);font-size:.85rem;line-height:1.5;margin:0 0 0 2px}
+.date-videos a{color:var(--ink);border-bottom:1.5px solid var(--line-strong)}
+.date-videos a:hover{color:var(--honey-deep);border-color:var(--honey)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <span class="tt-sun">☀</span><span class="tt-moon">☾</span>
+</button>
+<script>function toggleTheme(){
+  var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next); localStorage.setItem('theme', next);
+  var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = next === 'dark' ? '#181512' : '#FBF6EC';
+}</script>
+<div class="wrap">
+  <header class="head">
+    <a class="back" href="../index.html">← All digests</a>
+    <span class="eyebrow"><span class="dot"></span>2026-12-14</span>
+    <h1>Daily Digest</h1>
+    <p>Executive read of today's finance &amp; investing videos, sorted by call.</p>
+    <div class="tickerbar">
+      <span class="tchip">브로드컴</span>
+<span class="tchip">마이크론</span>
+<span class="tchip">시스코</span>
+<span class="tchip">엔비디아</span>
+<span class="tchip">AMD</span>
+<span class="tchip">인텔</span>
+<span class="tchip">메타</span>
+<span class="tchip">넷플릭스</span>
+<span class="tchip">테슬라</span>
+<span class="tchip">삼사라</span>
+<span class="tchip">스노우플레이크</span>
+<span class="tchip">SK하이닉스</span>
+<span class="tchip">삼성전자</span>
+<span class="tchip">오라클</span>
+<span class="tchip">스페이스엑스</span>
+<span class="tchip">LS일렉트릭</span>
+<span class="tchip">팔로알토네트웍스</span>
+<span class="tchip">즈스케일러</span>
+<span class="tchip">AT&amp;T</span>
+<span class="tchip">앤트로픽</span>
+<span class="tchip">오픈AI</span>
+<span class="tchip">구글</span>
+<span class="tchip">딥시크</span>
+<span class="tchip">유진투자증권</span>
+<span class="tchip">다올투자증권</span>
+<span class="tchip">한양증권</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h">Executive summary</div>
+    
+    <div class="panel buy">
+      <h3><span class="status buy">▲ Buy</span></h3>
+      <div class="pick">
+        <div class="ticker">마이크론</div>
+        <p class="rationale">도이치뱅크가 매수 등급을 유지하며 보수적 추정치에도 불구하고 하방 리스크가 과장됐다고 평가함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">삼사라</div>
+        <p class="rationale">골드만삭스가 2026년 AI 전망에서 핵심 추천 종목으로 제시함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">스노우플레이크</div>
+        <p class="rationale">골드만삭스가 2026년 AI 전망에서 핵심 추천 종목으로 제시함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">LS일렉트릭</div>
+        <p class="rationale">중국산 배제 흐름 속에 미국 전력설비 수출이 구조적으로 확대되며 수혜가 기대됨.</p>
+      </div>
+    </div>
+
+    <div class="panel buyhold">
+      <h3><span class="status buyhold">◆ Buy / Hold</span></h3>
+      <div class="pick">
+        <div class="ticker">SK하이닉스</div>
+        <p class="rationale">JP모건이 메모리 섹터 비중확대를 유지하고 영업이익률 하락에도 장기 전략적 투자 매력이 유효하다고 평가함.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">삼성전자</div>
+        <p class="rationale">단기 마진 압박에도 불구하고 월드모델 등 차세대 반도체 수요로 중장기 전략적 투자가 여전히 유효하다는 시각이 제시됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">테슬라</div>
+        <p class="rationale">AI로 실제 수익을 내는 기업으로 월스트리트의 주목을 받을 것으로 전망됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">팔로알토네트웍스</div>
+        <p class="rationale">초기 인터넷 시대 백신기업처럼 AI 보안 수요 확대의 수혜주로 주목받을 것으로 전망됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">즈스케일러</div>
+        <p class="rationale">AI 보안 수요 확대의 수혜주로 주목받을 것으로 전망됨.</p>
+      </div>
+    </div>
+
+    <div class="panel hold">
+      <h3><span class="status hold">● Hold</span></h3>
+      <p class="empty">No calls in this category today.</p>
+    </div>
+
+    <div class="panel holdsell">
+      <h3><span class="status holdsell">◇ Hold / Sell</span></h3>
+      <div class="pick">
+        <div class="ticker">엔비디아</div>
+        <p class="rationale">청문회와 실적 발표를 앞둔 변동성과 추론 시장 확대로 인한 가격결정력 약화 우려가 제기됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">인텔</div>
+        <p class="rationale">PC용 CPU 수요 둔화로 실적 우려가 커지며 주가가 급락함.</p>
+      </div>
+    </div>
+
+    <div class="panel sell">
+      <h3><span class="status sell">▼ Sell</span></h3>
+      <div class="pick">
+        <div class="ticker">삼성전자</div>
+        <p class="rationale">주간 차트 추세 붕괴를 근거로 보유 주식을 전부 매도하라는 의견이 제시됨.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">Videos covered (6)</div>
+    
+    <details class="vcard" id="vid-0">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Orlando Kim</div>
+          <div class="title">(주간시황) 과연 반도체는 바닥을 찍고 상승중인가?</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>연준이 기준금리를 4에서 4.25%로 인상하며 2026년 두 차례 추가 인상을 예고했고, 11월 CPI는 예상과 비슷하게 인플레이션이 끈적한 흐름을 보여 목요일 S&amp;P500이 2.9% 급락했다. 금요일 다소 반등했지만 주간 기준으로는 여전히 하락세이며 바닥 확인은 아직 어렵고 변동성이 지속되고 있다. 반도체 지수 SMH는 연초 이후 상승폭이 14~15%대로 줄었고 2022년 약세장 저점에 근접했다. 포워드 PER 11.5배로 낮아졌지만 영업이익률은 40.8%로 매우 높아 밸류에이션이 2017년 이후 처음으로 시장 대비 할인 거래되고 있다. 주가에 내포된 성장률이 0%에 가까워졌고, 네오클라우드 관련 우려도 상당 부분 주가에 반영됐으나 바닥은 미확인 상태다.</p><p>주간 시장 성과는 S&amp;P500 -3.13%, 다우 -3.32%, 나스닥 -2.12%, 미드캡 -4%, 스몰캡 -4.13%, 마이크로캡 -4.74%로 전반적으로 약세였다. 11개 섹터 중 커뮤니케이션서비스만 상승했고 나머지는 모두 하락했으며, 특히 유틸리티(-5.89%), 베이직머티리얼스(-5.19%)가 부진했다. 개별종목은 브로드컴, 마이크론(자사주 매입 발표), 시스코 등이 상승한 반면 엔비디아(-8% 이상), AMD, 인텔 등은 급락했다. 메타, 넷플릭스는 상승했지만 테슬라는 합병 결렬로 하락했다. 가치주와 성장주는 한 주간 비슷하게 하락했으나 연초 이후로는 가치주 +8.46%, 성장주 -0.29%로 가치주 우위 장세가 이어지고 있다. 전세계 증시도 동반 약세였고 국가별로는 중국만 상승, 미국과 일본 등은 하락했다. 채권은 금리 하락에 따라 소폭 상승했고 금은 하락, 달러는 강세를 지속해 유동성 긴축 국면이 이어지고 있음을 시사한다. 유가 하락은 인플레이션 완화 및 추가 금리인상 속도 조절 가능성을 열어두는 요인으로 언급됐다.</p><p>차트상 S&amp;P500과 나스닥은 주봉 기준 하락 추세가 지속 중이며 직전 저점 지지 여부가 다음 주 관전포인트다. 반도체 지수는 10주선 저항을 받고 있고 130달러대 지지 여부가 중요하다. 엔비디아는 내년 1월 청문회 리스크와 2월 24일 실적 발표 전까지 변동성이 이어질 전망이며 이는 네오클라우드 관련주들의 발목을 잡는 요인으로 지목됐다. 다음 주 오라클(월요일 장마감 후)과 마이크론(목요일 장마감 후) 실적 발표, 그리고 수요일 생산자물가지수(PPI) 발표가 핵심 이벤트로 꼽혔다.</p><p>골드만삭스는 2026년 AI 전망 보고서에서 현재를 2009년 이후 처음 나타난 성장주의 저평가 국면으로 진단하며, AI 거품 우려가 펀더멘털 훼손이 아닌 반복적인 조정의 연장선이라고 분석했다. 지난 승자 종목이 앞으로도 승자라는 보장은 없다며 삼사라와 스노우플레이크를 핵심 추천 종목으로 제시했다. 세부 섹터 선호도는 전력·냉각·광학을 최선호, 메모리를 조건부 긍정, 네오클라우드를 부정적으로 평가했으며 데이터보안, 사이버보안 소프트웨어가 AI로 대체되기보다 오히려 강화되고 있다는 점을 강조했다.</p><p>JP모건은 12월 12일 보고서에서 메모리 섹터를 비중확대 유지하며 2027년도 상반기를 가격 고점으로 보되 2018년 같은 폭락 사이클은 아니라고 진단했다. 수급 전환의 원인은 AI 설비투자 축소가 아닌 메모리 가격 급등에 따른 탑재량 둔화이며, 장기공급계약(LTA), 제품믹스 확대(HBM 비중 증가), 미국 메모리 수출 규제 법안이라는 세 가지 구조적 버팀목으로 과거 사이클보다 높은 평균 마진이 유지될 것으로 전망했다. 밸류에이션 기준을 PER에서 PBR로 전환해 바닥을 설정했고, 향후 2년간 40% 이상의 총주주수익률을 기대하며 현재 주가가 과도하게 할인돼 있다고 평가했다.</p><p>도이치뱅크는 마이크론에 대해 매수 등급을 유지하면서 12월 17일 실적 발표를 앞두고 실적 추정치를 보수적으로 하향했지만 하방 리스크는 과장됐다고 평가했다. 최악의 시나리오에서도 매출총이익률 50%, EPS 75~100달러 수준은 유지될 것으로 추정하며, 디램 구조적 수급 불균형, AI 시스템 내 메모리 가치 상승, 탄탄한 현금 및 주주환원, 높아진 이익 바닥을 매수 근거로 제시했다. JP모건과 도이치뱅크 두 보고서 모두 2026년 반도체 가격 조정이 있을 것이나 과거처럼 적자로 전환되는 사이클은 아니라는 공통된 결론을 내렸으며, 12월 17일 마이크론 실적발표 컨퍼런스콜에서 장기공급계약 이행 여부와 생산능력 조절 관련 경영진의 메시지가 핵심 변수가 될 것으로 전망했다. 마이크론 월봉 차트는 급등 이후 조정 국면으로 피보나치 되돌림 0.618 수준에서 반등 시도 중이며, 두 보고서 모두 현재가 완전한 하락 전환이 아닌 기간 조정 국면이라는 공통된 시각을 보이고 있다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=wyV0xvlafAw" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-1">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Schuka World (슈카월드)</div>
+          <div class="title">머스크가 K-주식시장에서 배워야 하는 것</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>슈카월드가 테슬라와 스페이스엑스의 합병 무산 사건을 다루며, 이를 한국 주식시장의 경영권 프리미엄 관행과 대비해 설명한다.</p><p>지난 12월 7일 테슬라와 스페이스엑스의 합병 논의가 전격 무산됐다는 뉴스가 시장을 뒤흔들었다. 두 회사는 약 한 달 반 전부터 합병을 논의해 왔으나 결국 가격 및 조건에 합의하지 못하고 특별 위원회를 해산했다. 합병이 성사되면 기업가치가 약 4727조 원에 달해 세계 최대 기업 반열에 오를 수 있었던 빅딜이었다. 이 합병을 주도한 것은 일론 머스크였고, 그가 스페이스엑스와 엑스에이아이를 합치는 등 계열사 간 통합 행보를 지속해 왔기에 시장에서는 테슬라-스페이스엑스 합병도 시간문제일 뿐 성사는 기정사실로 여겨졌다. 그러나 합병 무산 소식에 테슬라 주가는 약 10퍼센트 급락했는데, 이는 테슬라가 인수되는 입장이라 그간 프리미엄 기대로 주가가 올랐던 것이 되돌려진 결과였다.</p><p>머스크 입장에서 합병은 지배력 강화에 유리했다. 그는 스페이스엑스에서 10배 차등의결권을 통해 의결권 80퍼센트 이상을 보유하고 있지만 테슬라에서는 약 20퍼센트의 지분만 가지고 있어 의결권이 낮았다. 두 회사를 합병하면 차등의결권이 인정되어 머스크의 합병법인 지분율이 표면적으로는 37퍼센트 수준이지만 실질 의결권은 56퍼센트까지 올라갈 수 있었다. 그래서 머스크는 공개적으로 합병에 긍정적인 입장을 내비쳤다.</p><p>그러나 소액주주들의 이해관계는 엇갈렸다. 테슬라 주주들은 스페이스엑스가 막대한 자본 지출로 돈을 쓰는 상황에서 테슬라가 쌓아온 현금을 가져다 쓰게 될까 우려했고, 더 높은 프리미엄을 요구했다. 반대로 스페이스엑스 주주들은 주가수익비율이 185배에 달하는 고평가된 테슬라를 프리미엄까지 얹어 사들이면 자신들의 지분 가치가 크게 희석된다고 반발했다. 결국 테슬라 주주들이 주당 475달러 수준의 프리미엄을 요구한 반면, 이를 수용하면 스페이스엑스 주주 지분가치가 52퍼센트까지 희석되는 상황이어서 양측이 합의에 이르지 못했다.</p><p>주목할 점은 머스크가 양사에서 막강한 지배력을 가졌음에도 불구하고, 각 회사의 독립적인 특별 위원회가 일반 주주 보호 의무를 우선시하며 최대주주의 뜻과 무관하게 합병을 무산시켰다는 사실이다. 이는 대주주의 영향력에 좌우되지 않고 이사회가 독립적으로 의사결정을 내린 사례로 평가됐다.</p><p>이와 대조적으로 한국 주식시장에서는 최근 유진투자증권이 다올투자증권 지분 50퍼센트를 인수하면서, 대주주 지분은 시가의 서너 배에 달하는 가격에 사들이고 일반 소액주주 지분은 전혀 사지 않은 사례가 있었다. 과거 한양증권 인수 때도 유사하게 대주주 지분만 고가에 매입되고 나머지 주주는 시장가에 방치됐다. 이는 한국 증시가 사실상 대주주를 위한 가격과 소액주주를 위한 가격이라는 이중 가격 구조를 갖고 있음을 보여준다. 이런 배경에서 현재 국회에서는 의무공개매수제도 도입이 논의되고 있는데, 1997년 도입됐다가 외환위기 이후 1998년 폐지된 제도다. 최근 논의는 100퍼센트 전량 매수가 아니라 50퍼센트 플러스 한 주 방식으로 절충되는 분위기이며, 이마저도 대주주 지분을 선행 매수하는 방식이 허용될 경우 일반 주주 보호 효과가 미미할 수 있다는 우려가 나온다. 이에 국내외 자산운용사들은 대주주와 소액주주 지분을 같은 비율로 매수하는 비례적 공개매수 방식을 대안으로 제시했다.</p><p>발표자는 미국처럼 지분 전체를 공개매수하는 방식이 정상적인 인수합병이며, 지분 일부만 매수해 경영권을 확보하는 거래는 인수합병이 아니라 지배주주의 사적 이익을 위한 거래로 봐야 한다고 강조한다. 그러면서 머스크가 합병을 성사시키고 싶었다면 한국식으로 자신의 지분만 프리미엄을 주고 매각하는 방식을 썼다면 간단히 해결됐을 것이라며, 한국 자본시장의 관행을 풍자적으로 비교하는 것으로 이야기를 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=8v6IGo-qLr8" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-2">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">삼성전자가 심상치 않다? 보유주식 싹다 &#x27;이렇게&#x27; 하세요 [성승현 작가 1부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>삼성전자 주가가 실적과 무관하게 급락하고 있는 상황에서, 성승현 작가는 차트 분석을 바탕으로 투자자들에게 보유 주식을 정리할 것을 권고했다. 그는 올해 초 삼성전자 주간 차트에서 헤드앤숄더 패턴이 고점에서 형성되고 주간 추세선이 붕괴되는 것을 확인한 뒤, 다른 유튜브 방송에서 &quot;최소 절반이라도 매도하라&quot;고 조언했고, 이후 페이스북에 &quot;보유 주식을 전부 매도하라&quot;고까지 공개적으로 밝혔다고 설명했다. 추세가 꺾인 시점에서는 즉시 빠져나가는 것이 원칙이지만, 이는 전문가의 영역이고 일반 투자자라면 일단 현금을 확보한 뒤 추세가 회복되는 신호가 보일 때 천천히 재진입하는 것이 바람직하다고 강조했다.</p><p>그는 자신이 주로 참고하는 차트는 일봉이 아니라 주봉과 월봉이라고 밝혔다. 일봉은 변동성이 너무 커서 거짓 신호에 휘둘리기 쉽지만, 장기 차트일수록 노이즈가 제거되어 신뢰도가 높아진다는 것이다. 현재 코스피 주간 차트는 하락, 상승, 하락, 상승을 반복하다가 다시 하락하는 흐름으로, 만약 추가 상승이 나왔다면 바닥에서 역헤드앤숄더 패턴이 완성되며 반등 기대가 가능했으나 긴 음봉이 등장하며 그 기대가 무너졌다고 설명했다. 그는 주봉 기준 12주 이동평균선을 핵심 기준선으로 보는데, 현재 주가가 그 아래에 있어 이동평균선이 저항선 역할을 하고 있으며, 본격적인 상승을 위해서는 반드시 이 12주선을 강하게 돌파해야 한다고 말했다. 단순히 터치하거나 걸치는 정도가 아니라 확실하게 뚫고 올라가야 하며, 돌파 이후에는 그 위에서 의미 있는 눌림목 캔들이나 에너지를 압축하는 모습, 혹은 추가적인 상승 패턴이 나와야 진짜 반등으로 볼 수 있다고 덧붙였다.</p><p>나스닥 역시 주간 차트에서 긴 음봉이 나오며 흔들리고 있고, 특히 월봉 차트에서는 고점에서 쌍봉 패턴이 나타난 뒤 지난달 12개월 이동평균선이 무너지면서 상승 추세가 완전히 꺾였다고 지적했다. 이런 상황에서는 하락이 어디까지 이어질지 예측할 수 없으며, 과거 반등이 있었던 지점에서 지지를 받을 가능성은 있지만 실제로 그 지점에 도달했을 때의 움직임을 확인해야만 판단할 수 있다고 말했다. 한국 증시는 전 세계보다 먼저, 더 가파르게 조정을 받았는데 이는 그만큼 급격히 상승했던 데 따른 반작용이며, 나스닥이 코스피를 끌어올려 주길 기대했지만 오히려 추가 충격이 태평양을 건너 다시 한국 증시를 때릴 수 있는 위험한 상황이라고 진단했다.</p><p>현재 지수가 나쁜 이유로는 삼성전자와 SK하이닉스라는 두 핵심 축이 무너지고 있기 때문이라고 설명했다. 다만 지수 전체가 나쁜 와중에도 애플페이, 여름 관련 테마, 리츠, 미디어 등 특정 테마에서는 자금이 유입되며 순환매가 일부 일어나고 있다고 전했다. 그러나 투자 심리가 전반적으로 얼어붙어 있어 이러한 온기가 다른 섹터로 확산되기는 어려운 상황이며, 결국 삼성전자와 하이닉스가 먼저 반등 신호를 보여야 시장 전체에 온기가 퍼질 수 있다고 봤다. 일부에서는 실적이 괜찮은 종목들이 반도체와 함께 억울하게 끌려 내려갔다는 의견도 있지만, 그는 &quot;나무가 쓰러지면 옆에 있는 것들도 함께 쓰러진다고 봐야 한다&quot;며 신중한 입장을 보였다.</p><p>외국인 수급에 대해서는, 외국인들이 본국에 자금이 부족한 상황에서 해외에서 번 돈을 서둘러 회수해 가져가야 하는 처지이며, 한국이 수익률이 가장 높았던 데다 환율까지 낮아 환차익까지 챙길 수 있는 조건이 맞아떨어져 매도가 집중되고 있다고 분석했다. 기업 실적은 분명히 좋지만 수급이 꼬이면서 주가가 실적을 따라가지 못하는 불가피한 상황이 만들어졌다는 것이다. 다만 그는 주가가 앞으로 얼마나 더 떨어질지, 혹은 과거 얼마나 더 오를지와 같은 수준 예측은 하지 않으며, 오직 현재 추세가 살아있는지 죽어있는지 방향성만을 본다고 강조했다. 현재는 명백히 하락 추세가 진행 중이라는 입장이다.</p><p>급락 시 매수하고 반등 시 매도하는 변동성 매매 기법에 대해서는, 본인이 추세추종형 투자자이기 때문에 선호하지 않으며 반대 방향으로 잘못 타면 계좌가 망가질 수 있는 위험한 기법이라고 경고했다. 2~3일은 수익을 낼 수 있어도 결국 도박성 매매처럼 한순간에 모두 잃을 수 있다며, 어느 정도 공부하고 숙달된 사람이라면 몰라도 일반 투자자에게는 추천하지 않는다고 말했다.</p><p>그는 자신의 저서 성승현의 5대 캔들 차트 분석법을 소개하며, 지금처럼 바닥을 찾기 어려운 혼란스러운 시기에도 책에 소개된 방법을 한두 달 정도 익히고 연습하면 충분히 활용할 수 있다고 설명했다. 다만 현재 시점에서 바닥은 아직 오지 않았으며, 코스피가 10일 이동평균선을 돌파하는 신호가 나타나기 전까지는 신규 진입을 자제해야 한다고 재차 당부했다. 만약 그런 돌파 신호가 나타나고 수급이 반도체로 다시 들어오는 모습이 확인된다면, 이미 삼성전자나 하이닉스를 보유한 사람은 그대로 유지하고, 추가 매수를 원하는 사람도 그 시점에 매수하는 것은 나쁘지 않다고 조언했다. 전체적으로 그는 원칙상 추세가 무너진 지금 시점에는 일단 빠져나왔다가 추세가 회복되면 다시 들어오는 것이 맞는 전략이며, 작은 차이를 더 잡으려다 수렁에 빠질 수 있다는 점을 거듭 강조하면서도, 이미 고점에서 물린 투자자가 많은 현실을 감안하면 실제로 지금 매도 결단을 내리기는 쉽지 않을 것이라는 점도 함께 언급했다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=NJQPWqM6gB8" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-3">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">반도체 다음 제2의 수출 대박, 이미 한국에 있습니다 [권효재 대표 풀버전]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이번 영상은 부읽남 채널에서 산업전략연구원 권효재 대표와 함께 에너지와 경제, 그리고 한국 전력산업의 기회를 주제로 나눈 대담이다.</p><p>대담의 출발점은 유럽의 에너지 위기다. 현재 유럽의 천연가스 가격은 미국보다 약 아홉 배 비싸고, 역사적 평균과 비교해도 세 배가량 높은 수준이다. 북반구는 겨울을 나기 위해 가스를 비축해야 하는데, 유럽 전역의 가스 비축량은 평년의 약 60퍼센트에 불과하다. 2022년 러시아-우크라이나 전쟁 이후 유럽은 파이프라인을 통한 러시아산 가스 의존도를 크게 낮추고 선박으로 운반하는 LNG로 전환했지만, 올해 발생한 이란 전쟁으로 세계 LNG 공급의 약 20퍼센트가 지나가는 호르무즈 해협이 불안정해지면서 공급 불안이 겹쳤다. 호르무즈 해협에서는 전쟁 전 하루 2천만 배럴 이상의 원유와 석유제품이 운송되었으나 현재는 800~900만 배럴 수준으로 줄었고, 나머지는 우회 경로로 공급되고 있다. 문제는 이 통과량조차 드론 공격을 피해가며 운송되고 있어 이번 달에만 40건 이상의 공격이 발생했고, 이로 인해 보험료와 운송비가 올라 한국에 도착하는 원유 가격은 전쟁 전보다 40퍼센트 이상 비싸졌다는 점이다. 설령 전쟁이 끝나더라도 각국이 호르무즈 의존도를 줄이기 위해 대체 경로를 확보하고 비축을 재개하려는 인위적 수요가 생기기 때문에, 에너지 가격이 실제로 낮아지는 것은 내후년은 되어야 할 것으로 전망된다.</p><p>이러한 에너지난은 유럽 경제와 정치 지형까지 바꾸고 있다. 전기와 가스 비용이 치솟으면서 독일 화학기업 중 약 3분의 1이 감산하거나 공장을 이전 또는 폐쇄했고, 중국산 제품과의 가격 경쟁에서 에너지 비용 상승이 수익성에 큰 타격을 주고 있다. 경제난이 심화되자 기존 정치 엘리트에 대한 불신이 커지면서 극우와 극좌 정당의 지지율이 상승했고, 내년에는 독일, 프랑스, 영국 등 유럽 주요국에서 극우 정당이 집권할 가능성이 높다고 언급된다.</p><p>한국의 상황도 다뤄진다. 현재 한국은 정부가 정유사에 차액을 보전해주는 방식으로 국제 유가 상승분을 억누르고 있어 국민들이 체감하는 유가나 전기요금 변동이 크지 않다. 그러나 국제 시세를 그대로 반영하면 경유는 리터당 3천 원, 휘발유도 2천800원을 넘을 것으로 추정되며, 이러한 보조는 올해 기준 유류와 전기 각각 5조 원 이상씩 투입된 것으로 추산된다. 반도체 호황으로 세수가 늘어 정부가 당분간 이를 유지할 여력은 있지만, 보조를 장기간 지속하면 나중에 국제가격에 맞춰 정상화할 때 저항이 커지는 부작용이 있어, 내년 봄 이후부터는 점진적으로 보조를 줄이고 국제 가격에 맞춰 조정해야 한다는 의견이 제시된다. 다만 고가 수입차 운전자와 생계형 화물차주에게 동일한 보조가 지급되는 현재 방식의 비효율성도 지적되며, 전기차 전환 지원 등 선제적 정책 신호를 통해 연착륙을 유도해야 한다는 제안이 나온다.</p><p>대담의 핵심은 한국 전력 및 송배전 설비 산업의 기회다. 전 세계가 탈탄소와 전기화, 그리고 AI 확산에 따른 전력 수요 폭증에 대응하기 위해 송배전망과 변압기 등 전력설비를 빠르게 확충해야 하는 상황인데, 미국을 중심으로 중국산 전력 설비를 배제하려는 움직임이 강해 대부분의 중국산 장비가 미국 전력망에 진입하지 못하고 있다. 이 틈을 한국 기업들이 메우고 있어 미국의 초고압 변압기 시장에서 한국이 1위 점유율을 차지하고 있고, 일반 변압기는 대미 수출 거점인 멕시코가 1위다. LS일렉트릭 등 국내 전력기기 업체의 수출이 크게 늘고 있는 배경이다. 반면 중국산 제품에 대한 규제가 덜한 중동이나 사우디 시장에서는 변압기의 50퍼센트 이상이 여전히 중국산이며, 유럽은 미국에 안보를 의존하면서도 중국과 경제적 관계를 유지하는 이중적 태도를 보이고 있어, 자국 내 공장 설립을 조건으로 중국 기업에도 일부 문을 열어주는 식으로 균형을 잡고 있다.</p><p>전력설비 산업은 기술력, 가격경쟁력, 생산 규모, 실적 모두에서 고르게 균형 잡힌 경쟁력을 갖춘 한국이 유리한 위치에 있다고 평가된다. 독일은 기술은 좋지만 비싸고, 일본은 기술과 가격은 적절하지만 생산 능력이 이미 포화 상태이며, 중국은 저렴하지만 신뢰성 문제로 주요 시장 진입이 막혀 있다. 전력설비는 자동차나 배터리 같은 소비재와 달리 국가 기간 인프라 성격이 강해 중국 정부와 밀접하게 얽혀 있다는 불신 때문에 쉽게 시장을 내주지 않는 반면, 전기차나 이차전지, ESS 같은 소비재 성격의 산업은 품질과 가격만 괜찮으면 BYD처럼 중국산이 그대로 소비자에게 선택받는 경향이 있어 전력설비와는 다른 논리로 봐야 한다고 설명한다.</p><p>전력설비 산업의 실적 개선은 AI 테마에 올라탄 일시적 현상이 아니라 구조적 추세라는 점도 강조된다. 전력망 관련 산업은 원래 연 1~2퍼센트였던 성장률이 전기화, AI 투자, 에너지 안보 경쟁이 겹치며 3~4퍼센트로 높아졌고, 이는 반도체처럼 극적인 실적 급등을 기대할 업종이 아니라 꾸준한 수요를 기반으로 장기간 완만하게 성장하는 가치주적 성격의 산업으로 봐야 한다고 설명한다. 전력회사들은 수요가 급증해도 가격을 과도하게 올리지 않는데, 이는 장기적 거래 관계와 수요-공급 지위가 언제든 뒤바뀔 수 있다는 점을 고려한 관행 때문이다. 따라서 AI 호황을 전제로 한 고평가(예: 40~50퍼센트의 영업이익률 가정)와 AI를 제외한 안정적 영업이익률(15~20퍼센트 수준) 기반의 평가는 전혀 다른 투자 관점이며, 주가가 단기 조정을 받더라도 산업 자체의 장기 성장성은 훼손되지 않는다는 인식이 중요하다고 조언한다. 또한 AI 수요 자체가 꺼질 가능성은 낮은데, 이는 서버와 반도체 가격은 변동성이 크지만 AI 이용 인구가 수천만 명에서 수억, 수십억 명으로 늘어날수록 필요한 전력 인프라 수요는 구조적으로 커질 수밖에 없기 때문이라고 설명한다. 발전원은 바뀌어도 송배전망 자체는 불변의 핵심 인프라라는 점에서 송배전 관련 투자는 상대적으로 확실성이 높다고 평가한다.</p><p>마지막으로, 한국은 세계 최고 수준의 저렴하고 안정적인 전력을 공급하면서도 자원은 대부분 수입에 의존하는 독특한 &#x27;전력 섬&#x27; 국가이며, 원자력, 재생에너지, 가스, 석탄 등 거의 모든 발전원에서 고르게 경쟁력을 갖추고 있다. 해외에서는 송배전망을 민간이 운영하며 구독료 형태의 안정적 수익을 올리는 &#x27;신전력산업&#x27;이 발달해 있지만, 한국은 전기를 오랫동안 공공재이자 일종의 세금으로 인식해온 탓에 이러한 산업이 거의 존재하지 않는다. 그러나 한국의 전력 설비 노하우와 해외 자원 개발 및 투자를 결합한다면, 이 분야가 반도체에 이은 또 하나의 수출 주력 산업, 즉 제2의 삼성전자로 성장할 잠재력이 있다는 전망으로 대담을 마무리한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=wVIpYmXUNVM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-4">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">은마 아파트도 ↓, 사줄 사람 없다? 내년 서울 집값 난리날 겁니다 [망고쌤 3부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>은마 아파트를 예로 들면 재건축을 할 경우 추가 분담금이 4억원, 재건축초과이익환수금이 5억원 정도로 총 10억원가량을 부담해야 하는 상황이다. 이렇게 되면 조합원들이 사업을 추진하지 않으려 할 것이고, 그 결과 장기적으로 공급이 줄어들어 집값이 오히려 상승하는 효과가 생긴다. 집값이 오르면 매매가뿐 아니라 전월세도 함께 오르기 때문에, 결국 은마 조합원들만 부담을 지는 것처럼 보이지만 실제로는 서울 시민 전체가 그 부담을 나눠 지는 구조라고 설명한다.</p><p>최근 강남 재건축 단지와 경기 남부 지역 고가 아파트 간 가격차가 수억원 수준으로 좁혀지면서, 경기 남부 거주자들이 강남으로 갈아타야 하나 고민하는 분위기가 형성되고 있다. 다만 최근 강남에서 가격이 많이 빠진 곳은 대체로 재건축을 추진 중인 단지들인데, 이는 사업성이 실제로 나빠졌다기보다 공사비 상승과 함께 일반분양가도 더 빠르게 오르고 있어 오히려 추가분담금이 줄어드는 구역도 많다는 점에서, 재건축 초과이익환수제로 인한 부담 증가가 가격 하락의 주된 원인으로 분석된다. 보유세, 양도세에 더해 초과이익환수금까지 부과되면서 조합원들이 비용 부담을 실감하고 호가를 낮추는 것으로 봐야 한다는 설명이다.</p><p>재건축초과이익환수제가 폐지될 가능성에 대해서는, 폐지되지 않으면 결국 부과될 것이고 위헌 소송이 제기되더라도 수년이 걸릴 것으로 전망한다. 서울에는 180만 가구가 넘는 아파트가 있고 이 중 약 30퍼센트가 준공 30년 이상이어서 많은 서울 시민이 영향을 받기 때문에 정치권도 주목하고 있으며, 수도권 여당 의원들 중에서도 다소 우호적인 입장으로 돌아서는 경우가 있다고 한다. 이 제도는 조합 설립부터 준공까지의 이익에 과세하는데, 등기 직전에 매도한 사람은 이익을 다 누리고도 세금을 내지 않고 최종 소유자가 전부 부담하는 구조적 문제가 있으며, 과세 기준이 되는 주택가격 상승률 산정 방식(실거래가가 아닌 매매가격지수를 사용하는 점 등)도 합리적이지 않다는 지적이 있다. 이런 비용 증가가 장기적으로 사회 전체에 이로운지 근본적으로 따져봐야 하는데 그런 논의가 부족한 상황이라고 지적한다.</p><p>국토부가 재초환 유예 연장은 없다고 공식적으로 밝힌 상황에서 재건축 추진 속도는 분명히 예전보다 느려질 것으로 예상되지만, 사업 자체가 중단되지는 않을 것이라는 전망이다. 관리처분인가와 사업시행인가를 받은 단지들도 입주까지 10년 가까이 남아있는 경우가 많고, 착공 후 5~6년 뒤에나 비용을 납부하면 되기 때문에 그 사이 제도가 바뀌거나 유예될 가능성을 기대하며 일단 진행하자는 분위기가 강하다는 것이다. 은마 아파트처럼 2000년대 초부터 20년 넘게 기다려온 단지들은 더 이상 지체되는 것에 지쳐 있어 일단 속도를 내고 싶어 한다고 설명한다. 재건축, 재개발 외에는 서울 도심에 의미 있는 공급을 만들 방법이 마땅치 않기 때문에, 사업이 지연될수록 수급 불균형은 계속될 수밖에 없고, 늘어난 비용을 상쇄할 만큼 집값이 올라야 비로소 공급이 이루어지는 구조이므로 결국 그 비용은 조합원이 아니라 서울 시민 전체가 떠안게 된다는 논리를 반복해서 강조한다.</p><p>세제 개편 이후 화제가 된 공시가격 3.5억원 기준에 대해서는, 2026년 1월 1일 기준 공시가격과 6월 1일 과세 기준일을 고려할 때 강남 아파트의 공시가격이 시세의 약 65퍼센트 수준이라고 분석한다. 예를 들어 시세 10억원이면 공시가격은 약 6.5억원이 되고, 1가구 1주택 종부세 기준 공제금액 14억원(부부 공동명의 시 과세 기준 약 28억원에 근접)을 적용하면 시세 35억~40억원 수준까지는 보유, 거주 기간 10년 기준으로 세금이 연간 800만원 정도에 그치는 경우가 많다는 것이다. 막연히 겁먹기보다 온라인 계산기 등으로 직접 시뮬레이션을 해보면 생각보다 감당 가능한 수준이라는 점을 알 수 있다고 조언한다.</p><p>현재 시장이 조정받는 상황에서 매수 전략으로는, 자금 여력이 있다면 이주가 임박한 재건축 단지 중 가장 좋은 물건을 사서 기다리는 전략을 추천하고, 좀 더 보수적인 투자자라면 3.5억 공시가격 구간, 즉 잠실 주공5단지, 장미아파트, 은마, 여의도 대교아파트급 단지, 방이동이나 오금동, 강동구 일대 등을 노려볼 만하다고 소개한다.</p><p>정부와 지자체가 재건축, 재개발을 부담스러워하는 이유로는 이주 수요가 전세가를 밀어올리는 점, 그리고 재개발로 세입자들이 밀려나는 대신 신축 고가 아파트 소유자가 되면서 자산에 관심을 갖게 되고 성향이 보수화되는 것을 꺼리는 정치적 요인이 있다고 분석한다. 다만 중앙당 차원과 달리 지역구 의원들은 강남3구와 용산을 제외한 한강벨트 지역에서 재건축, 재개발에 우호적인 태도를 보이는 경향이 있다고 설명한다.</p><p>다주택자나 일시적 2주택자, 혼인 특례 등을 활용 중인 경우에 대해서는, 현금흐름 여력이 되면 과감하게 1주택으로 정리하는 것이 좋고, 여력이 안 되면 임대 수익으로 버티면서 좋은 매도, 매수 기회를 노리는 전략을 권한다. 양도세 혜택이 거의 없는 경우라도 당장 처분이 어렵다면 현금흐름 관리와 보유 전략을 잘 짜야 한다고 조언한다. 갈아타기 순서에 대해서는 강남권은 선매도 후매수가 유리하고, 외곽 지역은 선매수 후매도나 거의 동시 진행이 낫다고 구분해서 설명하며, 최근 계약금을 받고도 배액 배상 후 파기하는 사례가 늘고 있어 미리 매물을 충분히 물색해둘 필요가 있다고 당부한다.</p><p>마지막으로 시장 바닥 신호를 파악하는 방법으로는, 데이터는 느리지만 현장은 빠르게 움직이므로 임장을 자주 다니고 현지 중개업소와 우호적인 관계를 쌓는 것이 중요하다고 강조한다. 네이버부동산의 가격대별 알림 기능을 활용해 매물 동향을 주기적으로 확인하고, 분위기가 이상하다 싶으면 직접 전화해 소통하는 노력이 실제로 수천만원의 차익으로 이어질 수 있다고 말한다. 급매물이 나왔을 때 중개업소가 가장 먼저 연락하는 사람은 평소 꾸준히 관계를 쌓아온 사람이라는 점을 강조하며, 작은 성의 표시라도 꾸준히 이어가는 것이 실질적인 도움이 된다고 조언한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=u3G0ka8XfgQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-5">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] &quot;지금부턴 반도체에만 몰빵하면 안 돼&quot;..돈의 흐름은 이미 바뀌었다 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>제이피모건 애널리스트가 반도체에만 집중된 투자 전략에서 벗어나야 한다고 주장하며, AI로 돈을 버는 기업과 AI 덕분에 성장하는 기업이 다르다는 점을 강조한다. 지금 AI 시장에서 가장 중요한 개념은 하버드 경영대학원 크리스텐슨 교수가 말한 &quot;충분히 좋은(good enough)&quot; 기술의 등장이다. 역사적으로 대중 시장은 최고 기술이 아니라 3, 4, 5위권 기업이 소비자 기준을 충족하는 기술을 내놓을 때 폭발적으로 열렸다. 벤츠가 아니라 포드의 모델 T가 자동차를 대중화시킨 것과 같은 이치다. 페라리나 람보르기니처럼 최고 성능을 보여주는 기업이 있는 반면, 현대, 토요타, 폭스바겐처럼 대중의 기준을 충족시키는 기업이 나타날 때 시장이 열린다. 앤트로픽의 클로드, 챗GPT, 제미나이 등 최상위 모델들은 계속 발전하고 있지만, 딥시크 같은 4, 5위권 모델들도 점점 대중의 기준을 충족하는 수준에 이르렀고, 2026년에는 완전히 그 기준을 만족시킬 것으로 보인다. 한국의 구독 관리 서비스 핑클을 예로 들면, 사람들은 그 뒤에 어떤 AI 모델이 쓰이는지 관심이 없고 단지 도움이 되고 돈을 아껴주면 된다고 생각한다. 이런 중간급 모델의 성능이 향상되면서 구글, 챗GPT, 클로드도 중간급 모델을 적극적으로 채택하고 있고, 이로 인해 비용 부담 없이 새로운 서비스를 시도하는 스타트업들이 늘고 있다.</p><p>한국에서는 삼성과 SK하이닉스 덕분에 AI 시대가 완전히 도래했다고 착각하는 경우가 많지만, 실제로 전 세계 인구 중 AI를 유료로 쓰는 사람은 1~2억 명 수준에 불과하며 아직 대중 시장에 도달하지 못했다. 크리스텐슨이 말한 &quot;충분히 좋은&quot; 기술에 의한 대중 시장은 2026년 가을쯤 본격화되고 2027년에 가속화될 것으로 전망된다. 11월 초 클로드가 출시한 &quot;프라이빗 클라우드 파이낸스&quot; 서비스는 플레이드 같은 마이데이터 서비스와 결합해 개인의 저축, 주식, 대출, 보험료 등 모든 금융 흐름을 보여주고 대화하듯 조언해주는 서비스로, 현재는 부유층을 위한 VVIP 은행 수준의 서비스이지만, AI의 궁극적 목표는 소득이나 교육 수준이 낮은 사람들에게도 저비용으로 이런 서비스를 제공해 모든 사람이 AI를 쓰게 만들고 거기서 돈을 버는 것이다. 이 대중 시장은 2027년부터 열릴 가능성이 높다고 본다.</p><p>반도체 사이클에 대해서는, 기존의 단순한 2차 함수적 사이클이 아니라 기술, 건설, 수익, 금융이라는 시계가 함께 작동하는 AI 슈퍼사이클이 반도체 사이클을 지배하는 다층 구조로 바뀌었다고 설명한다. 2026년 들어 AI 에이전트가 범용 D램, CPU, 낸드, SSD까지 소비하면서 이른바 구축 효과(crowding-out effect)로 가격이 폭등했고, 이 때문에 노트북과 애플 제품 가격이 급등했으며 삼성 갤럭시 사업부는 내부 거래 가격 상승으로 오히려 적자에 시달리고 있다. 이는 미국 연준도 주목하는 &quot;칩플레이션&quot; 현상으로 소비자 부담으로 이어지고 있다. 인텔의 3분기 실적 발표에서 데이터센터 매출은 늘었지만 PC용 CPU 수요 둔화로 주가가 폭락한 사례는 PC와 스마트폰 수요가 가격 상승으로 줄어들고 있음을 보여준다. 중국에 대한 미국의 제재로 GPU 공급이 막히면서 중국의 낸드, SSD, 범용 D램 수요도 줄어들 수 있어, 2027년 1분기까지 낸드 가격이 하락할 것이라는 전망이 나온다. 이렇게 되면 SK하이닉스나 삼성전자, 마이크론의 영업이익률은 하락 압박을 받을 수 있지만(예: SK하이닉스가 80%대에서 70%대로), 그래도 역사적으로 유례없는 호황은 계속될 것이며, HBM 같은 고부가가치 사업에서 새로운 성장 동력을 찾을 것으로 본다.</p><p>엔비디아와 한국 반도체 기업들이 지금과 같은 가격 결정력을 유지하기는 어려울 것이라고 전망한다. 초기에는 훈련(training) 시장 중심으로 가격을 묻지도 따지지도 않고 지불하는 구조였지만, 이제는 추론(inference) 시장이 커지면서 상황이 달라지고 있다. 이를 중국집 비유로 설명하는데, 앤트로픽, 오픈AI, 구글 같은 파운데이션 모델 기업은 뛰어난 요리사가 만드는 고급 짜장면집과 같아서, 모델이 발전할수록 맛은 좋아지지만 재료비(구글, 아마존, MS 등 클라우드 인프라 비용)도 올라 가격이 만원에서 삼만원으로 뛴다. 반면 중국 본토의 짜장면집(중국의 오픈소스 모델 등)이 만이천원에 비슷한 맛을 내는 &quot;충분히 좋은&quot; 제품을 내놓으면서, 평일에는 저렴한 중국 모델을, 주말에만 고급 모델을 쓰는 식으로 소비 패턴이 바뀌고 있다. AT&amp;T 같은 기업도 단순 반복 업무에는 저렴한 중국 모델을 쓰기 시작했다. 이에 앤트로픽 등도 2만원, 1만7천원, 1만5천원대의 염가 버전을 내놓으며 시장을 세분화하고 있고, 공급사들이 원가를 더 올리려 하면 전체 생태계가 흔들릴 수 있어 가격을 함부로 올리기 어려운 경쟁 구조가 완성됐다고 본다. 따라서 가격 결정력은 이제 기술력이 아니라 시장 구조에 의해 결정되는 시대로 접어들었다.</p><p>SK하이닉스와 삼성전자의 영업이익률이 10%포인트 하락하더라도 여전히 역사상 유례없는 수준의 이익을 낼 것이며, 손해를 보는 쪽은 결국 투자자들뿐이라는 점에서, 이런 시나리오를 미리 가정해볼 필요가 있다고 조언한다. 투자자들의 불안은 새로운 투자 논리가 확립되기 전까지 사라지지 않을 것이며, 월스트리트는 앞으로 AI로 실제 수익을 내는 기업, 즉 인프라를 넘어 실질적으로 돈을 버는 반도체 외 기업들(테슬라, 보안 분야의 팔로알토네트웍스, 즈스케일러, AI 전용 보험상품을 내놓는 보험사 등)에 주목할 것이라고 본다. 초기 인터넷 시대에 백신 기업들이 돈을 번 것처럼, 지금은 AI 보안 기업들이 그런 역할을 하고 있다. 반도체 시장에는 앞으로도 두 번의 추가 성장 모멘텀이 있을 것으로 보지만, 반도체에 올인하는 전략은 버리고 포트폴리오를 다각화해야 한다고 강조한다.</p><p>두 번째 성장 모멘텀은 AI가 스마트폰만큼 일상적으로 쓰이게 될 때, 그리고 피지컬 AI의 두뇌인 &quot;월드 모델&quot;을 학습시킬 때 폭발적인 수요가 발생할 것이라고 설명한다. 한우 농장의 로봇 수의사가 소의 체온을 재는 과정에서 눈, 손, 무릎, 발목 등 모든 센서가 매초 혹은 0.1초 단위로 방대한 벡터 데이터를 생성하고 처리해야 하는 예를 들며, 일론 머스크가 말한 것처럼 미래 반도체의 핵심은 메모리 용량이 아니라 대역폭(bandwidth)이라는 점을 강조한다. GPU와 HBM 사이의 통로를 12레인에서 24레인, 48레인으로 늘려야 할 정도로 벡터 데이터 처리량이 커질 것이며, 월드 모델 시장이 거대언어모델 시장보다 커질 것이기 때문에 투자금이 몰리고 다시 높은 수익률이 발생할 수 있어, 삼성전자와 SK하이닉스에 대한 전략적 중장기 투자는 여전히 유효하다고 본다.</p><p>마지막으로 엔비디아 젠슨 황 CEO가 11월 11일 이사회에서 해임됐다가 만장일치로 복귀한 사건에 대해 정치적 개입의 안 좋은 선례라고 지적하면서도, 트럼프 대통령이 이를 통해 연준에 금리를 급격히 내리지 말고 점진적으로(&quot;small step&quot;) 움직이도록 압박하고 이란과의 전쟁을 막으려는 의도가 있었을 것으로 추정한다. 미국 주식시장이 흔들리면 민간 연금, 공무원·소방관·교사 연금 등이 큰 타격을 입기 때문에 민주당도 쉽게 증시를 공격하지 못하는 구조가 만들어졌다고 본다. 다만 민주당이 데이터센터 건설 속도를 조절하려 할 가능성은 있으며, 이는 오히려 필요한 조치라고 평가한다. 동시에 정치적 개입이 커질수록 시장의 예측 불가능성도 커지고, 만약 새로운 정치 스타가 등장해 기존 질서를 뒤엎겠다고 선언하고 지지를 얻는다면 엔비디아나 테슬라 같은 주식에 대한 불안감이 커질 수 있다는 우려도 제기한다. 결론적으로 2027년 이후 AI 산업은 단순한 기술 경쟁을 넘어 자금과 정치가 얽힌 치열한 비즈니스 전쟁의 국면으로 들어설 것이며, 투자자들은 반도체 시장의 흐름과 함께 이러한 구조적 변화를 면밀히 지켜봐야 한다고 조언한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=rRYZqtK0dgM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <b>Investment Digest</b> · generated automatically. Not financial advice — personal reading notes only.
+  </footer>
+</div>
+<script>
+(function() {
+  var h = window.location.hash;
+  if (h && h.indexOf("#vid-") === 0) {
+    var el = document.querySelector(h);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView({block: "start"});
+    }
+  }
+})();
+</script>
+</body>
+</html>

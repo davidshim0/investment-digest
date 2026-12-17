@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-17 — Investment Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FBF6EC">
+<script>(function(){
+  var t = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();</script>
+<style>
+:root{
+  --paper:#FBF6EC; --paper-2:#F3EADA; --card:#FFFDF8;
+  --ink:#332C24; --ink-soft:#6E6456; --ink-faint:#9A8E7C;
+  --line:#E7DBC6; --line-strong:#D8C8AC;
+  --honey:#E8A33D; --honey-deep:#C27D14; --honey-soft:#FBEACB;
+  --dram:#2C8C7C; --dram-soft:#DCEFE9;
+  --ltram:#5A61B4; --ltram-soft:#E6E6F6;
+  --optane:#C0563B; --optane-soft:#F7E1D8;
+  --shadow-sm:0 1px 2px rgba(80,60,30,.06),0 2px 8px rgba(80,60,30,.05);
+  --shadow-md:0 6px 18px rgba(90,66,28,.10),0 16px 36px rgba(90,66,28,.08);
+  --radius:18px; --radius-sm:12px; --maxw:1500px;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Mulish",-apple-system,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  /* status scale: buy (green) -> hold (neutral) -> sell (red). Never used alone --
+     every status also carries an icon glyph + text label. */
+  --buy:#1F7A4D; --buy-soft:#DDF0E3;
+  --buyhold:#6E9A3C; --buyhold-soft:#EAF2D8;
+  --hold:#8A7F6C; --hold-soft:#F3EADA;
+  --holdsell:#C27D14; --holdsell-soft:#FBEACB; --holdsell-text:#8A5A0E;
+  --sell:#B23D26; --sell-soft:#F7E1D8;
+}
+/* Dark theme -- same design tokens, re-tuned for a dark warm-charcoal background
+   instead of the light "paper" one. Applied via a data-theme attribute on <html>
+   (set before first paint by the inline init script in <head>, so there's no
+   flash of the wrong theme) rather than only prefers-color-scheme, so the
+   toggle button can override the system setting and remember the choice. */
+:root[data-theme="dark"]{
+  --paper:#181512; --paper-2:#211D18; --card:#221E19;
+  --ink:#EEE7D9; --ink-soft:#BBB09C; --ink-faint:#8C8172;
+  --line:#38332A; --line-strong:#4A4335;
+  --honey:#F0B85B; --honey-deep:#F5C878; --honey-soft:#3A2D16;
+  --dram:#4FC0A9; --dram-soft:#173129;
+  --ltram:#9098E8; --ltram-soft:#242850;
+  --optane:#E68A6B; --optane-soft:#3B241B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 6px 18px rgba(0,0,0,.45),0 16px 36px rgba(0,0,0,.4);
+  --buy:#5FCB93; --buy-soft:#173121;
+  --buyhold:#A9CC6D; --buyhold-soft:#262E16;
+  --hold:#BBB09C; --hold-soft:#2A2620;
+  --holdsell:#F0B85B; --holdsell-soft:#3A2D16; --holdsell-text:#F0B85B;
+  --sell:#EE8065; --sell-soft:#3A211A;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.6;background:var(--paper);
+  background-image:radial-gradient(circle at 10% 6%,rgba(44,140,124,.06),transparent 42%),radial-gradient(circle at 90% 18%,rgba(90,97,180,.06),transparent 44%),radial-gradient(circle at 50% 120%,rgba(232,163,61,.07),transparent 55%);
+  -webkit-font-smoothing:antialiased;min-height:100vh;transition:background-color .25s,color .25s}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(circle at 10% 6%,rgba(79,192,169,.08),transparent 42%),radial-gradient(circle at 90% 18%,rgba(144,152,232,.08),transparent 44%),radial-gradient(circle at 50% 120%,rgba(240,184,91,.06),transparent 55%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.theme-toggle{position:fixed;top:18px;right:18px;z-index:30;display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);
+  cursor:pointer;box-shadow:var(--shadow-sm);font-size:17px;line-height:1;padding:0;transition:border-color .2s,color .2s,transform .15s}
+.theme-toggle:hover{border-color:var(--honey);color:var(--honey-deep);transform:scale(1.06)}
+.theme-toggle .tt-sun,.theme-toggle .tt-moon{display:none}
+:root[data-theme="light"] .theme-toggle .tt-moon{display:inline}
+:root[data-theme="dark"] .theme-toggle .tt-sun{display:inline}
+@media(max-width:480px){.theme-toggle{top:12px;right:12px;width:38px;height:38px;font-size:15px}}
+:root[data-theme="dark"] .eyebrow{border-color:var(--line-strong)}
+a{color:var(--honey-deep);text-decoration:none;border-bottom:1.5px solid var(--honey-soft);transition:border-color .2s}
+a:hover{border-color:var(--honey)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;color:var(--ink);margin:0 0 .5em}
+.head{padding:52px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--honey-deep);background:var(--honey-soft);padding:7px 14px;border-radius:999px;border:1px solid #F0DCB0;margin-bottom:18px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 4px rgba(232,163,61,.2)}
+.head h1{font-weight:700;font-size:clamp(2.1rem,5.6vw,3.2rem);letter-spacing:-.015em;margin:0 0 .3em}
+.head p{font-size:clamp(1rem,2vw,1.1rem);color:var(--ink-soft);max-width:60ch;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.85rem;color:var(--ink-soft);border-bottom:none;margin-bottom:18px}
+.back:hover{color:var(--honey-deep)}
+
+.sec{margin:30px 0 0}
+.sec-h{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+a.cardlink{text-decoration:none;color:inherit;border-bottom:none}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .18s,box-shadow .18s,border-color .18s;height:100%;display:flex;flex-direction:column}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.gcard h2{font-size:1.18rem;letter-spacing:-.01em;margin:0 0 .3em}
+.gcard .date{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.gcard .counts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.gcard .tickers{font-size:.88rem;color:var(--ink-soft);margin:0 0 12px;flex:1}
+.gcard .go{font-family:var(--body);font-weight:700;font-size:.88rem;color:var(--honey-deep);display:inline-flex;align-items:center;gap:6px}
+.gcard:hover .go{color:var(--ltram)}
+
+.status{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.03em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.status.buy{background:var(--buy-soft);color:var(--buy)}
+.status.buyhold{background:var(--buyhold-soft);color:var(--buyhold)}
+.status.hold{background:var(--hold-soft);color:var(--hold)}
+.status.holdsell{background:var(--holdsell-soft);color:var(--holdsell-text)}
+.status.sell{background:var(--sell-soft);color:var(--sell)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.panel.buy{border-left:4px solid var(--buy)}
+.panel.buyhold{border-left:4px solid var(--buyhold)}
+.panel.hold{border-left:4px solid var(--hold)}
+.panel.holdsell{border-left:4px solid var(--holdsell)}
+.panel.sell{border-left:4px solid var(--sell)}
+.panel h3{font-size:1.08rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel .empty{color:var(--ink-faint);font-style:italic;font-size:.94rem;margin:0}
+.pick{padding:10px 0;border-top:1px dashed var(--line)}
+.pick:first-of-type{border-top:none;padding-top:2px}
+.pick .ticker{font-weight:700;font-family:var(--display);font-size:1.02rem;margin-bottom:2px}
+.pick .rationale{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+.tickerbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.tchip{font-family:var(--mono);font-weight:700;font-size:.82rem;background:var(--paper-2);color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px}
+
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin:12px 0;overflow:hidden}
+.vcard summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.vcard summary::-webkit-details-marker{display:none}
+.vcard .vmeta{flex:1;min-width:0}
+.vcard .channel{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--honey-deep);margin-bottom:3px}
+.vcard .title{font-weight:700;font-size:1rem;color:var(--ink)}
+.vcard .chev{margin-left:auto;color:var(--ink-faint);transition:transform .25s;font-family:var(--mono);flex:0 0 auto}
+.vcard[open] summary .chev{transform:rotate(180deg)}
+.vcard .body{padding:0 20px 20px 20px;color:var(--ink-soft);font-size:.95rem}
+.vcard .body p{margin:0 0 12px}
+.vcard .watch{font-family:var(--mono);font-size:.82rem}
+
+.foot{margin:54px 0 40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-faint);font-family:var(--mono);line-height:1.7}
+.foot b{color:var(--ink-soft)}
+.empty-state{color:var(--ink-faint);font-style:italic;padding:24px 2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.zchart-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-sm)}
+.zchart-asof{font-size:.86rem;color:var(--ink-faint);margin-bottom:14px;line-height:1.5}
+.zchart-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+@media(max-width:820px){.zchart-grid{grid-template-columns:1fr}}
+.zrank-list{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:18px}
+@media(max-width:820px){.zrank-list{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:14px}}
+.zrank-row{display:grid;grid-template-columns:12px 1fr auto auto;align-items:center;gap:9px;padding:6px 0;border-top:1px dashed var(--line);font-size:.86rem}
+.zrank-row:first-of-type{border-top:none}
+.zrank-row.zrank-head{border-top:none;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.zrank-dot{width:10px;height:10px;border-radius:50%}
+.zrank-ticker{color:var(--ink);font-weight:600}
+.zrank-val{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right}
+.zrank-val.pos{color:var(--buy)}
+.zrank-val.neg{color:var(--sell)}
+.zrank-alloc{font-family:var(--mono);font-weight:700;font-size:.85rem;text-align:right;color:var(--ink-soft);min-width:52px}
+.zchart-note{font-size:.85rem;color:var(--ink-faint);margin:16px 0 0}
+
+.date-groups{display:flex;flex-direction:column;gap:16px}
+.date-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s,box-shadow .18s}
+.date-group:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.date-group .dg-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.date-group .dg-date{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);border-bottom:1.5px solid var(--honey-soft)}
+.date-group .dg-date:hover{color:var(--honey-deep);border-color:var(--honey)}
+.date-group .dg-count{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.date-videos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.date-videos li{display:flex;flex-direction:column;gap:3px;font-size:.94rem}
+.date-videos .dv-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.date-videos .dv-channel{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--honey-deep);
+  background:var(--honey-soft);border-radius:999px;padding:2px 9px;flex:0 0 auto}
+.date-videos .dv-title{color:var(--ink)}
+.date-videos .dv-summary{color:var(--ink-faint);font-size:.85rem;line-height:1.5;margin:0 0 0 2px}
+.date-videos a{color:var(--ink);border-bottom:1.5px solid var(--line-strong)}
+.date-videos a:hover{color:var(--honey-deep);border-color:var(--honey)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <span class="tt-sun">☀</span><span class="tt-moon">☾</span>
+</button>
+<script>function toggleTheme(){
+  var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next); localStorage.setItem('theme', next);
+  var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = next === 'dark' ? '#181512' : '#FBF6EC';
+}</script>
+<div class="wrap">
+  <header class="head">
+    <a class="back" href="../index.html">← All digests</a>
+    <span class="eyebrow"><span class="dot"></span>2026-12-17</span>
+    <h1>Daily Digest</h1>
+    <p>Executive read of today's finance &amp; investing videos, sorted by call.</p>
+    <div class="tickerbar">
+      <span class="tchip">앤트로픽</span>
+<span class="tchip">엔비디아</span>
+<span class="tchip">크라이슬러</span>
+<span class="tchip">GM</span>
+<span class="tchip">인텔</span>
+<span class="tchip">아마존</span>
+<span class="tchip">테슬라</span>
+<span class="tchip">메타</span>
+<span class="tchip">구글</span>
+<span class="tchip">오픈AI</span>
+<span class="tchip">마이크론</span>
+<span class="tchip">SK하이닉스</span>
+<span class="tchip">삼성전자</span>
+<span class="tchip">스페이스엑스</span>
+<span class="tchip">브로드컴</span>
+<span class="tchip">코어위브</span>
+<span class="tchip">샌디스크</span>
+<span class="tchip">오라클</span>
+<span class="tchip">애플</span>
+<span class="tchip">AMD</span>
+<span class="tchip">웨스턴디지털</span>
+<span class="tchip">캐터필러</span>
+<span class="tchip">디어</span>
+<span class="tchip">프록터앤갬블</span>
+<span class="tchip">JP모건</span>
+<span class="tchip">뱅크오브아메리카</span>
+<span class="tchip">PNC</span>
+<span class="tchip">시티즌스파이낸셜</span>
+<span class="tchip">모건스탠리</span>
+<span class="tchip">골드만삭스</span>
+<span class="tchip">한화오션</span>
+<span class="tchip">삼성중공업</span>
+<span class="tchip">일라이릴리</span>
+<span class="tchip">알파벳</span>
+<span class="tchip">캐나다구스</span>
+<span class="tchip">뉴스케일파워</span>
+<span class="tchip">오클로</span>
+<span class="tchip">LG전자</span>
+<span class="tchip">삼성SDS</span>
+<span class="tchip">현대차</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h">Executive summary</div>
+    
+    <div class="panel buy">
+      <h3><span class="status buy">▲ Buy</span></h3>
+      <div class="pick">
+        <div class="ticker">캐터필러</div>
+        <p class="rationale">수주 잔고가 사상 최고치를 기록하고 경쟁사 대비 저평가되어 있어 바클레이즈가 비중 확대로 상향하며 매수 의견이 제시됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">프록터앤갬블</div>
+        <p class="rationale">AI 도입과 매출 성장 잠재력을 근거로 파이퍼샌들러가 비중 확대로 상향하며 매수 의견이 제시됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">GM</div>
+        <p class="rationale">중국 유럽 노출이 적고 신형 픽업 출시 등을 근거로 HSBC가 매수로 상향하며 상승 여력이 크다고 평가됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">한화오션</div>
+        <p class="rationale">해상 데이터센터라는 신사업 기회와 조선업 바닥권 반등 가능성을 근거로 장기 보유 및 저가 매수가 유효하다고 평가됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">삼성중공업</div>
+        <p class="rationale">해상 데이터센터 신사업과 조선업 실적 개선 추세를 근거로 장기 보유 및 저가 매수가 유효하다고 평가됨.</p>
+      </div>
+    </div>
+
+    <div class="panel buyhold">
+      <h3><span class="status buyhold">◆ Buy / Hold</span></h3>
+      <div class="pick">
+        <div class="ticker">마이크론</div>
+        <p class="rationale">HBM 성장성과 자사주 매입 기대로 장기적으로는 긍정적이나 단기적으로는 실적 발표 전까지 관망이 필요하다는 의견이 제시됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">엔비디아</div>
+        <p class="rationale">AI 인프라 둔화 우려가 있지만 마이클 버리가 풋옵션을 청산하고 장기 콜옵션을 매수하는 등 저평가 신호도 함께 제기됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">SK하이닉스</div>
+        <p class="rationale">차트상 역헤드앤숄더 반등 패턴이 나타나고 있어 긍정적으로 평가되나 확인이 더 필요하다고 언급됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">알파벳</div>
+        <p class="rationale">실생활에서 자주 쓰는 서비스를 보유한 기업이라는 이유로 투자 전문가가 포트폴리오 최대 비중으로 보유하고 있음.</p>
+      </div>
+    </div>
+
+    <div class="panel hold">
+      <h3><span class="status hold">● Hold</span></h3>
+      <div class="pick">
+        <div class="ticker">현대차</div>
+        <p class="rationale">자율주행 기술 발전에 따른 장기 재평가 기대 속에서도 당분간 기간 조정과 바닥 다지기가 이어질 것으로 전망됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">오라클</div>
+        <p class="rationale">클라우드 매출 급성장이라는 호재와 수주잔고 감소라는 우려가 동시에 제기되어 엇갈린 평가를 받음.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">뉴스케일파워</div>
+        <p class="rationale">저점에 매수해 장기간 보유하라는 농담 섞인 조언이 제시되며 중립적인 장기 보유 포지션으로 언급됨.</p>
+      </div>
+      <div class="pick">
+        <div class="ticker">오클로</div>
+        <p class="rationale">저점에 매수해 장기간 보유하라는 농담 섞인 조언이 제시되며 중립적인 장기 보유 포지션으로 언급됨.</p>
+      </div>
+    </div>
+
+    <div class="panel holdsell">
+      <h3><span class="status holdsell">◇ Hold / Sell</span></h3>
+      <p class="empty">No calls in this category today.</p>
+    </div>
+
+    <div class="panel sell">
+      <h3><span class="status sell">▼ Sell</span></h3>
+      <p class="empty">No calls in this category today.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">Videos covered (15)</div>
+    
+    <details class="vcard" id="vid-0">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">somong</div>
+          <div class="title">&#x27;올해의 인물&#x27;로 선정되면 조심할 신호? 타임지의 저주 이번엔 깨질까</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>타임지의 올해의 인물 선정이 해당 인물이나 산업의 정점을 알리는 신호가 될 수 있다는 이른바 타임지의 저주에 대해 설명한다. 2026년 12월 타임지는 앤트로픽 창업자 다리오 아모데이를 올해의 인물로 선정했는데, 1년 전인 2025년 말에는 젠슨 황을 비롯한 AI 인프라 관련 인물들이 사고하는 기계의 시대를 연 AI 설계자로 선정된 바 있다. 그런데 2026년 하반기 들어 AI 인프라 섹터는 성장 둔화 논란에 휩싸였고, 대표 기업인 엔비디아는 올해 빅테크 중 최악의 주가 성과를 기록했으며 대부분의 AI 인프라 관련 종목이 반토막 이상 하락했다. 이는 1년 전 타임지의 저주가 들어맞은 사례로 볼 수 있다는 개인적 해석을 제시한다.</p><p>타임지의 저주라는 개념은 특정 인물이나 주제가 잡지 표지를 장식하는 순간이 해당 분야가 이미 성숙기에 접어들어 정점에 다다랐다는 신호일 수 있다는 아이디어다. 이는 단순한 입소문이 아니라 학계 연구와 애널리스트 보고서로도 뒷받침된다. 리치몬드 대학교 교수 세 명이 2007년에 발표한 논문은 1983년부터 2002년까지 포춘, 포브스, 이코노미스트, 타임 등 주요 잡지 표지 약 500건을 20년간 분석했는데, 표지가 긍정적인 내용으로 가득할수록 정점에 가깝고 비관적인 내용일수록 바닥에 가깝다는 유의미한 결과를 도출해 잡지 표지 지표라는 이름을 붙였다. 이 논문의 제목은 잡지 표지가 역발상 신호인가였다. 2016년에는 씨티그룹 애널리스트들이 이코노미스트 표지를 대상으로 이를 재검증했는데, 극단적인 낙관론이나 비관론이 표지에 등장한 경우 1년 후 실제로는 반대 방향으로 움직일 확률이 68퍼센트에 달한다는 유의미한 결과를 다시 확인했다. 이는 이런 표지들이 트렌드가 완전히 성숙한 뒤에야 등장하는 후행 지표적 성격을 가지기 때문으로 해석된다. 다만 모든 경우에 들어맞는 것은 아니며 확률의 문제이고 예외도 많다는 점, 그리고 맞아떨어진 사례만 부각되어 효과가 과장되는 측면이 있다는 점도 함께 짚는다.</p><p>대표적인 사례로 1979년 비즈니스위크의 주식의 죽음이라는 표지를 언급하는데, 당시 13년간 증시가 정체되어 있던 상황에서 나온 이 비관적 표지 직후 오히려 1980년부터 닷컴버블 전까지 약 20년에 걸친 대형 강세장이 시작되었다는 점에서 역발상 지표의 전형적 사례로 꼽힌다.</p><p>이어 지난 100년간 타임지가 올해의 인물로 선정한 기업인들의 사례를 주가와 함께 살펴본다. 1928년 처음 선정된 기업인은 자동차 회사 크라이슬러였는데, 1차대전 이후 호황 속에서 공격적 투자와 인수합병으로 미국 자동차 빅3 체제를 이끌며 세계 최고층 빌딩인 크라이슬러 빌딩까지 지었으나 선정 직후 대공황이 닥쳤다. 1955년에는 미국과 세계 최고의 자동차 기업으로서 GM이 선정되었는데, 이듬해 주가가 정체되었고 1957년 경기침체와 함께 주가가 하락해 역시 저주의 사례로 꼽힌다. 1997년에는 반도체와 IT를 이끈 인텔 CEO가 선정되었으나 당시에는 주가가 바로 하락하지 않고 계속 상승했으며, 2년 넘게 지난 뒤 닷컴버블의 충격으로 고점 대비 82퍼센트 폭락했다. 1999년에는 35세의 젊은 나이로 아마존 창업자 제프 베조스가 선정되었는데, 선정 3개월 만에 닷컴버블이 터지면서 주가가 94퍼센트 폭락해 가장 직접적인 저주 사례로 언급된다. 2021년에는 코로나 이후 전기차 붐과 함께 시가총액 1조 달러를 최초로 돌파하고 세계 최고 부자가 된 테슬라의 일론 머스크가 선정되었는데, 선정과 거의 동시에 주가가 고점을 찍고 이후 고점 대비 65퍼센트 넘게 하락해 역시 저주가 적용된 해로 꼽힌다.</p><p>이러한 사례들을 종합하면서 2025년부터 이어진 AI 인프라 붐의 수혜주들 역시 최근 부진한 성과를 보이고 있고, 대표 기업인 엔비디아가 고전하고 있다는 점에서 유사한 저주의 패턴이 나타나는 것으로 해석될 수 있다고 언급한다. 다만 올해 선정된 앤트로픽의 경우, 프런티어 AI 모델과 AI 에이전트 경쟁이 메타, 구글, 오픈AI, 앤트로픽은 물론 국내 기업들까지 포함해 전 세계적으로 치열하게 벌어지고 있는 현재 상황이 AI 모델 붐의 정점일 수 있다는 점에서, 붕괴라기보다는 성장세가 둔화되거나 식는 형태의 저주가 나타날 가능성을 조심스럽게 제시한다.</p><p>마지막으로 이 모든 내용은 재미 삼아 참고할 거리로 받아들여야 하며 억지로 끼워 맞추면 끝이 없다는 점을 강조한다. 현재 증시는 AI와 긴축에 대한 불확실성이 12월과 1월까지 해소되지 않은 상태이기 때문에 당분간 관망하는 입장이며, 이러한 불확실성이 해소되면 우호적인 환경이 조성될 수 있을 것으로 기대한다고 밝힌다. 끝으로 2027년 미국 주식 투자를 위한 키워드, 월별 이벤트와 기회 및 리스크, 유망 섹터와 주의할 섹터, 매수 매도 팁 등을 다루는 2027년 미국 주식 특강을 소개하며 소몽라운지 홈페이지에서 자세한 내용과 수강 후기를 확인할 수 있다고 안내한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=UeNAZmuubQ8" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-1">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Orlando Kim</div>
+          <div class="title">(마이크론) 이번 실적 발표시 확인해야 할 사항들은?</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>마이크론 실적 발표를 앞두고 체크해야 할 핵심 포인트들을 정리한 영상이다. 마이크론의 EPS는 분기별로 꾸준히 비트를 기록해왔으며 2017년 1분기 38.5에서 이후 42.1, 45, 48로 계속 증가하는 추세를 보였고 매출 역시 이전 분기 54.23빌리언에서 92.28빌리언으로 확대되는 등 67, 71로 지속 성장해왔다. 이번 실적에서 가장 중요한 변수는 자사주 매입 규모다. 칩스 법 자금 지원에 따른 자사주 매입 제한이 2020년 12월 9일 만료될 예정이어서 상당한 규모의 주주환원과 보통주 추가 매수 수요가 발생할 수 있으며, 이미 2020년 10월 8일 자사주 매입 승인 규모를 351억 6천만 달러로 확대한 바 있어 실제 집행 규모가 주가 향방의 핵심 변수가 될 것으로 보인다.</p><p>두 번째 포인트는 HBM의 강한 성장세다. HBM3에 이어 HBM4 출시가 예정되어 있고, 해당 분기 HBM 매출이 회사 전체 매출 성장 속도를 상회했으며 공급 고객 확대로 출하량도 늘고 있다. 2017년 HBM 비트 공급량 대부분이 이미 계약 완료되었고 가격도 전년 대비 크게 인상되어 디램과의 매출총이익률 격차가 좁혀지는 중이다. 엔비디아의 차세대 GPU 및 NV링크 퓨전 플랫폼에 적용될 맞춤형 HBM4를 엔비디아와 공동 개발하고 있다는 점도 언급된다. 다만 최근 주가 하락은 HBM 자체의 문제라기보다 데이터센터 투자 등 거시 환경 불확실성에 기인한 것으로, 계약은 이미 확보된 상태이므로 거시 환경이 개선되면 밸류에이션 멀티플 확장 가능성이 있다고 본다. GPU 성능이 높아질수록 메모리 대역폭과 지연시간이 함께 발전해야 한다는 점에서 메모리의 중요성은 더욱 커지고 있으며, HBM 시장 점유율은 SK하이닉스가 약 44%로 하락 추세인 반면 삼성 36%, 마이크론 21%로 두 회사는 점유율이 상승하는 추세다. 또한 AI 슈퍼사이클에서의 HBM 수요는 단순한 경기순환적 현상이 아니라 구조적이고 실질적인 것이며, 메모리 제조는 삼성과 SK하이닉스, 마이크론 소수 업체만 가능한 사실상 과점 산업이라는 점이 강조된다.</p><p>세 번째로 살펴볼 항목은 전략적 고객 계약(SA)이다. 2020년 9월 3일 기준 RPO가 1340억 달러였으나 이후 체결된 계약까지 반영하면 약 1500억 달러로 늘어날 것으로 예상되며, 26건의 전략적 고객 계약 및 연장계약을 체결해 총 320억 달러의 재무적 약정을 확보했는데 대부분 현금 선지급 형태다. RPO의 4분의 1은 향후 12개월 내 매출로 인식될 전망이며, 최저가를 적용해도 과거 메모리 사이클 최고 분기 매출을 상회할 것으로 예상된다. 고객들이 높은 가격에도 장기 공급 계약을 추진하는 것은 단기 투자심리와 별개로 수요가 여전히 강하다는 신호로 해석된다.</p><p>리스크 측면에서는 발표된 실적 수치 자체보다 향후 가이던스가 더 중요하다. SA 계약이 기대만큼 늘지 않거나 실적이 예상치에 못 미치면 투자심리가 약화되어 단기 주가 변동성이 커질 수 있고, 하이퍼스케일러의 설비투자 둔화는 메모리 업체 투자 논리 약화로 이어질 수 있다. 다만 주가 변동성이 컸던 만큼 향후에도 상승과 하락 양방향으로 큰 변동성이 지속될 것으로 예상되며, 이런 위험을 상쇄할 수 있는 요인은 자사주 매입이 될 것으로 보인다. DCF 모델로 산출한 마이크론의 적정가치는 6월 28일 기준 주당 1246달러였고 현재 기준으로는 약 1080달러 수준으로, 당시 최고가 1255달러 이후 주가가 계속 하락해왔음을 고려하면 아직 상승 여력이 있다는 분석이다. 기술적으로는 800달러대를 강하게 돌파해야 하며 980달러가 1차 저항, 1080~1090달러대가 단기 고점이 될 수 있다고 본다.</p><p>이어서 CD 웰스의 견해로, 최근 정치적 변동성과 고금리 압박 속에서도 2027년을 향한 건설적 반등 논리가 유효하다고 설명한다. 현재 하락장은 AI 반도체 사이클 붕괴가 아니라 통계적 극단에 도달한 스타일 로테이션이며 실질금리가 정점에 근접하고 이익 성장률이 순환 고도화되는 안착 과정이라는 것이다. 성장주와 가치주 간 괴리가 표준편차 2.5포인트로 극단적 수준이고, 반도체 사이클은 정점이 아닌 중기 조정(미드 사이클 코렉션)이라는 해석이다. 스페이스엑스와 브로드컴의 맞춤형 실리콘 개발 사례는 AI 칩 상용화 주기가 빨라지고 있음을 보여주며, 한국의 반도체 수출이 전년 대비 약 250% 증가한 점은 실물 수요 강세의 근거로 제시된다. 미국의 반도체 및 자본재 대량 수입은 겉보기 GDP 성장률을 낮추는 착시를 유발하지만 내부적으로는 설비투자 사이클의 견조함을 보여준다. 실질금리는 고점 대비 약 25bp 낮은 수준에서 머물고 있고, 향후 추가 금리 인상 기대가 실질금리 상단을 제한하는 신호로 작용해 성장주에 대한 역풍이 순풍으로 전환될 수 있다는 분석도 제시된다. 이익 성장률은 지난 여름 50%에서 최근 분기 32%, 향후 6개월 추정치 19%로 둔화된 것처럼 보이지만 이는 비정상적 고성장 구간 이후의 정상화 과정이며 19% 성장도 여전히 우수한 수준이라는 평가다. 결론적으로 실질금리 고점 확인 여부와 19% 이익성장률 안착 여부가 향후 시장 방향을 가르는 두 핵심 변수이며, 한국 반도체 수출과 빅테크의 맞춤형 칩 투자가 계속 증명된다면 중기 조정 후 재상승 시나리오에 무게가 실릴 것이고, 반대로 추가 금리 인상이 금융 및 실물 경기 위축으로 이어진다면 본격적인 약세장 가능성도 있다고 본다.</p><p>마지막으로 트루이스트 키스 러너의 견해에 따르면 최근 기술주 반등이 데드캣 바운스인지 주도주 교체 및 재상승 신호인지를 기술적 지표와 매크로 양면에서 검증해야 한다. 기술 섹터가 하루 만에 2.98% 급등했음에도 엔비디아와 알파벳이 52주 신저가 종목 명단에 포함된 반면, 코어위브와 샌디스크가 상승을 주도하고 앤트로픽이 신고가를 기록했으며 마이크론은 애플과의 계약 소식에 7% 급등하는 등 기존 대형 AI 수혜주에서 차세대 AI 인프라 종목으로의 자금 이동이 동시에 진행 중이다. 반등 검증을 위한 세 가지 프레임워크는 첫째 진앙지인 반도체의 11월 20일 저점 지지 여부(더블 바텀 형성으로 1차 확인), 둘째 선도주인 마이크론과 브로드컴의 이동평균선 돌파 여부(돌파 시 후발주 견인 가능, 오라클은 이미 1차 관문 통과, 마이크론 실적 발표가 2차 관문), 셋째 역연준풋(연준의 긴축에도 불구하고 구조적 성장과 실적이 확인되면 결국 자금이 기술주·반도체로 회귀) 여부다. 종합하면 연준의 매파적 압박과 빅테크 내부의 지각변동 속에서도 반도체 선도주의 기술적 돌파와 이익 성장이 11월 20일 저점을 바닥으로 확정될 가능성에 시나리오가 수렴하고 있으며, 마이크론의 실적이 기대에 못 미치거나 S&amp;P500이 주요 저항선 회복에 실패하고 저점을 재차 이탈할 경우에는 중기 조정 후 반등 가설을 수정해야 한다는 점에서 이번 마이크론 실적 발표가 시장 전반에 매우 중요한 분기점이 될 것으로 평가된다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=WxZTdj_0hZo" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-2">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Orlando Kim</div>
+          <div class="title">(시황분석) 여전히 울퉁불퉁한 변동성 장세가 계속된다</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>올란도 킴이 전하는 시황 분석이다. SMP500이 1.17퍼센트, 나스닥이 1.48퍼센트 상승하며 장이 강했고 반도체 업종이 장을 주도했다. 엔비디아, 마이크론 테크놀로지가 애플과 85억 달러 규모의 메모리 계약을 체결했다는 소식에 급등했고 AMD, 인텔, 브로드컴, 웨스턴디지털, 샌디스크 등도 10퍼센트 이상 상승했으며 구글과 메타도 동반 상승했다. 11개 섹터 중 8개가 상승했는데 테크놀로지가 2.89퍼센트로 가장 많이 올랐고 커뮤니케이션이 1.13퍼센트로 뒤를 이었으며 컨슈머 디펜시브 업종은 하락했다. 다만 장이 완전히 추세 전환했다고 보기는 어렵고 기술적 반등 성격이 강하며 엔비디아를 둘러싼 민주당과 공화당 간의 정치적 갈등과 청문회 이슈가 남아 있어 청문회 전까지는 변동성이 심한 울퉁불퉁한 장세가 지속될 가능성이 높다고 분석했다.</p><p>유가는 재고가 예상보다 적게 나오면서 브렌트유가 3.95퍼센트, WTI가 3.67퍼센트 상승했고 이에 따라 10년물 금리도 4.89퍼센트까지 올랐다. 금리 상승으로 금은 하락했고 달러는 긴축 기대를 반영하며 강세를 보였으며 비트코인은 달러 강세 영향으로 약세였다. SP500 지수는 반등이 나올 자리에서 반등했지만 20일선과 7100선 돌파가 필요하며 진바닥인지는 아직 확인이 필요하다. 나스닥도 저점은 높아졌지만 저항선 돌파가 필요하고 다운존스는 은행주 부진으로 힘을 쓰지 못했으며 러셀도 반등이 진성인지 확인이 더 필요한 상황이다. 마이크론 테크놀로지는 쌍바닥 형태를 보였지만 추세 상승 전환까지는 시간이 더 필요하며 자사주 매입 규모가 주가 반등의 핵심 변수로 지목됐다.</p><p>진행자는 주식을 잘하려면 뉴스를 단순히 읽는 데 그치지 않고 행간의 의미와 기관들의 투자 논리를 찾아내는 독서와 공부가 중요하다고 강조했다.</p><p>에드 야데니는 SMP500이 고점 대비 11퍼센트 하락했음에도 에너지 가격 하락과 생산성 가속, 연준의 1월 금리 인상 이후 인상 중단 기대 등을 근거로 산타클로스 랠리 가능성이 남아 있다고 분석했다. 하락 원인으로 지목된 AI 관련 부채 우려, 데이터센터 구축 비용 우려, 연준의 매파적 전망이 이미 시장에 상당 부분 반영됐다는 관점이다. 오라클의 클라우드 인프라 매출이 전년 대비 146퍼센트 급증한 100억 달러를 기록했고 AI 투자는 2030년 회계연도까지 지속될 것으로 전망했다. 2018년도 조정장과 2027년 현재 상황이 유사하다는 분석도 제기됐는데 당시 20퍼센트 가까운 급락 후 경기침체 없이 2019년 급반등했던 사례가 반복될 가능성이 언급됐다. 다만 진행자는 엔비디아 관련 불확실성 때문에 여전히 변동성 장세가 이어질 것으로 본다고 덧붙였다.</p><p>케빈 해셋은 생산자물가지수 등을 근거로 1월에 0.25포인트 추가 금리 인상을 예상했다. 골드만삭스는 존 윌리엄스 뉴욕 연은 총재의 발언을 근거로 마지막 금리 인상 시점이 기존 3월에서 1월로 앞당겨질 것으로 전망했으며 월가 대다수가 두세 차례 추가 인상을 예상하는 것과 달리 골드만삭스와 씨티, 야데니는 한 차례로 끝날 것으로 보고 있다. 모건스탠리는 세 차례 인상을 예상하는 등 금융사별로 전망이 엇갈리지만 금리 인상이 한두 차례로 마무리될 경우 이번이 바닥일 가능성이 있다는 의견이다.</p><p>모건스탠리의 조셉 무어는 PC와 스마트폰 시장의 메모리 수요 급감을 이유로 마이크론 목표주가를 1200달러에서 1080달러로 하향했지만 메모리 사이클에 대한 장기적 긍정론은 유지했다. 클라우드 서비스 업체들의 메모리 구매 수요는 견조하며 고대역폭메모리 장기 계약이 연초 갱신될 경우 가격이 100퍼센트 급등할 가능성도 언급됐다. 마이크론 주가는 고점 대비 37퍼센트 하락했지만 저점 대비로는 25퍼센트 상승한 상태로 진행자는 지금은 관망하며 지켜볼 때라고 평가했다.</p><p>국제결제은행 조사에 따르면 반도체 제조업체 매출의 97퍼센트가 AI 기업 간 순환 거래와 연관돼 있으며 AI 연구소 수익의 61퍼센트, 하이퍼스케일러 수익의 55퍼센트가 순환 금융 구조를 갖고 있다는 분석이 나와 신용 리스크 우려가 제기되고 있다. 하워드 루트닉 상무장관은 엔비디아 중국 수출 허가 문제로 상원 은행위원회 청문회에 출석할 예정이며 거취가 불투명한 상황인데 조사가 엔비디아를 넘어 다른 AI 기업으로 확대될 가능성이 금융시장의 새로운 불확실성 요인으로 지목됐다.</p><p>2670억 달러 규모 자산운용사는 내년 은 가격 급등과 일본 국채 약세, 유가는 배럴당 50달러 수준에서 새로운 균형을 찾을 것으로 전망하며 일본 국채 비중을 줄이고 미국 및 신흥시장 주식, 금, 우량 회사채 비중을 늘리는 전략을 제시했다. 연준 정책금리는 내년 4.5퍼센트까지 올랐다가 3.75퍼센트로 하락할 것으로 가정하고 있으며 달러 약세 전환 시 금과 신흥시장 투자에 유리할 것으로 분석했다.</p><p>도이체방크의 설문조사에서 월가 응답자의 55.2퍼센트가 사이버 공격을 가장 큰 시장 리스크로 꼽아 2015년 7퍼센트에서 크게 증가했으며 이는 AI 기업가치 평가 우려보다도 높은 수치다. JP모건과 마스터카드가 제3자 사이버 공격 위험을 경고했고 프린시플 파이낸셜은 AI 공격으로 2주간 서비스가 중단된 바 있다. 은행업종이 가장 큰 피해 우려 분야로 지목되며 KBW 은행 ETF가 12거래일 연속 하락했고 뱅크오브아메리카, PNC, 시티즌스파이낸셜 등이 52주 최저가를 기록했다.</p><p>마이크론과 애플은 5G 셀룰러 모뎀용 메모리 솔루션을 중심으로 85억 달러 규모의 파트너십을 체결했으며 버지니아주 매너서스 공장에 10억 달러 이상을 투자해 2028년부터 생산을 시작할 예정이다. 이를 통해 애플은 아시아 공급망 의존도를 낮추고 지정학적 리스크와 관세 영향을 줄이려는 전략으로 해석된다.</p><p>바클레이즈는 캐터필러에 대해 투자의견을 중립에서 비중 확대로 상향하고 목표주가를 900달러에서 625달러로 조정했으며 경쟁사 디어 대비 저평가됐다는 점과 3분기 수주 잔고가 사상 최고치인 780억 달러를 기록한 점을 근거로 18퍼센트 상승 여력이 있다고 평가했다. 파이퍼샌들러는 프록터앤갬블에 대해 AI 적극 도입과 매출 성장 잠재력을 근거로 투자의견을 중립에서 비중 확대로, 목표주가를 167달러에서 194달러로 상향하며 13퍼센트 상승 여력을 제시했다. HSBC는 GM에 대해 투자의견을 보유에서 매수로, 목표주가를 75달러에서 105달러로 상향했으며 중국과 유럽 노출이 적고 미국과 멕시코 간 무역 관계 개선 가능성, 신형 픽업트럭 출시 등을 근거로 30퍼센트 상승 여력이 있다고 평가했다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=FUqfvFPR1cc" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-3">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">The Rich (김단테)</div>
+          <div class="title">역대급 위기의 엔비디아를 마이클 버리가 샀다??? #마이클버리 #엔비디아 #젠슨황</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>오늘 영상은 지난 12시간에서 수일간 있었던 엔비디아와 AI 관련 시장 이슈들을 종합적으로 다루고 있다. 나스닥은 당일 약 0.7퍼센트 상승했지만 그 과정에서 다양한 호재와 악재가 뒤섞여 있었다. 전날에는 젠슨 황이 외국인 여성들과의 추가적인 불륜 사실을 인정했다는 뉴스가 나오면서 엔비디아 주가가 한때 3.6퍼센트까지 하락했고, 뉴욕 연준 총재가 2027년 추가 긴축이 적절하다는 발언을 하면서 시장에 부담을 줬다. 이후 아시아 시장이 열리면서 트럼프가 중국에 반도체 수출을 더 허용할 의사가 있다고 밝혀 반도체 업종 전반에 우호적인 분위기가 형성됐다. 오후 들어서는 앤트로픽의 차기 모델에 대한 기대감이 커지며 AI 관련주가 반등했는데, 오푸스 5.6이 출시되면 현재 1위인 클로드 모델보다 훨씬 똑똑해질 것이라는 루머가 돌았고, 인공지능 지능지수를 다루는 자료에서도 클로드보다 더 높은 점수를 받는 모델이 이미 네 개나 존재한다는 점이 공개되며 시장의 기대를 키웠다. 앤트로픽은 연말 기준 연환산 매출이 1000억에서 1100억 달러에 이를 것이라는 전망도 나오고 있으며, 경영진의 보수적인 4분기 가이던스와 달리 실제 지표는 훨씬 좋다는 소문이 주가를 지지하고 있다.</p><p>그러나 이날 오전 발표된 12월 미국 PMI 지표가 9개월 만에 최저치를 기록하며 경기 둔화 우려를 자극했고, 로이터를 통해 은행들이 오픈AI의 신용한도 확대, 즉 약 52억 달러 규모의 리볼빙 크레딧 설정에 난색을 표하고 있다는 소식이 전해지며 오픈AI발 리스크가 반도체 밸류체인 전반에 대한 우려로 이어졌다. 여기에 원유 재고가 예상과 달리 감소하며 유가 상승 및 인플레이션 압력 우려까지 겹쳐 장 초반의 상승 모멘텀이 상당 부분 반납됐다.</p><p>이런 가운데 마이클 버리가 엔비디아에 대한 풋옵션 포지션을 모두 청산하고 장기 콜옵션을 매수했다는 사실이 화제가 됐다. 원래는 AI주의 기술적 반등을 노린 헤지성 매매였지만, 본인 스스로도 이제는 엔비디아가 저평가된 가치주처럼 보인다고 언급하며 완전히 방향을 전환했다.</p><p>부정적인 신호들도 짚었다. 오라클의 실적에서 수주잔고가 처음으로 감소한 점은 AI 데이터센터 투자 확대가 예전만큼 쉽지 않을 수 있음을 시사한다. 파이낸셜타임스 보도에 따르면 엔비디아가 아마존에는 최신 GPU 대금을 최대 364일, 메타에는 90일까지 유예해주는 신용 제공을 하고 있다는 점도 우려를 낳았는데, 이는 엔비디아의 협상력이 예전만큼 절대적이지 않을 수 있다는 신호로 해석될 수 있으며, 아마존의 트레이니움이나 오픈AI의 자체 칩 개발 등 대체재 준비 움직임과 맞물려 하드웨어 사이클 전반의 둔화 가능성을 시사한다. 또한 서버용 DDR5 현물가격이 고점 대비 40퍼센트 하락했고 낸드 현물가격도 함께 하락세를 보이고 있어, 과거 메모리 사이클 종료 국면에서 나타났던 조짐과 유사하다는 점도 우려 요인으로 지적됐다. 다만 소비자용 DDR5 가격은 아직 하락하지 않았고 계약가격도 여전히 상승 중이라는 점은 일부 위안이 되는 부분이다.</p><p>반면 긍정적인 소식으로는 오픈AI가 공개한 스카이다이브 기능이 크게 주목받았다. 음성 명령만으로 컴퓨터 작업을 자동으로 처리해주는 기능으로, 엑셀 정리나 이메일 발송 같은 복잡한 업무도 말로 지시하면 즉시 실행되며 속도도 매우 빠르다는 평가다. 일각에서는 이를 오픈AI의 클로드 코드급 전환점이라 부르며, 그동안 AI 사용을 가로막던 것은 지능 부족이 아니라 사용상의 번거로움이었는데 이 마찰이 해소되면서 AI 사용량이 폭발적으로 늘어날 수 있다는 분석도 나왔다. 이 기능은 로봇공학으로의 확장 가능성도 함께 거론되는데, 화면을 실시간으로 보고 마우스를 조작하는 방식이 로봇의 액추에이터 제어로 응용될 수 있다는 점에서 향후 컴퓨팅 수요 증가와 반도체, 데이터센터 수요 확대로 이어질 수 있다는 기대도 있다. 이 밖에도 GPT 계열 모델이 룰렛 결과를 미리 예측하거나 파쇄된 문서를 복원하는 등 뛰어난 성능을 보였다는 일화들도 소개됐다.</p><p>발표자는 AI를 둘러싼 상황이 극단적으로 좋을 수도, 반대로 투자 거품으로 끝날 수도 있는 매우 넓은 스펙트럼 안에 있다고 보며, 기술 자체보다는 도입 속도와 차입 자본 상환 속도 간의 괴리를 우려하고 있다고 밝혔다. 그래서 의도적으로 긍정적 측면과 부정적 측면을 함께 제시하며 판단은 시청자 각자의 몫으로 남기겠다는 입장을 재확인했다. 마지막으로 앞으로 주목할 일정으로 유럽중앙은행의 금리 결정, 레이몬도 상무장관의 의회 증언, 그리고 12월 18일 새벽에 발표되는 마이크론의 1분기 실적을 꼽으며 영상을 마무리했다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=x8W1R60Wl7Q" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-4">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Schuka World (슈카월드)</div>
+          <div class="title">아시아 이민자 사망사건으로 도마 위에 오른 촉법소년 제도</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>뉴욕 지하철에서 중국인 이민자가 10대들에게 집단 폭행당해 사망한 사건이 미국 사회를 뒤흔들며 촉법소년 제도에 대한 논쟁을 촉발시켰다. 지난 11월 뉴욕 지하철에서 중국인 이민자 리앙 지 차이(영어명 재키)가 10대 세 명에게 폭행당해 숨지는 사건이 발생했다. 올해 뉴욕 지하철 사망 사건으로는 벌써 열 번째였다. 사건의 발단은 세 명의 10대가 지하철 안에서 리앙의 모자를 빼앗으며 시비를 건 것이었다. 영어가 서툴렀던 리앙은 처음에는 반응하지 않았지만 상황이 악화되자 열차에서 내려 피하려 했다. 그러나 가해자들은 그를 따라 내려 끝까지 쫓아가 플랫폼에 쓰러진 그를 집단으로 구타하고 얼굴을 짓밟은 뒤 달아났다. 리앙은 결국 사망했다.</p><p>리앙의 사연은 더욱 안타까움을 자아냈다. 그는 베네수엘라에서 수년간 일하다 2022년 미국으로 이민했고, 브루클린의 한 광둥식 식당에서 하루 11시간씩 일하는 요리사였다. 영주권자로 시민권 취득을 꿈꾸며 퇴근 후에도 영어 공부를 게을리하지 않았다. 중국에 있는 75세 노모와 11세 아들, 아내를 만나기 위해 12월 3일 귀국 항공권까지 예매해 둔 상태였으나, 사건 다음 날인 12월 4일 병원에서 숨을 거두었다. 고령의 노모는 충격을 우려한 가족들에 의해 아직도 아들의 사망 소식을 전해 듣지 못한 것으로 알려졌다. 중국 정부는 즉각 항의하며 엄정한 처벌을 요구했고, 수천 명의 뉴욕 시민들이 브루클린 다리를 행진하며 &quot;재키를 위한 정의&quot;를 외치는 시위를 벌였다. 성금은 천만 달러 가까이 모였으며, 다니엘 대 킴, 켄 정, 뉴욕주 상원의원 앤디 김, BTS 멤버 알엠, 뉴욕 시장 에릭 애덤스 등 각계각층의 추모와 기부가 이어졌다. 애덤스 시장의 요청으로 트럼프 대통령은 유가족에게 긴급 비자를 발급해 장례식 참석을 허용했다.</p><p>이 사건이 미국 사회에 던진 두 가지 큰 화두 중 하나는 아시아계에 대한 혐오와 차별 반대였고, 다른 하나는 가해자들이 모두 미성년자라는 점이었다. 가해자는 각각 13세, 15세, 17세였다. 살인 혐의로 기소된 13세와 17세의 운명은 극명하게 갈렸다. 13세 소년은 사건 당일 생일을 겨우 8일 앞두고 있어 만 13세가 되지 않은 상태였다. 뉴욕주 법에 따르면 13세 미만은 소년법원에서 재판받으며 성인으로 기소될 수 없어, 최대 형량이 18개월에 불과했다. 반면 17세는 성인에 준하는 처벌이 가능해 최대 종신형을 선고받을 수 있었다. 불과 일주일 차이로 형량이 18개월과 종신형으로 극단적으로 갈리는 것이 과연 타당한가를 두고 미국 사회에서 논쟁이 불붙었다.</p><p>트럼프 대통령은 이 문제에 대해 가장 강경한 목소리를 냈다. 그는 가해자를 &quot;짐승&quot;이라 부르며 나이에 상관없이 훨씬 더 큰 대가를 치러야 한다고 주장했고, 뉴욕의 법치가 붕괴했다며 주방위군 투입까지 거론했다. 그는 결국 관련 행정명령에 서명했다. 이 행정명령에는 심각한 폭력 범죄를 저지른 미성년자를 성인과 동일하게 형사 절차에서 다루도록 하고, 학교 내 혹은 인근에서 폭력 범죄를 저지른 미성년자는 즉각 퇴학 조치하며, 소년범에게도 종신형을 선고할 수 있도록 하는 내용이 담겼다. 설문조사에서도 미국인의 약 42%가 현행 소년 사법 체계가 &quot;너무 관대하다&quot;고 답해, &quot;적절하다&quot;거나 &quot;너무 가혹하다&quot;는 응답보다 많았다.</p><p>이 사건은 미국 소년 사법 제도 전반에 대한 재검토 여론을 촉발시켰다. 미국 연방대법원은 2005년 미성년자에 대한 사형을 위헌으로 판결한 바 있으며, 소년에게는 처벌보다 교화가 우선되어야 한다는 원칙이 오랫동안 자리 잡아 왔다. 그러나 주마다 제도가 달라 약 5분의 1의 주는 13세 미만도 성인으로 재판할 수 있도록 하고 있다.</p><p>화제는 한국으로도 이어진다. 올해 넷플릭스에서 큰 인기를 끈 드라마 &quot;참교육&quot;은 통제 불능 상태의 청소년 범죄자들을 특수부대 출신 교육부 소속 현장 교사들이 응징한다는 내용으로, 교권이 무너지고 소년범죄에 대한 처벌이 미약하다는 사회적 불만을 대리만족시키며 전 세계 48개국에서 톱10에 오르는 큰 흥행을 거두었다. 과거 한국 사회에서는 체벌과 학생 인권 침해가 문제였으나, 이제는 반대로 교권 붕괴가 사회적 문제로 떠오르고 있다는 점에서 시대가 급변했음을 보여준다.</p><p>한국 정부도 올해 촉법소년 연령 하향에 대한 공론화를 거쳐, 법무부 설문조사에서 응답자의 80.8%가 현행 만 14세 기준이 너무 높다고 답한 것을 근거로 촉법소년 기준 연령을 만 14세에서 만 13세로 낮추기로 공식 발표했다. 동시에 흉악범에 대한 가석방 없는 종신형 제도도 새로 도입하기로 했다. 법무부 장관은 피해자의 고통은 가해자의 나이와 무관하다는 점, 국민의 법감정과 안전에 대한 기대를 충족시켜야 한다는 점을 강조했다. 촉법소년 범죄의 약 70%가 13세에서 발생한다는 점을 고려해 연령을 한 살만 낮추되, 초등학생은 형사처벌 대상에서 계속 제외하기로 했다.</p><p>이러한 정부 방침에 대해 한국청소년정책연대, 한국아동복지협회, 국가인권위원회 등은 소년범죄의 배경에 가정 돌봄 부족, 학교 부적응, 폭력, 빈곤 등 사회적 요인이 있다며 즉각 철회를 요구했다. 반면 학교폭력 피해자가족협의회와 한국교원단체총연합회 등은 일부 학생들이 촉법소년 신분을 악용해온 현실을 들어 연령 하향을 환영했다. 결국 법은 응보와 교화 사이의 균형을 이루어야 하며, 어느 한쪽으로 치우칠 경우 반대 여론이 커지면서 다시 법이 바뀌게 되는 과정을 거치게 된다는 것이 핵심 메시지다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=9hx55f67KIE" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-5">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">&quot;절대로 남의 얘기가 아닙니다&quot; 요즘 한국에 나타나는 이상현상 [이승우 변호사 2부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이승우 변호사가 진행자와 함께 최근 한국에서 급증하는 AI 기반 보이스피싱 및 사기 범죄에 대해 이야기를 나눈다. 과거에는 목소리만 흉내 내는 수준이었던 보이스피싱이 이제는 AI 딥페이크 기술을 이용해 실제 얼굴까지 똑같이 재현하는 수준으로 발전했다고 설명한다. 사기범들은 부동산 전문가나 신뢰받는 인플루언서의 얼굴과 목소리를 합성한 영상을 인스타그램이나 스레드에 유포해 신뢰를 쌓은 뒤, 피해자를 밴드나 텔레그램 같은 폐쇄형 채널로 유인해 투자 사기를 벌인다. 올해 9월까지 집계된 피해액만 약 4700억 원에 달하지만, 드러나지 않은 피해까지 고려하면 실제 규모는 훨씬 클 것으로 추정된다고 말한다.</p><p>이런 범죄의 주범들은 대부분 캄보디아, 베트남, 중국, 태국 등 해외에 거점을 두고 있으며, 한국 내에는 콜센터 형태의 사무실만 운영해 전화를 거는 텔레마케터(TM)들을 고용하는 구조다. 실제로 검거되는 것은 대부분 말단 텔레마케터들이고, 자금을 가져간 해외 주범은 잡기 어려워 피해금 회수가 매우 어렵다고 지적한다. 피해자가 1억 원을 잃어도 텔레마케터에게서 회수 가능한 금액은 500만 원 정도에 불과한 경우가 많다. 다만 인터폴과의 공조 수사를 통해 생각보다 많은 범인들이 검거되고 있으며, 한국인 주범이 잡히는 경우 상당액의 피해금을 회수할 수 있는 사례도 있다고 밝힌다. 최근에는 외국인이 주범이 되어 한두 명의 한국인만 하수인으로 쓰고 나머지는 AI로 처리하는 새로운 형태의 범죄도 늘고 있다고 전한다.</p><p>변호사 본인도 실제로 보이스피싱 문자에 속아 클릭할 뻔한 경험을 언급하며, 아무리 경계해도 바쁘거나 방심한 순간에는 누구나 당할 수 있다고 강조한다. 최근에는 처음부터 투자나 돈 이야기를 꺼내지 않고 사주나 풍수 상담으로 접근해 신뢰를 쌓은 뒤 투자를 권유하는 수법이 새롭게 등장했다며, 사기범들은 각본(스크립트)에 따라 충분한 시간을 들여 친밀감을 형성한 뒤에야 돈 이야기를 꺼내는 치밀한 수법을 쓴다고 설명한다. 노인들은 사기 피해를 당해도 자녀나 배우자에게 질책받을까 두려워 신고를 미루는 경우가 많은데, 피해금 회수를 위해서는 즉시 신고하고 지급정지를 요청하는 것이 중요하다고 조언한다.</p><p>이어서 미성년자 사이에서 급증하는 딥페이크 성범죄 문제를 다룬다. 보이스피싱이나 투자 사기의 주요 피해자가 60~70대라면, 딥페이크 범죄는 10대와 20대 초반에서 피해가 집중된다고 설명한다. 같은 반 친구 등 아는 사이에서 얼굴을 합성한 나체 영상을 만들어 조롱하거나, 이를 빌미로 교제를 강요하거나 금전을 요구하는 협박, 2차 가해로 이어지는 사례가 많다고 전한다. 피해자는 실제로 촬영한 적이 없어도 영상이 유포될지 모른다는 공포 때문에 부모에게도 알리지 못하고 가스라이팅을 당하는 경우가 많다는 점을 지적한다. 미성년자는 처벌 수위가 낮아 피해자 가족들이 분노하는 경우가 많지만, 처벌 강화만으로는 한계가 있어 학교와 가정에서의 교육과 인식 개선이 근본적으로 필요하다고 강조한다. 또한 AI 합성 기술이 스마트폰에 쉽게 탑재되어 있어 기술적으로 이를 막기 어려운 현실도 짚는다.</p><p>부모들이 자녀와 평소 신뢰 관계를 쌓아 문제가 생겼을 때 바로 이야기할 수 있는 환경을 만드는 것이 중요하며, 단순히 가끔 묻는 것이 아니라 지속적인 관심과 대화가 필요하다고 조언한다. 다만 자녀의 휴대폰을 몰래 들여다보는 식의 감시는 오히려 반감을 살 수 있어 신중해야 한다고 덧붙인다.</p><p>마지막으로, 보이스피싱 범죄에 단순 가담하는 경우에 대해서도 경고한다. 대포통장을 빌려주거나 현금을 전달하는 등 단순 가담으로 보이는 행위라도 최근에는 관련 법이 계속 강화되면서 실형으로 이어지는 경우가 많아졌다며, 어떤 경우에도 통장을 빌려주거나 현금을 대신 전달하는 일에 가담해서는 안 된다고 강조한다. 전반적으로 AI 기술의 발전으로 보이스피싱과 딥페이크 범죄의 수법이 날로 정교해지고 있어, 개인의 경각심과 가족 간의 소통, 그리고 피해 발생 시 신속한 신고가 피해를 줄이는 데 핵심적이라는 메시지를 전한다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=Uxvd--lLCf8" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-6">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">&quot;분양권 잔금 치를 돈이 없어요&quot; 저희 이제 어떻게 해야 하나요 [바이집 상담소]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>이 영상은 부읽남 유튜브 채널의 바이집 상담소 코너로, 세무사와 재개발 재건축 전문가가 출연해 실제 시청자의 부동산 고민을 상담하는 내용이다.</p><p>상담자는 올해 결혼했지만 아직 혼인신고는 하지 않은 신혼부부로, 두 채의 분양권을 보유하게 되어 고민을 안고 있다. 남편은 세전 연봉 약 1억원으로 서울 중구에 거주하며, 교제 당시 분양가가 비싸다고 생각해 청약을 넣지 않았던 산성역 헬리오시티 전용 59형을 2025년 8월에 수억원의 프리미엄을 주고 매입했고, 입주는 2027년 11월 예정이다. 아내는 세전 연봉 약 6천만원으로 송파구로 출퇴근하는데, 남편의 분양권 매입 이후 기회를 놓칠 수 없다는 생각에 아내 명의로도 청약을 넣어 2026년 6월 부천 이편한세상 소사역 전용 59형에 당첨되었다. 이 단지는 비규제지역이지만 대출 조건상 실거주 의무가 있고, 입주는 2029년 10월 예정이다. 당초 아내의 직장이 마포로 이전할 가능성을 염두에 두고 헬리오시티에서 2년 거주 후 부천으로 이주하는 계획을 세웠으나, 직장 이전이 무산되면서 아내는 여전히 송파로 출퇴근해야 하는 상황이 되었다. 게다가 주식시장 하락 등으로 자금 여유가 없어 헬리오시티 잔금은 현금과 최대 대출로 겨우 치를 수 있는 수준이며, 두 채의 잔금을 동시에 감당하기 어려운 처지다.</p><p>상담자는 세 가지 방안을 고민하고 있다. 첫째는 헬리오시티에 2년 거주하며 전세보증금으로 부천 잔금을 치른 뒤 추후 이주하거나 두 채를 모두 보유하며 적절한 시점에 매도하는 방안, 둘째는 부천 분양권을 아예 매도하고 헬리오시티에만 거주하는 방안, 셋째는 반대로 헬리오시티를 매도하고 부천 잔금을 치르는 방안이다.</p><p>세무사는 혼인 전 취득한 분양권이라도 혼인신고일로부터 10년 이내에 주택이 된 후 매도하면 혼인 특례로 비과세를 받을 수 있다고 설명한다. 다만 분양권이 주택으로 전환되는 시점은 잔금을 치른 날이며, 그날로부터 2년을 보유해야 비과세 요건이 충족된다. 또한 계약 당시 비규제지역이었고 무주택자 신분이었다면 2년 실거주 요건은 적용되지 않을 가능성이 높다고 본다. 다만 세법상 거주 요건, 토지거래허가구역 요건, 대출상 실거주 의무는 각각 다른 기준이므로 혼동하지 말아야 한다고 강조한다. 토지거래허가구역은 실거주 의무를 지키지 않으면 상당한 이행강제금이 부과되므로 반드시 준수해야 하지만, 대출 약정 위반은 3년간 대출 제한이라는 불이익만 있을 뿐 신용불량이나 경매로 이어지지 않으므로, 당장 추가 대출 계획이 없다면 크게 문제되지 않는다고 설명한다. 특히 부천 분양권은 아직 혼인신고 전이라 아내 단독 명의이므로 설령 약정 위반이 있더라도 남편에게는 영향이 없다고 짚는다.</p><p>분양권 자체를 전매할 경우 보유기간 1년 미만은 77%, 1년 이상은 66%의 높은 단일세율이 적용되어 프리미엄 차익이 사실상 거의 남지 않으므로, 당장 매도하는 것은 세금 측면에서 매우 불리하다고 지적한다. 따라서 세무사는 두 채 모두 보유하며 각각 잔금 후 2년을 채워 비과세 요건을 갖춘 뒤 매도하는 것이 최선이라고 조언한다. 자금 문제는 헬리오시티에 거주하며 부천 물건을 전세를 놓아 잔금을 마련하는 방식으로 해결할 수 있으며, 이 경우 대출 약정 위반이 되더라도 실질적 불이익이 크지 않다고 본다. 두 채 모두 시세가 10억원 이하 수준이고 각각 단독 명의로 보유하고 있어 종합부동산세나 재산세 부담도 크지 않다고 덧붙인다.</p><p>재개발 재건축 전문가는 성남과 부천 모두 입지상 역전세나 미분양을 걱정할 상황은 아니라고 보며, 지방이나 평택처럼 미분양이 쌓이는 지역과는 다르다고 설명한다. 다만 분양권 매도 시 세금을 계산해보면 손해가 명백하므로, 지금 급하게 처분해 다른 곳으로 갈아타는 것은 신중해야 한다고 조언한다. 특히 청약 당첨 물건은 본인 자금이 분양가의 10% 정도만 들어간 경우가 많아 레버리지 효율이 높으므로, 무리하게 처분하기보다는 보유하는 편이 더 유리할 수 있다고 본다. 아직 임신이나 육아가 시작되지 않은 시점이므로 시간을 두고 자금을 모아가며 상황을 지켜볼 여유가 있다는 점도 강조한다.</p><p>결론적으로 두 전문가는 상담자에게 두 분양권을 모두 보유하면서 각각 2년 보유 요건을 채워 혼인 특례 비과세 혜택을 받은 뒤, 자금 상황과 직장 변화에 따라 추후 매도나 이주 여부를 결정하라고 권한다. 당장 급하게 하나를 처분해 다른 곳으로 옮기기보다는, 헬리오시티에 거주하며 부천 물건은 전세로 돌려 잔금을 해결하고 장기적으로 버티는 전략이 세금과 자산 측면에서 모두 유리하다는 것이 핵심 조언이다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=qEyAYLRXIas" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-7">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">한때 세계 1위였던 일본 조선, 전세계에서 버림받은 이유 [엄경아 위원 2부]</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>일본 조선업은 한때 유럽으로부터 조선업을 넘겨받아 1950년대부터 70년대까지 세계 1위 자리를 누렸으나, 이후 급격히 몰락했다. 가장 큰 원인은 플라자 합의로 인한 엔화 가치의 급격한 절상이었다. 조선업은 달러로 수주를 받는 구조인데, 자국 통화 가치가 단기간에 두 배 가까이 오르면서 매출이 사실상 반토막 났고, 이익을 내기 어려운 구조로 전락했다. 이 때문에 1980년대 말부터 90년대까지 이어진 글로벌 조선 불황기를 다른 경쟁국보다 훨씬 혹독하게 겪었다. 2000년대 들어 다시 선박 수요가 늘어나면서 선주들이 선박 대형화를 요구했지만, 일본은 자신들이 표준화한 선박을 만들어 놓고 알아서 사 가라는 식의 태도를 고수하며 이 요구에 부응하지 않았고, 결국 고객들에게 외면당했다. 그 결과 점유율 10% 수준을 간신히 유지하는 수준으로 추락했는데, 이마저도 절반은 자국 발주 물량이며 나머지도 구식 기술의 선박 수주에 그치고 있다. 산업 경쟁력의 하락은 이미 2000년대부터 기업과 정부의 안일한 대응 속에 예고되어 있었고, 코로나 이후 이 격차가 더욱 두드러지게 드러났다. 현재 일본은 국영기업은 없지만 이마바리 그룹이 JMU를 흡수합병하며 사실상 독점적 지위를 갖게 되었고, 이들은 2010년대부터 대형 야드를 셧다운하는 등 조선업에서 발을 빼는 모습을 보여왔다. 일본은 한때 세계 최대 LNG 수입국이었음에도 이제는 한국에 LNG 관련 기술 전수를 요청하는 처지가 되었으며, 조선업을 주력으로 하던 기업들 다수가 사업을 전환해 오히려 잘 살고 있는 상황이라 조선업 재건에 대한 의지 자체가 부족하다. 일본 정부가 1조 엔을 투입해 2035년까지 건조량을 두 배로 늘리겠다는 계획을 밝혔지만, 발주해 줄 수요처가 마땅치 않고 기업들의 니즈도 낮아 실현 가능성은 낮게 평가된다. 이런 상황에서 중국이 저가 물량을 앞세워 세계 선박 주문의 78%를 가져가는 등 조선업 지형이 급변하고 있다. 중국은 확장 정책과 저가 수주 전략으로 시장을 장악하고 있으며, 이는 최고 스펙의 선박보다 적당한 스펙의 저렴한 선박이 해운사 입장에서 더 유리한 선택이 될 수 있는 업계 구조 때문이기도 하다. 운임, 기름값, 하역비가 비슷한 상황에서 선박 가격 자체가 유일한 차별화 요소이기 때문이다. 현재는 면밀한 투자보다 몸집을 키우는 확장 정책이 유리한 국면이며, 선박 발주의 문턱도 매우 낮아진 상태다. 해운사와 선주사 모두 활발히 발주에 나서고 있고, 특히 코로나 팬데믹 이후 해상 운임이 급등하면서 먼저 수익을 낸 해운사에 이어 최근에는 선주사들의 발주도 늘고 있다. LNG선 시장과 관련해서는 중국이 자국으로 들어가는 물량을 직접 건조하겠다고 나섰지만, LNG는 일반 원자재와 달리 국가 간 장기 계약에 기반한 화물 특성상 자국 수요만으로는 전체 시장이 축소되지 않는다. 전 세계적으로 LNG 수입국 수가 15년 전 20개국에서 현재 50개국 이상으로 늘었고, 용처도 난방, 발전을 넘어 연료용으로까지 확대되고 있어 전체 시장 파이 자체가 커지고 있다. 특히 위험 화물 특성상 신규 진입국들은 경험이 풍부한 운송업체에 의존할 수밖에 없어 한국에 기회가 열려 있다. 중국의 저가 공세에 대응하기 위해 한국 조선업체들은 해외에 자사 브랜드로 생산기지를 짓는 방식의 글로벌 오퍼레이션 전략을 취하고 있다. 조선업은 한중일 세 나라가 1~3위를 독점하고 4위인 이탈리아조차 점유율이 1%대에 불과할 정도로 쏠림이 심한 산업이기 때문에, 인건비가 저렴하고 안보상 조선업을 필요로 하는 국가에 조선소를 수출하는 방식으로 중국을 견제하는 경쟁국을 육성하는 전략이다. 미국을 비롯해 선박을 많이 활용하는 국가들은 자국이 쓰는 선박이 전부 중국산인 상황을 경계하고 있어 제2 조선국의 중요성이 커지고 있는데, 일본의 붕괴 속도가 빨라 사실상 한국이 유일한 대안으로 부상하고 있다. 과거 중국이 독점했던 항만 크레인에 대해 안보상의 이유로 보이콧 사례가 늘고 있는 것처럼, 한국 조선업의 포지션을 유지해야 한다는 국제적 요구도 커지고 있다. 새로운 성장 동력으로는 한화오션과 삼성중공업이 내놓은 해상 데이터 센터 모델이 주목받고 있다. 아직 수주 계약은 없지만 민간 주체의 상업적 니즈에서 비롯된 사업으로, 통상적인 선박 발주 협상 기간을 고려하면 6개월 이내에 첫 계약이 나올 가능성이 있다. 미국의 육상 데이터 센터가 연간 약 2.5기가와트씩 신설되는 가운데, 국내 업체가 내놓은 단일 해상 데이터 센터 규모는 50~60메가와트 수준으로 병렬 연결을 통해 확장이 가능한 구조다. 육상 1기가와트 규모가 해상으로 전환된다고 가정하면 연간 약 20건의 추가 발주가 발생할 수 있어, 조선업체에 안정적인 수익원이 될 잠재력이 있다. 발주 주체인 상업용 부동산 개발업자 입장에서는 미국 데이터 센터 공실률이 1% 미만이고 임대료도 지속 상승하는 데다, 일반 선박과 달리 한번 임대되면 가동률이 사실상 100%를 유지하는 구조여서 투자 매력이 높다. 핵심 설비는 임대인 책임이라 개발업자는 전력 연결과 임대료 수취에만 집중하면 되는 구조다. 기술적으로는 해상 플랜트, 시추선의 다이내믹 포지셔닝, 함정의 전력 공급 기술 등이 이미 충분히 입증되어 있어 바다 위 입지로 인한 뚜렷한 약점은 없다고 평가된다. 다만 2009년 금융위기 당시 다수의 선박 공급 계약이 해지됐던 사례처럼 발주 주체의 신용 리스크는 반드시 점검해야 할 요소이며, 다만 건조 중 계약이 깨지더라도 선박 소유권은 조선소에 있어 완공 후 재판매로 자금을 회수할 수 있는 구조적 안전판이 존재한다. 데이터 센터 붐이 꺾이는 신호로는 고정 임대료 상승세가 멈추거나 착공된 육상 데이터 센터의 임대 확정이 지연되는 현상을 꼽을 수 있다. 한편 트럼프 정부와 함께 추진된 미국 조선업 재건 프로젝트 마스가는 실질적 진척이 거의 없는 상태다. 지난 7월 워싱턴 DC에 관련 협의체가 개소했지만 조선업체의 니즈와 정부 및 미국 측 입장 간 불일치가 뚜렷하며, 실행되고 있는 것은 노후 군함의 수명 연장을 위한 MRO 사업 정도에 그치고 있다. 다만 미국의 조선 역량을 되살려야 한다는 공감대는 초당적으로 오랫동안 이어져 온 사안이라 정권이 교체되더라도 큰 방향성 자체가 뒤집히지는 않을 것으로 전망된다. 투자자에 대한 조언으로는, 조선 섹터가 현재 바닥권에 근접해 있고 영업 실적도 개선되는 추세이며, 전 세계 물동량의 85~90%를 책임지는 선박 산업의 특성상 진입장벽이 매우 높고 한국 기업들이 국제적으로 1, 2, 3위를 다툴 만큼 확고한 경쟁력을 갖추고 있다는 점이 강조된다. 과거 금융위기 당시 실제로 존폐 위기를 겪었던 경험에 비춰볼 때 현재 조선업체들의 상황은 오히려 이익률 개선과 성과급 지급이 가능할 정도로 양호하다는 평가다. 따라서 장기적 관점에서 신뢰를 갖고 보유하거나, 저가 매수를 통해 평균 단가를 낮추는 전략이 유효하며, 단기 변동성에 불안을 느낀다면 애초에 주식 투자 자체가 맞지 않을 수 있다는 점도 함께 언급되었다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=3b45KbeFdUw" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-8">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">부읽남</div>
+          <div class="title">신혼부부 생존 매수 시작됐다, 앞으로 집값 이렇게 됩니다</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>신혼부부들이 요즘 &quot;생존 매수&quot;에 나서는 이유를 통계와 현장 분위기를 통해 짚어본 내용이다. 정부와 일부 언론은 강남3구를 비롯한 집값이 조정받고 있고, 대출 규제와 고가 논란으로 매수세가 끊겼다고 말하지만, 실제 통계를 보면 전혀 다른 그림이 나타난다. 올해 서울에서 생애최초 주택 구입자는 약 7만8천 명이며 이 중 54.6퍼센트가 30대다. 이들은 노원구, 중랑구, 금천구 등 상대적으로 저렴한 지역에서 거의 절반 가까이 집을 매수했고, 강남이나 용산 같은 고가 지역에서도 생애최초 구입자가 전체의 약 30퍼센트에 달한다. 즉 돈이 없어서 못 사는 게 아니라는 의미다.</p><p>2025년 신혼부부 통계 조사 결과를 보면 신혼부부의 45퍼센트가 이미 집을 소유하고 있다. 결혼하면 돈을 모아 나중에 집을 산다는 통념과 달리, 결혼 초기부터 바로 집을 사는 경우가 많다는 것이다. 서울만 놓고 봐도 신혼부부의 약 35퍼센트가 주택을 보유하고 있으며, 서울 아파트 중위가격이 13억원을 넘는 상황에서도 이런 매수가 활발하다. 그 배경에는 신혼부부의 높은 소득이 있다. 주택을 보유한 신혼부부의 평균 소득은 약 9천만원이며, 무주택 신혼부부도 약 7500만원 수준이다. 맞벌이 비율이 62퍼센트에 달하고 맞벌이 부부의 소득은 거의 1억원에 이른다. 고소득자끼리 결혼하는 경향이 강해지고 있고, 초혼 연령이 늦어지면서 부모 세대의 자산도 성숙해 양가에서 자금을 보태주는 경우도 많다. 실제로 주택을 구입한 신혼부부 3명 중 1명은 3억원 이상의 대출을 안고 있으며, 대출 중위금액은 약 2억5천만원 수준이다.</p><p>신혼부부가 집을 사는 가장 큰 이유는 결혼과 동시에 새로운 거주지가 필요하기 때문이다. 초혼 연령이 늦어지면서 결혼 직후 바로 출산을 계획하는 경우가 많아 아파트 거주를 선호하며, 실제 신혼부부의 80퍼센트가 아파트에서 신혼생활을 시작한다. 그런데 노원, 동대문, 금천, 도봉 등 신혼부부들이 전통적으로 선호하던 지역에서조차 전세 매물이 급격히 줄어들고 있다. 전세가가 매매가보다 더 가파르게 오르는 상황에서 전세를 구하기 어려워지자 월세나 반전세 대신 아예 매수를 선택하는 흐름이 강해지고 있다.</p><p>최근에는 2023년 전세가가 바닥이었을 때 저렴하게 계약했던 세입자들이 갱신권을 다 쓰고 4년 만에 만기가 돌아오면서, 집주인이 실거주나 세금 문제로 입주를 요구하거나 전세금을 수억원씩 올려달라고 요구하는 사례가 급증하고 있다. 세입자들은 그 차액을 감당할 수 없어 이사를 가야 하지만 원하는 지역에는 전세 매물 자체가 없고, 대출도 받기 어려우며 월세는 지나치게 비싸 오도가도 못하는 상황에 처한다. 이런 전세 위기 소식이 널리 퍼지면서, 보수적이었던 부모 세대조차 자녀에게 전세로 버티지 말고 지금 집을 사라고 권하며 양가에서 자금을 지원해주는 경우가 늘고 있다.</p><p>2021년에도 신혼부부 매수가 많았지만 2022~2023년 금리 급등기에 매수가 반토막 났고, 당시 전세를 선택했던 사람들은 결국 4년 뒤 지금의 전세 대란을 겪으며 기다리는 것이 답이 아니었음을 깨닫고 있다. 금리가 높은데도 집값이 떨어지지 않는 이유는 바로 이 전세 공급 부족 때문이며, 실거주 수요가 받쳐주는 한 집값 상승이 쉽게 꺾이지 않는다는 분석이다. 실제로 대출 4억원을 받아도 월 상환액이 220만~250만원 수준인데, 비슷한 평형의 월세도 150만~200만원에 달해 큰 차이가 없다는 인식이 확산되고 있다. 서울 전체 주택 중 아파트 비중은 약 49퍼센트로, 아파트를 산다는 것 자체가 상위권에 속하는 선택이라는 점도 짚었다.</p><p>강남3구나 압구정 같은 고가 지역은 자산 저장 수단으로서의 성격이 강해 금리나 세금 변화에 따라 수익률이 떨어지면 매도세가 나오지만, 15억원 이하의 주택은 투자 수익보다는 거주와 생활의 필수재 성격이 강해 금리에 덜 민감하게 움직인다. 정부는 여전히 투기세력을 단속해야 한다고 말하지만, 대출이 막히고 갭투자가 금지되고 다주택자가 세금으로 짓눌린 지금 상황에서 실제로 투기를 할 수 있는 사람은 거의 없다는 지적이다. 오히려 사고 싶어도 대출이 막혀 사지 못하는 사람들이 늘어나는 것이 더 큰 문제로 꼽힌다. 내년 2월부터 2023년 전세 계약자들의 갱신권 만료가 본격적으로 시작되며, 전세 대란과 신혼부부 매수 흐름은 내년 상반기까지 더 심화될 것으로 전망된다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=qsGpw25_lYQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-9">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Andrei Jikh</div>
+          <div class="title">America&#x27;s Hidden Gold Fortune</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>미국 정부는 8000톤이 넘는 금을 보유하고 있지만, 장부상 가치는 온스당 42달러로 책정되어 있다. 반면 현재 실제 금 시장 가격은 온스당 4500달러를 훌쩍 넘는 수준이다. 이는 미국 정부의 대차대조표가 실제 가치를 크게 과소평가하고 있다는 것을 의미한다. 또한 2026년 현재 미국은 세계 최대의 금 수출국이기도 하다. 이러한 상황은 통화 체제의 전환이 이루어지고 있음을 보여주는 하나의 단면이라고 설명한다. 중국이 위안화 환율을 달러 대비 절상하는 방식은 일본의 수출 경제를 무너뜨렸던 것처럼 중국의 수출 경제에도 타격을 줄 수 있다. 따라서 그 대신 양국이 금 대비 달러 가치가 약해지도록 용인하는 방식이 대안이 될 수 있다는 분석이다. 미국이 보유한 금을 시장 가격에 맞춰 재평가하면 미국의 대차대조표는 갑자기 훨씬 좋아 보이게 되고, 부채 부담도 훨씬 관리 가능한 수준으로 보이게 된다. 이 경우 달러는 위안화에 대해 직접적으로 약세를 보이는 것이 아니라, 금에 대해 간접적으로 약세를 보이게 된다. 그 결과 막대한 금 보유량을 가진 중국의 자산 가치도 함께 상승하게 되며, 중국은 위안화 환율을 건드리지 않고도 더 부유해지는 효과를 얻게 된다. 결국 이러한 흐름의 본질은 달러를 금이 아닌 다른 무언가에 대해 양국이 조율된 방식으로 평가절하하는 과정일 가능성이 높다는 결론으로 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/ZCoEylyY4FQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-10">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] &quot;이젠 멈추고 싶어도 못 멈춘다&quot;...민주당조차 함부로 손 못 대는 미국 경제의 치명적 비밀 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>미국 경제가 겉으로는 금리 인상과 연준의 긴축 기조로 인해 무너질 위험이 있는 것처럼 보이지만, 실제로는 쉽게 붕괴할 수 없는 구조적 안전장치가 겹겹이 쌓여 있다는 점을 설명하는 내용이다. 네오클라우드 기업들이 어려움을 겪으면 빅테크와 현금이 풍부한 기업들이 인수합병을 통해 효율화를 꾀하고, 부실 기업은 도태되는 식으로 산업이 재편될 뿐, 민주당이든 공화당이든 어느 쪽도 산업 전체를 무너뜨리려 하지 않는다는 점이 핵심이다. 이를 사람의 코 성형에 비유하면, 과거에는 서너 차례 무너뜨리고 다시 세울 수 있었지만 지금 미국 경제는 그런 수준을 이미 넘어섰다는 것이다.</p><p>명목금리보다 실질금리가 중요한데, 10년물 실질금리가 한때 4%대였다가 현재는 2.8~2.9% 수준으로, 금융위기 때보다도 오히려 높다. 당시에는 양적완화를 즉각 시행해 실질금리가 급락했지만 지금은 오히려 상승 중이다. 더 중요한 것은 상업은행들이 보유한 현금성 자산 비중이다. 코로나 직후 한때 18%까지 올라갔다가 현재는 12.2% 수준으로, 닷컴버블이나 금융위기 당시의 5%에 비해 훨씬 높다. 당시에는 LCR(유동성커버리지비율) 같은 규제 자체가 없었지만, 두 차례의 큰 위기를 겪으며 자기자본 대비 100%를 기준으로 하는 LCR 규제가 도입되었고, 현재 미국 상업은행들의 LCR은 116%에 달한다. 이런 두터운 현금 방어력 덕분에 바이든 행정부 시절 지속적인 금리 인상 속에서도 상업은행들이 신용위기 확산을 막는 역할을 해왔으며, 그 대가로 은행들은 대규모 인수합병을 허용받았다. 공정경제와 독점 반대를 내세운 민주당 정권 하에서 오히려 역대급 은행 통�합병이 일어난 것은 아이러니한 지점이다. SVB 사태 이후 JP모건의 퍼스트리퍼블릭 인수, PNC의 퍼스트내셔널 인수, 캐피털원의 디스커버 인수, 산탄데르의 웨스턴 인수 등을 거치며 현재 미국 상위 10개 은행이 전체 상업은행 자산의 50% 이상을 차지하게 되었다.</p><p>정치적으로는 민주당이 AI 기업에 대한 통제, 감독, 청문회, 데이터센터 규제 등을 강하게 주장하고 있지만 실제로 할 수 있는 역할은 제한적이다. 텍사스주는 판매세 면제로 데이터센터를 대거 유치했다가 이제는 오히려 그 면제를 철회하려는 법안들(HB 167, SB 293 등)을 둘러싸고 내부적으로 갈등하는 상황이다. 민주당 하원 지도부는 주요 AI 기업들에게 보안 및 안전 사고를 의회에 보고하도록 요구하며 상시 감독기구를 운영하려 하고, 트럼프 연방정부는 반대로 AI 규제를 연방 차원에서 하향식으로 통일해 각 주의 AI 관련 법을 무효화하는 행정명령을 추진 중이다. 반면 테드 류, 로 칸나 등 민주당 의원들은 주 단위 법률에 기반한 상향식 AI 안전법을 원하면서 연방과 주 사이에 충돌이 발생하고 있다.</p><p>바이든 행정부 시절의 선례를 보면 민주당이 내세운 법인세 인상, 부유세, 독점 규제를 통한 빅테크 해체, 인수합병 심사 강화 등의 정책은 대부분 실현되지 못했다. 법인세는 28%로 올리려 했으나 결국 실패했고 오히려 최근 더 낮아졌다. 부유세 역시 미실현 이득 과세가 위헌 소송에 부딪혀 무산되었고, 결국 연간 이익 10억 달러 이상 대기업에 대한 15% 최저한세를 IRA에 포함시키는 선에서 타협했다. 그 이유로는 투자, 고용, 로비 문제가 거론되는데, 빅테크를 과도하게 규제하면 일자리 창출의 동력이 사라진다는 논리와 정치인들에게 가장 큰 영향력을 행사하는 로비스트가 바로 빅테크라는 현실이 작용했다. 또한 상원에서 민주당이 51석을 보유하고 있어도 예산조정절차(버드룰)의 적용을 받지 않는 AI 안전법, 주법 관련 사안 등은 필리버스터(60% 동의 필요)에 묶여 무기한 지연될 수 있고, 트럼프의 거부권을 뒤집으려면 상하원 모두에서 3분의 2 찬성이 필요하다는 제도적 한계도 지적된다. 구글에 대한 반독점 판결 사례처럼 법원이 독점이라 판결해도 실제 기업 해체로 이어지지 못한 것도, 판결은 과거를 향하지만 빅테크와 AI는 미래지향적으로 끊임없이 형태를 바꾸기 때문이라고 설명한다.</p><p>한편 경제 지표 측면에서 2025년 3분기 비농업 생산성 지수가 연율 4.5%에서 4.9%로 상향 수정되며 최근 2년래 최고치를 기록해, AI 투자로 인한 생산성 향상의 첫 신호가 나타나고 있다고 언급한다. 동시에 노동소득분배율은 52%로 1947년 이후 최저치를 기록해, 생산성 증가의 과실이 노동자에게 돌아가지 않고 있는 현실도 지적한다. AI 생산성이 본격적으로 기업 문화와 제도에 녹아들기까지는 10년 이상의 시간과 규칙 정비가 필요하다고 본다.</p><p>마지막으로 데이터센터와 관련해 앞으로 주목해야 할 파생 이슈로 물 부족 문제(냉각수 및 식수 경쟁), 소음 문제(방음벽, 보호벽, 나아가 돔 형태의 시설까지 거론), 그리고 이와 연계된 재생에너지 사용 확대 논의(전력 공급 한계로 실제 재생에너지 비중은 20~30% 수준에 그칠 것으로 전망) 등을 꼽는다. 정부 셧다운 리스크에 대해서는 과거 사례처럼 연방 공무원 임금 미지급, 사회보장 지급 차질 등으로 실물경기 둔화 우려는 있지만 국가부도나 국제금융시장 마비로 이어지지는 않을 것으로 보며, 오히려 셧다운이 장기화되면 연준이 강한 매파적 긴축으로 가기 어려워지는 효과가 있을 수 있다고 분석한다. 트럼프 대통령이 예산안 처리를 두고 셧다운까지 불사하는 태도를 보이는 것은 과거 첫 임기 때 국경장벽 예산을 두고도 비슷하게 민주당 탓으로 돌렸던 패턴과 유사하며, 결국 이런 충돌과 협상 과정 자체가 셧다운을 정치적 무기이자 협상의 출발점으로 삼는 양상으로 굳어지고 있다는 점을 우려 섞인 시선으로 짚는다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=eREvcdwbe_c" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-11">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">SBS 교양이를 부탁해</div>
+          <div class="title">[지식뉴스] 집값 반 토막 나면 산다? &quot;그때는 더 못 삽니다&quot;...폭락할수록 내 집 마련이 어려워지는 이유 / 교양이를 부탁해</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>제이위드랩스나 금리, 공급 구조 등 서두 없이 바로 본문으로 넘어가 작성한 요약은 다음과 같다.</p><p>집값이 지금보다 크게 떨어지면 그때 사겠다는 생각은 현실에서 거의 실현되지 않는다는 것이 핵심 메시지다. 김인만 부동산연구소 소장은 서울 강남 집값이 반값이 되려면 제2의 IMF 사태처럼 한국 경제 자체가 무너지는 극단적 상황이 와야 하며, 보통은 고점 대비 30퍼센트 하락 정도를 폭락이라 부른다고 설명한다. 문제는 그런 상황이 와도 사람들이 실제로 집을 사지 못한다는 점이다. 그 예로 서울 성북구 장위자이레디언트 84제곱미터가 한때 9억원대였는데 당시에는 비싸다며 사지 않았고 지금은 18억에서 20억원에 이른다. 가격이 떨어질 때는 사람들이 보수적으로 변해 더 떨어질 이유만 찾기 때문에, 강남 집값이 50억에서 25억으로 떨어져도 20억까지 더 떨어질 거라 기대하며 사지 않고, 15억까지 떨어지면 다시 더 떨어질 거라 기다리다가 결국 반등하면 그제야 샀어야 했다고 후회하는 심리가 반복된다는 것이다. 그래서 무작정 많이 떨어지면 사겠다는 막연한 기준이 아니라, 고점 대비 몇 퍼센트 하락하면 매수하겠다는 식의 구체적이고 스스로 정한 기준을 세워야 한다고 조언한다.</p><p>강남을 제외한 한강벨트나 강북 지역은 하락폭이 크지 않은데, 강북의 10억원대 아파트는 종합부동산세 부담도 없고 양도세 부담도 크지 않으며 최대 6억원까지 대출도 가능해 집주인이 급매로 내놓을 이유가 없기 때문이라고 설명한다. 집을 살 때는 공급, 수요, 유동성 같은 상수와 금리, 정책, 국내외 경제 상황 같은 변수를 구분해서 봐야 하며, 평균 보유 기간이 8.7년인 점을 감안하면 10년 뒤를 보고 지금 필요와 자금이 있다면 경기도든 서울 북부든 구축이든 재개발 빌라든 실거주 목적의 내 집 마련은 언제나 환영한다고 말한다. 금리 상승 같은 변수는 어차피 감당해야 할 영역이므로, 정책이나 금리를 계산하며 매수 시점을 재는 것은 현실적으로 매우 어렵다고 강조한다.</p><p>최근 주식시장 급락이 부동산 시장에 치명적인 영향을 주고 있다는 점도 지적한다. 지금은 대출을 받아 집을 사거나 세입자를 낀 갭투자도 어려운 상황이라 자기 자본으로 매수해야 하는데, 그 여유 자금이 올해 좋았던 주식시장에 묶여 있어 급매물이 소화되지 않고 있다는 것이다. 주식이 떨어진 지금은 자금이 부동산으로 이동하기 어렵지만, 사람들이 주식의 불안정성을 체감한 만큼 주식시장이 회복되면 그 자금이 부동산 매수로 이동할 가능성이 크다고 전망한다.</p><p>가장 큰 문제는 전월세 시장이라고 강조한다. 집을 사지 않으면 결국 임대차 시장으로 몰리는데, 서울 집값 상승세가 멈췄다는 인식이 퍼지면 매수 대기 수요가 전월세 수요로 전환되고, 여기에 신규 공급 부족, 실거주 중심 정책, 재개발로 인한 이주 수요까지 겹쳐 전월세 시장이 더 불안정해진다는 것이다. 우리나라 임대 공급의 80퍼센트 이상이 개인 임대인에게서 나오는데 정부가 실거주 중심 정책을 펴면서 임대인이 직접 들어와 살겠다며 계약 갱신을 거부하거나 전월세를 올려 받는 경우가 늘고 있다고 지적한다. 이로 인해 임대차 시장의 불안은 2, 3년의 시차를 두고 집값 상승 압력으로 작용하며, 전월세 시장의 호황은 2026년이 정점이고 2027년, 2028년은 더 나빠질 것으로 전망한다. 그래서 계약 만료가 남아 있는 세입자라면 만료 시점까지 기다리지 말고 미리 움직여 4년 치 계약을 확보해두는 것이 좋고, 여건이 되고 적정 가격의 매물이 있다면 내 집 마련도 선택지로 고려하라고 권한다.</p><p>집값이 안정되고 있다는 평가가 나오지만 전월세로 거주하는 서민과 2030세대의 삶은 여전히 불안정하며, 특히 2030세대는 월세를 내고 나면 남는 돈이 없다며 희망이 없다고 느끼고 있다는 점을 짚는다. 정부는 이들에게 희망을 줘야 하며, 30대 신혼부부가 생애최초 주택을 구입하거나 전세자금을 마련할 때 기존 세대가 받는 5퍼센트대가 아닌 3.5에서 4퍼센트 수준의 저금리 대출을 받을 수 있도록 은행과 협의해야 한다고 제안한다. 또한 전월세 시장 안정을 위한 공급 확대, 임대인에 대한 과도한 적대시 중단, 공공과 민간의 협력이 필요하며, 민간 임대인에게 과도한 혜택을 주기보다 4년이나 8년으로 짧은 임대 기간을 10년, 20년으로 늘려주는 방식으로 균형을 맞춰 임대 공급을 늘리자는 대안도 제시한다. 3기 신도시 같은 공급 확대도 필요하지만 체감이 되지 않는다며, 올해 1만 8천 호, 내년 2만 7천 호라는 계획이 실제로 언제 나오는지 불투명하다고 비판하고, 분양 일정을 투명하게 공개하고 물량을 한꺼번에 크게 풀어 체감할 수 있게 해야 한다고 강조한다.</p><p>마지막으로 금리와 집값은 역의 관계에 있다는 점을 짚으며, 최근 5년 고정 후 변동되는 금리 구조상 2020년, 2021년에 수도권이나 지방에서 2퍼센트대로 대출받은 사람들이 지금 5퍼센트로 금리가 오르며 이중 충격을 받고 있다고 설명한다. 서울은 그 시기 이후에도 집값이 더 올라 대출 상환 부담을 견딜 여력이 있지만, 2021년 영끌 시기에 고점을 찍고 이후 하락한 지방은 집값 하락과 이자 부담 증가가 겹쳐 더 어려운 상황에 처해 있다고 지적한다. 이에 대한 해법으로 한국은행 기준금리가 3퍼센트인데도 대출금리가 5퍼센트에 이르는 것은 2퍼센트포인트의 가산금리 때문이라며, 비수도권이나 30대 청년, 비아파트 주택에 대해서는 가산금리를 낮춰 3.5에서 4퍼센트 수준의 차등 금리를 적용하는 정책이 필요하다고 제안한다. 금리 상승기에 가장 먼저 무너지는 것은 비아파트, 2030세대, 지방 등 상대적으로 취약한 고리이므로, 이들을 방치하면 결국 정부가 세금으로 지원해야 하는 상황이 올 수 있어 차등 금리 제도의 도입이 필요하다는 주장으로 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=5ADK2OWhapY" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-12">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">일라이 릴리로 증명한 그녀 I 여의도 엿듣기</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>일라이 릴리 관련 투자 전문가로 알려진 라피키가 머니코믹스 채널의 여의도 엿듣기 코너에 초대되어 잠실 지역에서 진행자들과 만나 식사를 하며 솔직한 대화를 나누는 내용이다. 진행자들은 미국 주식 부활론을 언급하며 내년 초부터 미국 증시가 반등할 것이라는 기대감을 농담 섞어 이야기하고, 윤 어게인, 젠슨 황 어게인, 미국 어게인 중 어느 것이 먼저 반등할지 궁금해한다. 라피키는 최근 아기를 낳아 육아 중이며, 이 때문에 진행자들은 선물로 아기 옷을 사주겠다며 근처 아울렛으로 향한다. 식사 메뉴로는 장어덮밥을 고르는데, 밥값을 내는 사람이 먼저 메뉴를 고른다는 규칙 때문에 벌어지는 장면이 코믹하게 그려진다.</p><p>대화에서는 과거 라피키가 방송에 출연했던 시절의 추억과 그가 즐겨 이야기하던 음모론 소재들이 언급된다. 아이언맨이 납치되는 설정과 미국의 아프가니스탄 개입을 연결 짓는 이야기, 최근에는 젠슨 황이 스파이일 가능성이나 딥스테이트가 그를 이용해 윗선을 노리는 것 아니냐는 농담 섞인 음모론, 그리고 빅테크 자금을 벌어들이는 아시아계 인물들에 대한 백인 사회의 불편함이라는 다소 민감한 음모론까지 가볍게 언급된다.</p><p>라피키는 자신의 투자 자산 현황에 대해 5월 이후 포트폴리오를 거의 그대로 유지하고 있으며, 대형주를 제외한 종목은 모두 정리했다고 밝힌다. 보유 종목 중 가장 비중이 큰 것은 알파벳이며, 미국 주식 전문가들 다수가 알파벳을 많이 보유하는 공통점이 있다고 말한다. 이는 구글 메일, 구글 드라이브, 유튜브 등 일상에서 실제로 사용하는 서비스를 보유함으로써 생기는 익숙함 때문이라고 설명한다. 과거 캐나다구스가 유행할 때 캐나다 상장 주식이라 사지 못했다가 나중에 주가가 급등한 것을 보고 아쉬워했던 경험을 계기로, 실생활에서 사용하는 제품의 주식을 사야 한다는 교훈을 얻었다고 전한다. 증권사 리서치 부서에서 일할 때 박스권에 갇혀 피로감을 느꼈던 경험과, 당시 매수했던 대형주 중 일부가 상장폐지되거나 휴지 조각이 된 경험도 언급하며, 증권업계 종사자들이 의외로 자기 계좌 투자에는 약하다는 점을 솔직하게 털어놓는다.</p><p>라피키의 개인사도 소개되는데, 대학 시절부터 월스트리트 진출이 목표였고 미국 대학을 졸업했으나, 학생 취업비자 기간 제한과 2008년 리먼 사태, 2012년 그리스 위기 등의 여파로 외국인 채용이 어려워지면서 결국 한국으로 돌아와 2011년 한국 증권사에 입사하게 된 과정을 설명한다. 방송 출연 이후에도 일상생활에서는 크게 알아보는 사람이 없다고 말하며, 결혼정보회사나 데이팅 앱에 블룸버그 인터뷰 경력을 넣으면 점수가 올라갈 것이라는 농담도 오간다.</p><p>이어서 증권업계 내 사내 연애나 불륜설 같은 가십성 이야기도 짧게 다뤄지는데, 출근과 퇴근을 항상 함께 하던 두 사람이 알고 보니 부부였다는 에피소드나, 호텔 방 관련 소문 등이 언급된다. 결혼관에 대한 질문에는 너무 고집이 세지 않고 서로 존중하며 티키타카가 잘 통하는 사람, 자신을 잘 챙겨주는 사람을 원한다고 답한다. 방송 말미에는 원자력 관련주인 뉴스케일파워나 오클로 같은 종목을 저점에 매수해 10년 뒤 아이가 초등학교에 입학할 때쯤 매도하라는 농담 섞인 투자 조언이 이어지며, 아기 옷을 선물하는 훈훈한 분위기 속에 라피키가 내년 1월경 정식 복귀를 고려해보겠다는 말로 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=zCU2QmHdnbE" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-13">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">🔴 LIVE [슈카의 시황방송] 12월17일ㅣ한국은행 지방 이전하나?</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>한국은행 지방 이전 이슈를 중심으로 한 12월 17일 슈카의 시황 방송 요약이다.</p><p>이날 코스피는 1.78에서 2퍼센트 가까이 상승하며 5000선을 지켰고, 코스닥도 1퍼센트 안팎 상승했다. 삼성전자는 2.5퍼센트 올라 17만8000원 수준, SK하이닉스는 4퍼센트대 상승하며 122만4000원으로 마감했다. 반도체 업종 전반이 강세를 보였는데, 이는 전날 미국 마이크론이 애플과 대규모 메모리 칩 공급 계약을 체결했다는 뉴스가 호재로 작용했기 때문이다. 애플이 2029년에서 2030년경 미국산 반도체 구매를 확대하기로 하면서 마이크론 주가가 6에서 7퍼센트 급등했고, 이 여파로 국내 반도체주와 소부장 관련주들도 동반 상승했다. LG전자는 8퍼센트, 삼성SDS는 7퍼센트 가까이 올랐다. 환율은 큰 변동이 없었고 금리는 소폭 상승했다.</p><p>시황 분석에서는 SK하이닉스 차트가 이른바 역헤드앤숄더 패턴을 다시 그리고 있다는 점, 그리고 코스피 역시 비슷한 쌍바닥 형태를 보이며 반등 가능성이 있다는 전망을 제시했다. 다만 이는 희망 섞인 전망이며 확실하지 않다는 점도 함께 언급했다. 나스닥은 최근 차트 흐름이 한국 시장보다 좋지 않다고 평가했으며, 엔비디아 주가가 고점 대비 반토막 수준으로 급락했다가 소폭 반등한 상황이라고 설명했다. 대만 증시도 최근 단기간에 큰 폭으로 조정받았다가 이날 4퍼센트 가까이 반등했다.</p><p>금융주와 관련해서는 금리 커브의 스티프닝과 플래트닝 개념을 설명하며, 장기 금리가 오르지 못하는 가운데 단기 금리만 오르는 현재 상황이 금리 커브를 평탄화시키고 있고, 이는 금융사나 채권 투자자 입장에서는 불리한 환경이라고 설명했다. 아울러 과거 실리콘밸리은행 파산 사례를 들어 장기채 금리 급등으로 인한 평가손실과 유동성 위기가 어떻게 파산으로 이어졌는지도 함께 설명했다.</p><p>가장 비중 있게 다룬 뉴스는 한국은행의 지방 이전 논란이다. 오는 12월 23일 제2차 공공기관 이전 명단 발표를 앞두고, 한국은행 총재가 본점의 지방 이전 방침에 대해 중앙은행 제도의 대내외 신뢰 훼손과 국가 신용도에 대한 부정적 영향을 우려하며 강력히 반발하는 입장을 밝혔다. 한국은행 노조와 부서장 및 본부장단도 각각 별도의 반대 성명을 발표하며 총력 저지 방침을 밝혔다. 이번 2차 이전 명단에는 한국은행 외에도 금융감독원, 금융위원회, 산업은행, 기업은행, 수출입은행 등 주요 금융 공공기관들이 포함될 가능성이 거론되고 있으며, 정부는 수도권 잔류 최소화 원칙을 밝히고 있어 이들 기관의 서울 잔류 여부가 일주일 뒤 결정될 예정이다. 전체 이전 대상 공공기관은 약 350곳 규모로 알려져 있다.</p><p>이 외에 현대차에 대해서는 과거 고점에서 익절했던 경험을 언급하며, 자율주행 기술 발전에 따라 완성차 제조 역량을 갖춘 기업들이 장기적으로 재평가받을 수 있다는 기대와 함께 기간 조정을 거쳐 바닥을 다지는 흐름을 전망했다. 반도체 투자와 관련해서는 과거 저가 매수 이후 추가 수익을 노리다가 오히려 손실을 키운 경험을 소개하며, 특정 종목을 고르려 하기보다 업종 전체에 분산 투자하는 편이 나을 수 있다는 반성 섞인 코멘트를 전했다. 방송 말미에는 마이크론 호재와 배당 시즌 기대감, 외국인의 순매수 전환 등을 긍정적 요인으로 꼽으며 연말 산타랠리 가능성에 대한 기대를 나타내며 방송을 마쳤다.</p>
+        <a class="watch" href="https://www.youtube.com/watch?v=_8A0Vpe-oRM" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+
+    <details class="vcard" id="vid-14">
+      <summary>
+        <div class="vmeta">
+          <div class="channel">Money Comics</div>
+          <div class="title">제발 나와주세요</div>
+        </div>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        
+        <p>래피키가 과거 출연했던 투자 콘텐츠 &#x27;피리키&#x27;와 &#x27;미지근&#x27; 코너가 큰 인기를 끌었다는 이야기로 시작된다. 댓글창에는 다음 회차를 기다리며 순례하듯 찾아오는 시청자들이 많았고, 몇 화까지 내다보고 투자 조언을 했는지를 묻는 반응도 있었다고 전해진다. 진행자들은 래피키에게 미지근 코너에 다시 출연해줄 수 있는지 묻고, 래피키는 과거에 함께 출연했던 피키에게 그 이야기를 꺼낸 적이 있지만 이제는 아이가 생겨서 상황이 여의치 않다고 답한다. 대화 도중 화제는 갑자기 식사로 넘어가 장어덮밥을 먹는 장면이 등장하는데, 다른 음식으로 바꿔 먹자는 제안이 나오지만 결국 반찬과 함께 장어덮밥을 먹기로 하고, 한 사람이 자신의 소중한 장어덮밥을 조금 나눠주겠다고 말한다. 다시 투자 이야기로 돌아와 진행자들은 주식 콘텐츠도 좋지만 미지근 콘텐츠 역시 그에 못지않게 인기가 많았다며 다시 한번 출연을 부탁하고, 래피키가 난처해하며 눈물을 보일 것 같다고 하자 진행자들은 콘텐츠 제작을 위해 꼭 라이브 출연이 필요하다며 간곡히 부탁한다. 이어 편집 기술이 발전해서 영상 자체를 보정할 수 있는 수준이 되었다는 이야기가 나오고, 한 진행자는 장난스럽게 상대방을 양재동의 장원영으로 편집해서 만들었다고 말하지만, 상대방은 그 영상을 아직 보지 못했다고 답하며 대화가 마무리된다.</p>
+        <a class="watch" href="https://www.youtube.com/shorts/xkK3kImxh74" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <b>Investment Digest</b> · generated automatically. Not financial advice — personal reading notes only.
+  </footer>
+</div>
+<script>
+(function() {
+  var h = window.location.hash;
+  if (h && h.indexOf("#vid-") === 0) {
+    var el = document.querySelector(h);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView({block: "start"});
+    }
+  }
+})();
+</script>
+</body>
+</html>
